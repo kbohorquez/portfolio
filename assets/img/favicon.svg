@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #141518; }
+    .half { fill: #fbfaf7; }
+    .ring { stroke: #fbfaf7; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #e9eaee; }
+      .half { fill: #0f1012; }
+      .ring { stroke: #0f1012; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <path class="half" d="M16 7a9 9 0 0 1 0 18z"/>
+  <circle cx="16" cy="16" r="9" fill="none" stroke-width="2" class="ring"/>
+</svg>

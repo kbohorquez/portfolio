@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Tokens
+   Two layers, same as the BID system:
+   1. Primitives: fixed, literal values. Named family-grade.
+   2. Semantics: carry meaning, reference a primitive, and change per theme.
+      Named category-component-property-state.
+   Components only ever use semantic tokens.
+   ========================================================================== */
+
+:root {
+  /* ---- Primitives: paper (warm light neutrals) ---- */
+  --paper-0: #fbfaf7;
+  --paper-5: #f5f3ed;
+  --paper-10: #ece9e1;
+  --paper-20: #dcd8cd;
+  --paper-30: #c5c0b3;
+
+  /* ---- Primitives: ink (cool dark neutrals) ---- */
+  --ink-90: #141518;
+  --ink-80: #26282c;
+  --ink-60: #5f6167;
+  --ink-40: #686b71;
+
+  /* ---- Primitives: night (dark-theme surfaces)
+     Built with the dark mode research rules: cool hue (~222),
+     4–14% saturation, 7–24% brightness, small steps between layers. ---- */
+  --night-95: #0f1012;
+  --night-90: #16171a;
+  --night-85: #1e1f21;
+  --night-80: #27292b;
+  --night-70: #383a3d;
+  --night-text-10: #e9eaee;
+  --night-text-30: #a3a6ad;
+  --night-text-50: #7b7f88;
+  --night-canvas: #d5d7dc;
+
+  /* ---- Primitives: cobalt (accent) ---- */
+  --cobalt-60: #2a44d8;
+  --cobalt-50: #3d57ea;
+  --cobalt-30: #9fb0ff;
+  --cobalt-20: #c3cdff;
+  --cobalt-10: #e4e8ff;
+  --cobalt-90: #1a2252;
+
+  /* ---- Primitives: type ---- */
+  --font-family-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ---- Primitives: space (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* ---- Semantic: color (light) ---- */
+:root,
+[data-theme="light"] {
+  --color-surface-base: var(--paper-0);
+  --color-surface-raised: var(--paper-5);
+  --color-surface-sunken: var(--paper-10);
+  --color-surface-inverse: var(--ink-90);
+  --color-text-primary: var(--ink-90);
+  --color-text-secondary: var(--ink-60);
+  --color-text-tertiary: var(--ink-40);
+  --color-text-inverse: var(--paper-0);
+  --color-text-accent: var(--cobalt-60);
+  --color-border-strong: var(--ink-90);
+  --color-border-subtle: var(--paper-20);
+  --color-link-text-hover: var(--cobalt-60);
+  --color-focus-ring: var(--cobalt-50);
+  --color-selection-background: var(--cobalt-20);
+  --color-inspector-outline: var(--cobalt-50);
+  --color-inspector-background: var(--ink-90);
+  --color-inspector-text: var(--paper-0);
+  --color-inspector-text-muted: var(--ink-40);
+
+  color-scheme: light;
+}
+
+:root {
+  /* ---- Semantic: type ---- */
+  --type-display-size: clamp(2.75rem, 0.9rem + 8.6vw, 10.5rem);
+  --type-title-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);
+  --type-heading-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
+  --type-subheading-size: 1.25rem;
+  --type-body-size: 1.0625rem;
+  --type-small-size: 0.9375rem;
+  --type-label-size: 0.75rem;
+
+  /* ---- Semantic: layout ---- */
+  --layout-page-padding: clamp(20px, 4vw, 56px);
+  --layout-page-max: 1440px;
+  --layout-prose-max: 680px;
+  --radius-media: 6px;
+}
+
+/* ---- Semantic: color (dark) ----
+   Applies to the whole page, or to any element given data-theme. */
+[data-theme="dark"] {
+  --color-surface-base: var(--night-95);
+  --color-surface-raised: var(--night-90);
+  --color-surface-sunken: var(--night-85);
+  --color-surface-inverse: var(--night-text-10);
+  --color-text-primary: var(--night-text-10);
+  --color-text-secondary: var(--night-text-30);
+  --color-text-tertiary: var(--night-text-50);
+  --color-text-inverse: var(--night-95);
+  --color-text-accent: var(--cobalt-30);
+  --color-border-strong: var(--night-text-10);
+  --color-border-subtle: var(--night-80);
+  --color-link-text-hover: var(--cobalt-30);
+  --color-focus-ring: var(--cobalt-30);
+  --color-selection-background: var(--cobalt-90);
+  --color-inspector-outline: var(--cobalt-30);
+  --color-inspector-background: var(--night-text-10);
+  --color-inspector-text: var(--night-95);
+  --color-inspector-text-muted: var(--ink-60);
+
+  color-scheme: dark;
+}

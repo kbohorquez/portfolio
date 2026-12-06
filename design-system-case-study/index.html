@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The BID Design System · Kat Bohorquez</title>
+  <meta name="description" content="A collection of libraries and documentation supporting the modernization of the Veterans Benefits Management System (VBMS).">
+  <meta property="og:title" content="The BID Design System">
+  <meta property="og:image" content="../assets/img/design-system-hero.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="page site-header__inner">
+      <a class="wordmark" href="../" aria-label="Kat Bohorquez, home">Kat <span class="wordmark__last">Bohorquez</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="../#work" aria-current="page">Work</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+        <div class="site-nav__tools">
+          <button class="tool-button tool-button--inspect" type="button" data-inspect-toggle aria-pressed="false" title="Inspect design tokens (I)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3"/><circle cx="8" cy="8" r="2"/></svg>
+            <span>Inspect</span><kbd>I</kbd>
+          </button>
+          <button class="tool-button" type="button" data-theme-toggle aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+            <span data-theme-label>Light</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page cs-head">
+      <a class="back-link" href="../#work">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg>
+        All work
+      </a>
+      <h1 class="cs-title">The BID Design System</h1>
+      <p class="cs-lede">Foundations, a component library and a template library for the Veterans Benefits Management System, the VA's claims platform. A three-person team, built on USWDS and tuned for dense, all-day workflows and Section 508 accessibility.</p>
+      <dl class="cs-meta">
+        <div><dt class="label">Client</dt><dd>U.S. Department of Veterans Affairs</dd></div>
+        <div><dt class="label">Role</dt><dd>Joined as a junior designer; grew into leading the system and all three of its products</dd></div>
+        <div><dt class="label">Timeline</dt><dd>Phase 1, about one year</dd></div>
+        <div><dt class="label">Scope</dt><dd>Foundations, 44 components, organisms and templates</dd></div>
+      </dl>
+      <figure class="cs-hero canvas" data-theme="light">
+        <img src="../assets/img/design-system-hero.png" width="2662" height="1174" alt="A collage of BID Design System components: tags, accordions, side navigation, alerts, a wizard footer and a data table.">
+      </figure>
+    </header>
+
+    <div class="page cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#structure">System structure</a></li>
+          <li><a href="#foundations">Foundations</a></li>
+          <li><a href="#components">Component library</a></li>
+          <li><a href="#templates">Template library</a></li>
+        </ol>
+        <div class="toc__progress" aria-hidden="true"><span></span></div>
+      </nav>
+
+      <article class="prose">
+        <section id="overview">
+          <h2>Overview</h2>
+          <div class="overview">
+            <div>
+              <span class="label">My role</span>
+              <p>I joined the design system team as a junior designer and grew into leading the design system overall, owning all three of its core products.</p>
+            </div>
+            <div>
+              <span class="label">Background</span>
+              <p>The BID Design System supports the modernization of VBMS, the web-based platform the VA uses to process veterans' compensation and pension claims. It's part of the Benefits Integrated Delivery (BID) initiative, a VA effort to modernize benefits processing while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
+            </div>
+            <div>
+              <span class="label">Objective</span>
+              <p>Phase 1 focused on building the foundation:</p>
+              <ul>
+                <li>Establishing the system foundations and tokens</li>
+                <li>Assembling the component library</li>
+                <li>Creating the first set of templates</li>
+              </ul>
+            </div>
+            <div>
+              <span class="label">Timeline</span>
+              <p>This phase spanned approximately one year.</p>
+            </div>
+          </div>
+          <ul class="stat-row wide">
+            <li><b>44</b><span>components in the library</span></li>
+            <li><b>4</b><span>responsive breakpoints</span></li>
+            <li><b>3</b><span>designers, each balancing other projects</span></li>
+          </ul>
+        </section>
+
+        <section id="structure">
+          <h2>System structure</h2>
+          <h3>Atomic design</h3>
+          <p>The system is structured around <a href="https://atomicdesign.bradfrost.com/" target="_blank" rel="noopener">Brad Frost's atomic design methodology</a>, a framework for building UIs from small, reusable pieces up to full page layouts. Our products map to different levels of that hierarchy:</p>
+          <ul class="cards">
+            <li><h4>BID Component Library</h4><p>Foundational elements and components, with usage guidance.</p></li>
+            <li><h4>BID Template Library</h4><p>Organisms and layouts, with usage guidance.</p></li>
+          </ul>
+          <p>Designers pull from both libraries to compose full pages tailored to their application's needs.</p>
+        </section>
+
+        <section id="foundations">
+          <h2>Foundations</h2>
+          <h3>Starting point</h3>
+          <p>Our team had three members, each balancing other projects alongside this work, so starting from scratch wasn't realistic. We took stock of what we could reuse from USWDS and what we needed to change, and found that its utilities made solid building blocks, saving time without sacrificing quality.</p>
+
+          <h3>Color</h3>
+          <p>We began with USWDS's existing color values, translated directly into Figma color styles with the same naming conventions. This later evolved into a two-tiered token structure, covered in my <a href="../dark-mode/">dark mode case study</a>.</p>
+
+          <h3>Shadows</h3>
+          <p>USWDS provides five drop shadow tokens. Our components needed four, but since the system is growing, we included all five in our utilities to leave room for future use. These boxes use the real values:</p>
+          <ul class="shadow-scale wide" aria-label="Shadow scale">
+            <li><span class="shadow-scale__box" style="box-shadow:none;outline:1px solid #dfe1e2"></span><span class="shadow-scale__level">0</span><code>none</code></li>
+            <li><span class="shadow-scale__box" style="box-shadow:0 1px 4px 0 rgba(0,0,0,.1)"></span><span class="shadow-scale__level">1</span><code>0 1px 4px 0 rgba(0,0,0,0.1)</code></li>
+            <li><span class="shadow-scale__box" style="box-shadow:0 1px 8px 0 rgba(0,0,0,.1)"></span><span class="shadow-scale__level">2</span><code>0 1px 8px 0 rgba(0,0,0,0.1)</code></li>
+            <li><span class="shadow-scale__box" style="box-shadow:0 1px 16px 0 rgba(0,0,0,.1)"></span><span class="shadow-scale__level">3</span><code>0 1px 16px 0 rgba(0,0,0,0.1)</code></li>
+            <li><span class="shadow-scale__box" style="box-shadow:0 1px 24px 0 rgba(0,0,0,.1)"></span><span class="shadow-scale__level">4</span><code>0 1px 24px 0 rgba(0,0,0,0.1)</code></li>
+            <li><span class="shadow-scale__box" style="box-shadow:0 1px 32px 0 rgba(0,0,0,.1)"></span><span class="shadow-scale__level">5</span><code>0 1px 32px 0 rgba(0,0,0,0.1)</code></li>
+          </ul>
+          <figure class="figure wide figure--zoomable">
+            <div class="figure__frame canvas" data-theme="light">
+              <img src="../assets/img/shadow-elevation-chart.png" width="2160" height="1496" loading="lazy" alt="Chart mapping each shadow level to the components that use it.">
+            </div>
+          </figure>
+
+          <h3>Typography</h3>
+          <p>We kept Source Sans 3, the typeface used in USWDS components. It's a humanist sans-serif designed for legibility at small sizes, well suited to a data-dense interface where people read and scan for hours. We defined a custom type scale from feedback gathered in limited releases, iterating on sizes until we landed on what best supported high-density workflows.</p>
+          <div class="table-wrap wide">
+            <table class="table">
+              <thead>
+                <tr><th scope="col">Name</th><th scope="col">Sample</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Style</th><th scope="col">Tracking</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">H1</th><td class="type-sample" style="font-size:22px;font-weight:700">Veteran summary</td><td>22px</td><td>700</td><td>normal</td><td>normal</td></tr>
+                <tr><th scope="row">H2</th><td class="type-sample" style="font-size:18px;font-weight:700">Claim details</td><td>18px</td><td>700</td><td>normal</td><td>normal</td></tr>
+                <tr><th scope="row">H3</th><td class="type-sample" style="font-size:14px;font-weight:700;letter-spacing:1.12px">MILITARY SERVICE</td><td>14px</td><td>700</td><td>normal</td><td>1.12px</td></tr>
+                <tr><th scope="row">Body</th><td class="type-sample" style="font-size:14px">Date of claim received</td><td>14px</td><td>400</td><td>normal</td><td>normal</td></tr>
+                <tr><th scope="row">Body bold</th><td class="type-sample" style="font-size:14px;font-weight:700">Pending review</td><td>14px</td><td>700</td><td>normal</td><td>normal</td></tr>
+                <tr><th scope="row">Link</th><td class="type-sample" style="font-size:14px;text-decoration:underline">View documents</td><td>14px</td><td>400</td><td>normal</td><td>normal</td></tr>
+                <tr><th scope="row">Search result</th><td class="type-sample" style="font-size:18px;font-weight:700">Search results</td><td>18px</td><td>700</td><td>normal</td><td>normal</td></tr>
+                <tr><th scope="row">Placeholder</th><td class="type-sample" style="font-size:14px;font-style:italic">Enter a file number</td><td>14px</td><td>400</td><td>italic</td><td>normal</td></tr>
+                <tr><th scope="row">Disclaimer</th><td class="type-sample" style="font-size:12px;font-style:italic">Information last updated today</td><td>12px</td><td>400</td><td>italic</td><td>normal</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Icons</h3>
+          <p>USWDS's icon library was too limited, so we switched to Material Icons: a larger, widely adopted library with replacements for everything we needed and room to grow. We use the rounded variant throughout for consistency. When we need a custom icon, we draw it on <a href="https://m2.material.io/design/iconography/system-icons.html#grid-and-keyline-shapes" target="_blank" rel="noopener">Material's icon grid</a> so it matches the visual weight of the rest of the set.</p>
+          <p>The data table's sort icons are a good example. User feedback flagged that the original arrows were too small to tell ascending, descending and unsorted apart. Material had matches for ascending and descending, but we built the unsorted icon ourselves by combining vectors from the two.</p>
+          <figure class="figure figure--zoomable">
+            <div class="figure__frame canvas" data-theme="light">
+              <img src="../assets/img/sort-icon-before-after.png" width="1236" height="540" loading="lazy" alt="Sort icons before and after: small arrows replaced by larger Material icons for ascending, descending and unsorted.">
+            </div>
+          </figure>
+
+          <h3>Responsive grid</h3>
+          <p>We use a 12-column grid with 12px margins and gutters. The column count stays the same at every width, but component spans adjust at four breakpoints:</p>
+          <ul class="breakpoints wide" aria-label="Breakpoints">
+            <li><b>Small</b><span>320–639px</span></li>
+            <li><b>Medium</b><span>640–880px</span></li>
+            <li><b>Large</b><span>881–1440px</span></li>
+            <li><b>Extra-large</b><span>1440–1920px</span></li>
+          </ul>
+          <p>Our support range is intentionally scoped. The VA provides users' equipment, so we know exactly which resolutions they work at and can design for those.</p>
+          <figure class="figure wide figure--zoomable">
+            <div class="figure__frame canvas" data-theme="light">
+              <img src="../assets/img/grid.png" width="3520" height="900" loading="lazy" alt="The 12-column grid with 12px margins and gutters.">
+            </div>
+          </figure>
+        </section>
+
+        <section id="components">
+          <h2>Component library</h2>
+          <p>The BID Component Library houses 44 components. Most of the rework from USWDS centered on three priorities:</p>
+          <ul>
+            <li>Scaling everything down to fit high-density screens</li>
+            <li>Supporting more complex functionality carried over from the legacy system</li>
+            <li>Closing accessibility gaps inherited from both the legacy system and USWDS</li>
+          </ul>
+
+          <h3>Density</h3>
+          <p>One of the most consistent changes was reducing padding. Tighter spacing fits more on screen without hurting usability, which matters a lot for people navigating data-heavy workflows all day.</p>
+
+          <div class="compare-group wide">
+            <div class="compare">
+              <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-accordions.png" width="1856" height="2112" loading="lazy" alt="USWDS accordions with default spacing."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/bid-accordions.png" width="1856" height="1276" loading="lazy" alt="BID accordions with tighter spacing."></div></figure>
+            </div>
+            <div class="compare">
+              <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-uswds.png" width="1856" height="1088" loading="lazy" alt="USWDS combo box."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-bid.png" width="1920" height="1688" loading="lazy" alt="BID combo box with denser options and added functionality."></div></figure>
+            </div>
+            <div class="compare">
+              <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-banners.png" width="1856" height="1912" loading="lazy" alt="USWDS alert banners."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/bid-banners.png" width="1856" height="1348" loading="lazy" alt="BID alert banners with reduced padding."></div></figure>
+            </div>
+            <div class="compare">
+              <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-modal.png" width="1856" height="1165" loading="lazy" alt="USWDS modal dialog."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/bid-modal.png" width="1856" height="1165" loading="lazy" alt="BID modal dialog with tighter spacing."></div></figure>
+            </div>
+          </div>
+
+          <h3>Data table</h3>
+          <p>USWDS provides only a basic table. Our legacy system had more complex tables, yet many users still exported data to Excel to do their actual work. We're bringing commonly used Excel functionality into the data table to reduce app switching, including column resizing, column reordering and multi-column sorting.</p>
+          <p>We also added a keyboard shortcuts button. The legacy table had shortcuts, but nothing surfaced them, so keyboard users couldn't navigate effectively.</p>
+
+          <h3>Date picker</h3>
+          <p>We added on-screen keyboard instructions to the calendar date input. The USWDS component gave no indication of how to navigate the date picker, and this change aligns with <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/" target="_blank" rel="noopener">the WAI-ARIA date picker dialog pattern</a>.</p>
+          <div class="compare wide" style="--cols:3">
+            <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-uswds.png" width="686" height="720" loading="lazy" alt="USWDS date picker with no keyboard guidance."></div></figure>
+            <figure class="canvas" data-theme="light"><figcaption><span class="label">WAI-ARIA example</span></figcaption><div class="compare__img"><img src="../assets/img/wcag-date-picker.png" width="652" height="1050" loading="lazy" alt="The WAI-ARIA reference date picker, with keyboard instructions."></div></figure>
+            <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-bid.png" width="484" height="534" loading="lazy" alt="BID date picker with on-screen keyboard instructions."></div></figure>
+          </div>
+
+          <h3>Net-new components</h3>
+          <p>Beyond adapting USWDS, we introduced components to fill functional gaps USWDS doesn't cover, designed to match the visual language and accessibility standards of the rest of the library.</p>
+        </section>
+
+        <section id="templates">
+          <h2>Template library</h2>
+          <p>The BID Template Library unifies the UI across the many applications and user types within VBMS, each with its own needs. Shared organisms and templates keep the experience consistent wherever someone is working in the system. Every template supports all four breakpoints.</p>
+
+          <h3>Organisms</h3>
+          <p>Complex, reusable UI structures assembled from components. The most used:</p>
+          <ul class="cards" style="--cols:3">
+            <li><h4>Filter panel</h4><p>A left-side panel paired with data table pages. Filters sit in accordions and can be saved, renamed and deleted, so users control their frequent configurations.</p></li>
+            <li><h4>Application header and subheader</h4><p>The main navigation header shared across VBMS, followed by a subheader with local context for the part of the system the user is in.</p></li>
+            <li><h4>Veteran summary panel</h4><p>A right-side panel on veteran-specific pages showing name, date of birth, military service and awards, organized into accordions for scanning.</p></li>
+          </ul>
+
+          <h3>Templates</h3>
+          <p>Organisms and components combined into full page layouts. The most used:</p>
+          <ul class="cards">
+            <li><h4>Table, filter panel and side panel</h4><p>Standardizes spacing and responsive behavior for one of the most common page patterns in VBMS.</p></li>
+            <li><h4>Error pages</h4><p>Covers the 403, 404, 503 and 504 error states.</p></li>
+            <li><h4>Wizard</h4><p>For any multi-step process: a step indicator plus footer navigation for moving between steps and saving progress.</p></li>
+            <li><h4>Dashboard</h4><p>A template for AI-powered dashboards.</p></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <section class="next page" aria-label="Next case study">
+      <a href="../dark-mode/">
+        <span class="label">Next case study</span>
+        <span class="next__title">Dark mode for the BID Component Library
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </span>
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="page site-footer__inner">
+      <p class="site-footer__cta"><a href="../contact/">Get in touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></p>
+      <ul class="site-footer__links">
+        <li><a class="text-link" href="mailto:katherinebohorquez@gmail.com">Email</a></li>
+        <li><a class="text-link" href="https://www.linkedin.com/in/katherine-bohorquez/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+      <div class="site-footer__meta">
+        <span>© 2026 Kat Bohorquez</span>
+        <p>Set in Schibsted Grotesk and Chivo Mono, with Source Sans 3 for the BID samples. Press I to inspect this site's tokens.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

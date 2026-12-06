@@ -1,0 +1,357 @@
+(() => {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const opposite = (theme) => (theme === "dark" ? "light" : "dark");
+  const currentTheme = () => root.dataset.theme || "light";
+
+  /* ------------------------------------------------------------------
+     Theme
+     ------------------------------------------------------------------ */
+
+  const themeButtons = document.querySelectorAll("[data-theme-toggle]");
+
+  function syncThemeUI() {
+    const theme = currentTheme();
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+      const label = btn.querySelector("[data-theme-label]");
+      if (label) label.textContent = theme === "dark" ? "Dark" : "Light";
+      btn.setAttribute("aria-label", `Switch to ${opposite(theme)} theme`);
+    });
+    if (inspector.ready) inspector.refresh();
+  }
+
+  themeButtons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const next = opposite(currentTheme());
+      document.body.classList.add("is-theme-switching");
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      syncThemeUI();
+      window.setTimeout(() => document.body.classList.remove("is-theme-switching"), 400);
+    })
+  );
+
+  /* ------------------------------------------------------------------
+     Header border on scroll
+     ------------------------------------------------------------------ */
+
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------
+     Reveal on scroll
+     ------------------------------------------------------------------ */
+
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && reveals.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ------------------------------------------------------------------
+     Table of contents: active section + reading progress
+     ------------------------------------------------------------------ */
+
+  const toc = document.querySelector(".toc");
+  if (toc) {
+    const links = [...toc.querySelectorAll("a[href^='#']")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const article = document.querySelector(".prose");
+    const bar = toc.querySelector(".toc__progress");
+
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      let active = 0;
+      sections.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= line) active = i;
+      });
+      links.forEach((a, i) => {
+        a.classList.toggle("is-active", i === active);
+        if (i === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+      if (article && bar) {
+        const r = article.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (line - r.top) / (r.height - line)));
+        bar.style.setProperty("--progress", p.toFixed(3));
+      }
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  }
+
+  /* ------------------------------------------------------------------
+     Lightbox for case study images
+     ------------------------------------------------------------------ */
+
+  const zoomables = document.querySelectorAll(".figure--zoomable img, .compare img");
+  if (zoomables.length && "HTMLDialogElement" in window) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.setAttribute("aria-label", "Enlarged image");
+    const big = document.createElement("img");
+    dialog.appendChild(big);
+    document.body.appendChild(dialog);
+    dialog.addEventListener("click", () => dialog.close());
+
+    zoomables.forEach((img) => {
+      img.style.cursor = "zoom-in";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `Enlarge image: ${img.alt}`);
+      const open = () => {
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        dialog.showModal();
+      };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Copy email
+     ------------------------------------------------------------------ */
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const label = btn.querySelector("[data-copy-label]") || btn;
+    const original = label.textContent;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        label.textContent = "Copied";
+      } catch (e) {
+        label.textContent = "Press ⌘C";
+      }
+      window.setTimeout(() => (label.textContent = original), 1800);
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Token inspector
+     Reads the semantic tokens straight out of tokens.css, resolves each
+     one in both themes, then matches hovered elements' computed colors
+     back to the token (and the primitive behind it).
+     ------------------------------------------------------------------ */
+
+  const inspector = {
+    ready: false,
+    on: false,
+    tokens: { light: [], dark: [] },
+    primitives: {},
+    outline: null,
+    size: null,
+    tip: null,
+    lastTarget: null,
+    lastEvent: null,
+
+    collect() {
+      const semantic = { light: {}, dark: {} };
+      for (const sheet of document.styleSheets) {
+        if (!sheet.href || !sheet.href.includes("tokens.css")) continue;
+        let rules;
+        try {
+          rules = sheet.cssRules;
+        } catch (e) {
+          continue;
+        }
+        for (const rule of rules) {
+          if (!rule.style) continue;
+          const theme = rule.selectorText.includes("dark") ? "dark" : "light";
+          for (let i = 0; i < rule.style.length; i++) {
+            const name = rule.style[i];
+            if (!name.startsWith("--")) continue;
+            const raw = rule.style.getPropertyValue(name).trim();
+            if (name.startsWith("--color-")) {
+              const ref = raw.match(/var\(--([\w-]+)\)/);
+              semantic[theme][name.slice(2)] = ref ? ref[1] : null;
+            } else if (/^#[0-9a-f]{3,8}$/i.test(raw)) {
+              this.primitives[name.slice(2)] = raw.toLowerCase();
+            }
+          }
+        }
+      }
+
+      ["light", "dark"].forEach((theme) => {
+        const probe = document.createElement("div");
+        probe.dataset.theme = theme;
+        probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+        document.body.appendChild(probe);
+        this.tokens[theme] = Object.entries(semantic[theme]).map(([name, primitive]) => {
+          probe.style.color = `var(--${name})`;
+          return { name, primitive, rgb: getComputedStyle(probe).color };
+        });
+        probe.remove();
+      });
+    },
+
+    build() {
+      this.outline = document.createElement("div");
+      this.outline.className = "inspector-outline";
+      this.size = document.createElement("span");
+      this.size.className = "inspector-outline__size";
+      this.outline.appendChild(this.size);
+
+      this.tip = document.createElement("div");
+      this.tip.className = "inspector-tip";
+      this.tip.setAttribute("aria-hidden", "true");
+
+      this.banner = document.createElement("div");
+      this.banner.className = "inspector-banner";
+      this.banner.innerHTML =
+        "<span>Inspecting tokens. Hover anything.</span><button type='button'>Done <span aria-hidden='true'>(esc)</span></button>";
+      this.banner.querySelector("button").addEventListener("click", () => this.toggle(false));
+
+      document.body.append(this.outline, this.tip, this.banner);
+      this.ready = true;
+    },
+
+    toggle(force) {
+      if (!this.ready) {
+        this.collect();
+        this.build();
+      }
+      this.on = typeof force === "boolean" ? force : !this.on;
+      root.classList.toggle("is-inspecting", this.on);
+      document.querySelectorAll("[data-inspect-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(this.on)));
+      if (!this.on) this.lastTarget = null;
+    },
+
+    refresh() {
+      if (this.on && this.lastEvent) this.inspect(this.lastEvent);
+    },
+
+    themeOf(el) {
+      const scoped = el.closest("[data-theme]");
+      return scoped ? scoped.dataset.theme : currentTheme();
+    },
+
+    match(rgb, theme, prefer) {
+      const list = this.tokens[theme] || [];
+      const hits = list.filter((t) => t.rgb === rgb);
+      return hits.find((t) => prefer.some((p) => t.name.startsWith(p))) || hits[0] || null;
+    },
+
+    hex(rgb) {
+      const m = rgb.match(/\d+(\.\d+)?/g);
+      if (!m) return rgb;
+      const [r, g, b] = m.map(Number);
+      return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+    },
+
+    row(key, rgb, token) {
+      const sw = `<span class="inspector-tip__swatch" style="background:${rgb}"></span>`;
+      if (!token) return `<div class="inspector-tip__row"><span class="inspector-tip__key">${key}</span><span>${sw}${this.hex(rgb)} <span class="inspector-tip__ref">(raw value)</span></span></div>`;
+      const prim = token.primitive ? `${token.primitive} · ${this.primitives[token.primitive] || this.hex(rgb)}` : this.hex(rgb);
+      return `<div class="inspector-tip__row"><span class="inspector-tip__key">${key}</span><span>${sw}${token.name}<br><span class="inspector-tip__ref">↳ ${prim}</span></span></div>`;
+    },
+
+    inspect(e) {
+      this.lastEvent = e;
+      let el = e.target;
+      if (!(el instanceof Element) || el.closest(".inspector-banner")) {
+        this.outline.style.display = "none";
+        this.tip.style.display = "none";
+        return;
+      }
+      this.outline.style.display = "";
+      this.tip.style.display = "";
+      const theme = this.themeOf(el);
+      const cs = getComputedStyle(el);
+
+      // Background: nearest ancestor that paints one.
+      let bgEl = el;
+      let bg = cs.backgroundColor;
+      while (bgEl && (bg === "rgba(0, 0, 0, 0)" || bg === "transparent")) {
+        bgEl = bgEl.parentElement;
+        bg = bgEl ? getComputedStyle(bgEl).backgroundColor : "rgb(255, 255, 255)";
+      }
+
+      const rows = [];
+      const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (hasText || el.matches("a, button, h1, h2, h3, h4, p, li, dt, dd, span, code, b, strong, td, th, figcaption")) {
+        rows.push(this.row("text", cs.color, this.match(cs.color, theme, ["color-text-", "color-link-"])));
+      }
+      rows.push(this.row("fill", bg, this.match(bg, bgEl ? this.themeOf(bgEl) : theme, ["color-surface-"])));
+      if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none") {
+        rows.push(this.row("border", cs.borderTopColor, this.match(cs.borderTopColor, theme, ["color-border-"])));
+      }
+      const family = cs.fontFamily.split(",")[0].replace(/["']/g, "");
+      const lh = cs.lineHeight === "normal" ? "normal" : `${Math.round(parseFloat(cs.lineHeight))}`;
+      rows.push(
+        `<div class="inspector-tip__row"><span class="inspector-tip__key">type</span><span>${family} ${cs.fontWeight}<br><span class="inspector-tip__ref">${Math.round(parseFloat(cs.fontSize))}/${lh}${cs.letterSpacing !== "normal" ? " · " + cs.letterSpacing : ""}</span></span></div>`
+      );
+
+      const cls = el.classList[0] ? `.${el.classList[0]}` : "";
+      this.tip.innerHTML = `<div class="inspector-tip__el">&lt;${el.tagName.toLowerCase()}&gt;${cls} · ${theme}</div>${rows.join("")}`;
+
+      const rect = el.getBoundingClientRect();
+      Object.assign(this.outline.style, {
+        left: `${rect.left}px`,
+        top: `${rect.top}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+      });
+      this.size.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+      this.size.style.top = rect.top < 24 ? `${rect.height + 2}px` : "-20px";
+
+      const pad = 16;
+      const tw = this.tip.offsetWidth;
+      const th = this.tip.offsetHeight;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + tw > window.innerWidth - 8) x = e.clientX - tw - pad;
+      if (y + th > window.innerHeight - 8) y = e.clientY - th - pad;
+      this.tip.style.left = `${Math.max(8, x)}px`;
+      this.tip.style.top = `${Math.max(8, y)}px`;
+    },
+  };
+
+  document.querySelectorAll("[data-inspect-toggle]").forEach((btn) => btn.addEventListener("click", () => inspector.toggle()));
+
+  document.addEventListener("mousemove", (e) => {
+    if (inspector.on) inspector.inspect(e);
+  });
+
+  document.addEventListener(
+    "scroll",
+    () => {
+      if (inspector.on && inspector.lastEvent) inspector.inspect(inspector.lastEvent);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("keydown", (e) => {
+    const typing = e.target.closest && e.target.closest("input, textarea, [contenteditable]");
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "i" || e.key === "I") inspector.toggle();
+    if (e.key === "Escape" && inspector.on) inspector.toggle(false);
+  });
+
+  syncThemeUI();
+})();
