@@ -53,6 +53,45 @@
   }
 
   /* ------------------------------------------------------------------
+     Bookshelf: click a cover to open it to my review. One book open at a
+     time; click the page, press Escape or open another book to close.
+     ------------------------------------------------------------------ */
+
+  const bookCovers = document.querySelectorAll(".book__cover[aria-controls]");
+
+  const setBook = (cover, open) => {
+    const book = cover.closest(".book");
+    book.classList.toggle("is-open", open);
+    cover.setAttribute("aria-expanded", String(open));
+    const title = cover.querySelector(".book__cover-title").textContent;
+    cover.setAttribute("aria-label", `${title}: ${open ? "close" : "open"} my review`);
+  };
+
+  bookCovers.forEach((cover) => {
+    cover.addEventListener("click", () => {
+      const opening = cover.getAttribute("aria-expanded") !== "true";
+      bookCovers.forEach((other) => other !== cover && setBook(other, false));
+      setBook(cover, opening);
+    });
+
+    const page = document.getElementById(cover.getAttribute("aria-controls"));
+    page.addEventListener("click", () => {
+      setBook(cover, false);
+      cover.focus();
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    bookCovers.forEach((cover) => {
+      if (cover.getAttribute("aria-expanded") === "true") {
+        setBook(cover, false);
+        cover.focus();
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------
      Theme
      ------------------------------------------------------------------ */
 

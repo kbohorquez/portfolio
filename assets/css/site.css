@@ -797,6 +797,12 @@ button {
   padding-top: var(--space-4);
 }
 
+/* Sections that follow another section only keep the space below the
+   previous one, rather than doubling it. */
+.about-section + .about-section {
+  padding-top: 0;
+}
+
 .about-section__head {
   display: flex;
   justify-content: space-between;
@@ -824,18 +830,71 @@ button {
 /* Cover padding and type scale with the cover's width (cqi), so the
    covers hold together in a full-width row or a half-width column. */
 .book {
-  perspective: 900px;
   container-type: inline-size;
 }
 
-.book__cover {
+/* Each book is a cover (a button) over an inside page holding the
+   review. Opening swings the cover out on its left edge, like a real
+   book, and reveals the page. */
+.book__object {
   position: relative;
+  aspect-ratio: 2 / 3;
+  perspective: 2400px;
+  perspective-origin: 0 50%;
+}
+
+.book.is-open {
+  position: relative;
+  z-index: 2;
+}
+
+.book__page {
+  position: absolute;
+  inset: 0;
   display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: min(11cqi, 24px) min(10cqi, 22px);
+  overflow-y: auto;
+  border-radius: 2px 6px 6px 2px;
+  background: #fbf8f0;
+  color: #26282c;
+  box-shadow:
+    inset 10px 0 12px -8px rgb(0 0 0 / 0.18),
+    0 18px 30px -16px rgb(10 12 20 / 0.35);
+  visibility: hidden;
+  transition: visibility 0s linear 0.6s;
+}
+
+.book__page .label {
+  color: #5f6167;
+}
+
+.book__review {
+  font-size: clamp(11px, 6cqi, 0.9375rem);
+  line-height: 1.45;
+}
+
+.book.is-open .book__page {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.book__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   flex-direction: column;
   justify-content: space-between;
   aspect-ratio: 2 / 3;
   padding: min(11cqi, 24px) min(10cqi, 22px) min(10cqi, 22px) min(15cqi, 30px);
   overflow: hidden;
+  z-index: 1;
   border-radius: 2px 6px 6px 2px;
   background: var(--cover);
   color: var(--cover-ink);
@@ -845,10 +904,37 @@ button {
     0 1px 1px rgb(0 0 0 / 0.08),
     0 18px 30px -16px rgb(10 12 20 / 0.45);
   transform-origin: left center;
-  transition: transform 0.5s var(--motion-ease), box-shadow 0.5s var(--motion-ease);
+  transition:
+    transform 0.6s var(--motion-ease),
+    box-shadow 0.6s var(--motion-ease),
+    filter 0.6s var(--motion-ease);
 }
 
-.book:hover .book__cover {
+.book__cover:focus-visible {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 3px;
+}
+
+/* Open: the cover swings out and its inside shows as a darker flap,
+   so the title and author fade out partway through the swing. */
+.book.is-open .book__cover {
+  transform: rotateY(-115deg);
+  box-shadow: none;
+  filter: brightness(0.75);
+}
+
+.book__cover > span,
+.book__cover::after {
+  transition: opacity 0.15s linear 0.15s;
+}
+
+.book.is-open .book__cover > span,
+.book.is-open .book__cover::after {
+  opacity: 0;
+  transition-delay: 0.1s;
+}
+
+.book:not(.is-open):hover .book__cover {
   transform: rotateY(-14deg) translateX(4px);
   box-shadow:
     inset 6px 0 0 rgb(0 0 0 / 0.12),
@@ -858,8 +944,18 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book:hover .book__cover {
+  .book:not(.is-open):hover .book__cover {
     transform: none;
+  }
+
+  /* No swing: the cover simply disappears to show the page. */
+  .book__cover {
+    transition: none;
+  }
+
+  .book.is-open .book__cover {
+    transform: none;
+    visibility: hidden;
   }
 }
 
