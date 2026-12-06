@@ -5,6 +5,54 @@
   const currentTheme = () => root.dataset.theme || "light";
 
   /* ------------------------------------------------------------------
+     Welcome typewriter (home page, first load of the session)
+     The head script adds .has-intro to <html>, which shows the screen
+     before first paint. Here we type the line out, hold, then fade the
+     screen away. Click or any key skips it.
+     ------------------------------------------------------------------ */
+
+  const introScreen = document.querySelector(".intro-screen");
+  if (introScreen && root.classList.contains("has-intro")) {
+    const line = "Welcome to my portfolio";
+    const out = introScreen.querySelector("[data-intro-text]");
+    let done = false;
+    let timer;
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try {
+        sessionStorage.setItem("introSeen", "1");
+      } catch (e) {}
+      introScreen.classList.add("is-leaving");
+      setTimeout(() => {
+        root.classList.remove("has-intro");
+        introScreen.remove();
+      }, 600);
+    };
+
+    const type = (i) => {
+      out.textContent = line.slice(0, i);
+      if (i < line.length) {
+        // Slightly uneven keystrokes read as typing, not a ticker.
+        timer = setTimeout(() => type(i + 1), 55 + Math.random() * 55);
+      } else {
+        timer = setTimeout(finish, 900);
+      }
+    };
+
+    // Wait briefly for Chivo Mono so the letters don't swap font mid-line.
+    const fontReady = document.fonts ? document.fonts.load('400 1rem "Chivo Mono"') : Promise.resolve();
+    Promise.race([fontReady, new Promise((r) => setTimeout(r, 800))]).then(() => {
+      if (!done) timer = setTimeout(() => type(1), 250);
+    });
+
+    introScreen.addEventListener("click", finish);
+    window.addEventListener("keydown", finish, { once: true });
+  }
+
+  /* ------------------------------------------------------------------
      Theme
      ------------------------------------------------------------------ */
 

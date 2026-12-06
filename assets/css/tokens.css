@@ -43,7 +43,7 @@
   --cobalt-90: #1a2252;
 
   /* ---- Primitives: type ---- */
-  --font-family-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-family-sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-family-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* ---- Primitives: space (4px base) ---- */
@@ -97,10 +97,12 @@
   --type-label-size: 0.75rem;
 
   /* ---- Semantic: layout ---- */
-  --layout-page-padding: clamp(20px, 4vw, 56px);
-  --layout-page-max: 1440px;
-  --layout-prose-max: 680px;
+  --layout-page-padding: clamp(24px, 7vw, 96px);
+  --layout-content-max: 1200px; /* width of the content, not counting the page margins */
+  --layout-page-max: calc(var(--layout-content-max) + 2 * var(--layout-page-padding));
+  --layout-prose-max: none; /* article text fills the content column */
   --radius-media: 6px;
+  --radius-preview: 12px; /* home page project previews */
 }
 
 /* ---- Semantic: color (dark) ----

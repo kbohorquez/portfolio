@@ -169,11 +169,28 @@ button {
   height: 64px;
 }
 
+/* Header links: the name and the nav share one style. */
+.wordmark,
+.site-nav__links {
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wordmark,
+.site-nav__links a {
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+}
+
 .wordmark {
-  font-weight: 700;
-  font-size: 1.0625rem;
-  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.wordmark:hover {
+  color: var(--color-link-text-hover);
 }
 
 .site-nav {
@@ -186,13 +203,10 @@ button {
   display: flex;
   gap: clamp(var(--space-4), 2.4vw, var(--space-6));
   list-style: none;
-  font-size: var(--type-small-size);
-  font-weight: 500;
 }
 
 .site-nav__links a {
   position: relative;
-  transition: color 0.2s ease;
 }
 
 .site-nav__links a:hover {
@@ -212,17 +226,18 @@ button {
 .site-nav__tools {
   display: flex;
   gap: var(--space-2);
-  padding-left: clamp(var(--space-4), 2.4vw, var(--space-6));
-  border-left: 1px solid var(--color-border-subtle);
+  margin-left: var(--space-2);
 }
 
 .tool-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--color-border-subtle);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   font-family: var(--font-family-mono);
@@ -237,16 +252,44 @@ button {
   border-color: var(--color-border-strong);
 }
 
-.tool-button[aria-pressed="true"] {
+.tool-button[aria-pressed="true"]:not([data-theme-toggle]) {
   background: var(--color-surface-inverse);
   border-color: var(--color-surface-inverse);
   color: var(--color-text-inverse);
 }
 
 .tool-button svg {
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   flex: none;
+}
+
+/* Theme toggle: a thin-line moon in light mode (switch to dark) and a sun
+   in dark mode, in the same gray as the nav links. */
+.tool-button[data-theme-toggle] {
+  color: var(--color-text-secondary);
+}
+
+.tool-button[data-theme-toggle]:hover {
+  border-color: transparent;
+  color: var(--color-link-text-hover);
+}
+
+.theme-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon--sun,
+[data-theme="dark"] .theme-icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--sun {
+  display: block;
 }
 
 .tool-button kbd {
@@ -258,272 +301,349 @@ button {
   .site-nav__links {
     gap: var(--space-4);
   }
-
-  .site-nav__tools {
-    padding-left: var(--space-3);
-  }
-
-  .tool-button span,
-  .tool-button kbd {
-    display: none;
-  }
-
-  .tool-button {
-    width: 30px;
-    padding: 0;
-    justify-content: center;
-  }
 }
 
-@media (max-width: 520px) {
-  .wordmark .wordmark__last {
-    display: none;
+/* The full name plus three links is tight on phones. */
+@media (max-width: 420px) {
+  .wordmark,
+  .site-nav__links {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
-}
 
-@media (hover: none) {
-  .tool-button--inspect {
-    display: none;
+  .site-nav,
+  .site-nav__links {
+    gap: var(--space-3);
   }
 }
 
 /* ==========================================================================
-   Hero (home)
+   Welcome typewriter (home page, first load of the session)
    ========================================================================== */
 
-.hero {
-  border-bottom: 1px solid var(--color-border-subtle);
+.intro-screen {
+  display: none;
 }
 
-.hero__content {
-  padding-top: clamp(var(--space-8), 9vw, 136px);
-  padding-bottom: clamp(var(--space-7), 6vw, var(--space-9));
+.has-intro .intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--layout-page-padding);
+  background: var(--color-surface-base);
+  cursor: pointer;
+  transition: opacity 0.6s ease;
+  /* Safety net: if the script never runs, get out of the way anyway. */
+  animation: intro-screen-failsafe 0.4s ease 8s forwards;
 }
 
-.hero__statement {
-  max-width: 24ch;
-  font-size: clamp(1.875rem, 1.1rem + 3vw, 3.75rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+.intro-screen.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-screen__text {
+  font-family: var(--font-family-mono);
+  font-size: clamp(0.9375rem, 0.8rem + 0.8vw, 1.375rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.intro-screen__caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  animation: intro-caret 1s steps(1) infinite;
+}
+
+@keyframes intro-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-screen-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   Home
+   ========================================================================== */
+
+.intro {
+  padding-top: clamp(var(--space-7), 6vw, 104px);
+  padding-bottom: clamp(var(--space-7), 5vw, 80px);
+}
+
+/* Every page's h1 uses this one style. */
+.intro__statement,
+.page-title,
+.cs-title {
+  max-width: 20ch;
+  font-size: var(--type-title-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
-.hero__cta {
-  display: inline-block;
-  margin-top: var(--space-6);
-  font-weight: 500;
+.intro__lede {
+  margin-top: var(--space-5);
 }
 
-.hero__meta {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
-  gap: var(--space-6) clamp(var(--space-5), 4vw, var(--space-8));
-  margin-top: clamp(var(--space-8), 8vw, 128px);
+/* Same body-large size as the About page paragraphs. */
+.intro__lede,
+.about-intro__body {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.work {
+  padding-bottom: clamp(var(--space-8), 8vw, var(--space-10));
+}
+
+.work__title {
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-strong);
+  margin-bottom: clamp(var(--space-6), 4vw, var(--space-8));
 }
 
-.hero__meta dt {
-  margin-bottom: var(--space-3);
-}
-
-.hero__meta dd {
-  font-size: var(--type-small-size);
-  line-height: 1.45;
-}
-
-.hero__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  list-style: none;
-}
-
-@media (max-width: 860px) {
-  .hero__meta {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero__meta-expertise {
-    grid-column: 1 / -1;
-    order: 3;
-  }
-}
-
-/* ---- Expertise tags ---- */
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  list-style: none;
-}
-
-.tag-list li {
-  padding: 5px 12px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 999px;
-  white-space: nowrap;
-  font-size: 0.875rem;
-}
-
-/* ==========================================================================
-   Sections (home)
-   ========================================================================== */
-
-.section {
-  padding-block: clamp(var(--space-8), 9vw, var(--space-10));
-}
-
-.section + .section {
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-5);
-  margin-bottom: clamp(var(--space-7), 6vw, var(--space-9));
-}
-
-.section-title {
-  font-size: var(--type-heading-size);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-/* ---- Project ---- */
-
-.project-list {
+.work-grid {
   display: grid;
-  gap: clamp(var(--space-8), 9vw, var(--space-10));
+  gap: clamp(var(--space-7), 5vw, 72px);
   list-style: none;
 }
 
-.project {
-  display: block;
+/* Animation on the left, title and one-liner on the right. */
+.work-card {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: clamp(var(--space-6), 4vw, var(--space-8));
+  align-items: start;
 }
 
-.project__media {
+@media (max-width: 760px) {
+  .work-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* Both previews sit on white with a light dot grid. Pinned colors, not
+   theme tokens: the boxes stay light in dark mode too. */
+.work-card__media {
+  background-color: #fff;
+  background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  background-position: 8px 8px;
   position: relative;
-  aspect-ratio: 16 / 8.4;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radius-media);
-  background: var(--color-surface-sunken);
+  border-radius: var(--radius-preview);
 }
 
-.project__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: clamp(var(--space-5), 5vw, var(--space-9));
-  transition: scale 0.8s var(--motion-ease);
+/* Hovering a project zooms gently into its preview; the rounded box stays
+   put and clips the zoomed content. */
+.work-card__media > * {
+  transition: scale 0.6s cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ---- Bare media: visuals sit directly on the page ---- */
-
-.project__media--bare {
-  aspect-ratio: auto;
-  overflow: visible;
-  border-radius: 0;
-  background: none;
-}
-
-/* ---- Design system collage ----
-   Real component exports, laid out in two columns. They assemble one by
-   one when the card scrolls into view. */
-
-.ds-collage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 64px);
-  align-items: start;
-  padding-block: clamp(8px, 2vw, 24px);
-}
-
-.ds-collage__col {
-  display: grid;
-  gap: clamp(16px, 2.4vw, 32px);
-}
-
-.ds-collage__col:first-child {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-}
-
-.ds-collage__tags {
-  display: grid;
-  gap: clamp(8px, 1vw, 14px);
-}
-
-.project__media .ds-collage img {
-  position: static;
-  width: 100%;
-  height: auto;
-  padding: 0;
-  object-fit: initial;
-}
-
-.project__media .ds-collage__tags img {
-  width: clamp(56px, 8vw, 116px);
-}
-
-.ds-collage__footer {
-  grid-column: 1 / -1;
-}
-
-/* Alert exports include room for their drop shadow; pull them into line
-   with the table edges and stack them tighter. */
-.ds-collage__alerts {
-  display: grid;
-}
-
-.project__media .ds-collage__alerts img {
-  width: 109.8%;
-  max-width: none;
-  margin-left: -4.9%;
-}
-
-.project__media .ds-collage__alerts img + img {
-  margin-top: -7.6%;
-}
-
-.ds-collage__table {
-  border-radius: 4px;
-}
-
-.js .ds-piece {
-  opacity: 0;
-  translate: 0 14px;
-  transition: opacity 0.7s var(--motion-ease), translate 0.7s var(--motion-ease);
-  transition-delay: calc(var(--i, 0) * 70ms + 150ms);
-}
-
-.js .is-visible .ds-piece {
-  opacity: 1;
-  translate: 0 0;
+.work-card:hover .work-card__media > *,
+.work-card:focus-visible .work-card__media > * {
+  scale: 1.04;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .ds-piece {
-    opacity: 1;
-    translate: none;
+  .work-card__media > * {
     transition: none;
+  }
+
+  .work-card:hover .work-card__media > *,
+  .work-card:focus-visible .work-card__media > * {
+    scale: none;
   }
 }
 
-@media (max-width: 700px) {
-  .ds-collage {
-    grid-template-columns: 1fr;
+/* The year runs into a rule: "2025 ————". */
+.work-card__date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.work-card__date::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.work-card__title {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  transition: color 0.2s ease;
+}
+
+.work-card:hover .work-card__title {
+  color: var(--color-link-text-hover);
+}
+
+.work-card__meta {
+  margin-top: var(--space-3);
+  font-size: var(--type-body-size);
+  color: var(--color-text-secondary);
+}
+
+/* ---- USWDS → BID stack rebuild (design system project preview) ----
+   Six USWDS components sit in three short stacks. One at a time, top to
+   bottom, each slot crossfades to its BID version while its height eases
+   to the BID height, so the stacks visibly tighten. The whole thing then
+   fades out, resets to USWDS and starts over. 10s loop.
+
+   Each slot animates --p from 0 (USWDS) to 1 (BID). Its height and the
+   two images' opacities are all derived from --p. Set inline per slot,
+   in column widths: --ha and --hb are the USWDS and BID heights, and
+   --sa and --sb the USWDS and BID image widths (default 1). */
+
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.ds-stack {
+  container-type: size;
+}
+
+.ds-stack__inner {
+  /* Column width: the tallest column (the USWDS side nav, 2.609 widths
+     tall) fits the card's height, and all three columns fit its width. */
+  --gap: clamp(10px, 1.6cqh, 16px);
+  --pad: 7cqh;
+  --col: min(
+    calc((100cqh - 2 * var(--pad)) / 2.609),
+    calc((100cqw - 2 * var(--pad) - 6 * var(--gap)) / 3)
+  );
+  /* The block is as tall as the tallest USWDS column and sits centered
+     in the card, and each column is centered within it, so the stacks
+     tighten toward the middle as components shrink. */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--gap) * 3);
+  height: calc(var(--col) * 2.609);
+  margin-block: auto;
+  animation: ds-stack 10s infinite;
+}
+
+.ds-stack__col {
+  display: grid;
+  gap: var(--gap);
+  width: var(--col);
+}
+
+.ds-stack__slot {
+  position: relative;
+  overflow: hidden;
+  height: calc(var(--col) * (var(--ha) + (var(--hb) - var(--ha)) * var(--p)));
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+}
+
+.ds-stack__slot img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * var(--sa, 1));
+  height: auto;
+}
+
+/* USWDS fades out over the first half of the swap and BID fades in over
+   the second half, so the two never overlap into doubled text. */
+.ds-stack__a {
+  opacity: clamp(0, 1 - 2 * var(--p), 1);
+}
+
+.ds-stack__slot .ds-stack__b {
+  width: calc(100% * var(--sb, 1));
+  opacity: clamp(0, 2 * var(--p) - 1, 1);
+}
+
+/* Whole stack: visible, then fades out at 7s, resets while hidden,
+   fades back in by 8.2s. */
+@keyframes ds-stack {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  74%,
+  78% {
+    opacity: 0;
+  }
+  82%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Slot swaps start every 0.7s from 0.6s, each eased over 0.5s, then all
+   snap back to USWDS at 7.45s while the stack is hidden. */
+@keyframes ds-slot-0 {
+  0%, 6% { --p: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  11%, 74% { --p: 1; }
+  74.5%, 100% { --p: 0; }
+}
+
+@keyframes ds-slot-1 {
+  0%, 13% { --p: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  18%, 74% { --p: 1; }
+  74.5%, 100% { --p: 0; }
+}
+
+@keyframes ds-slot-2 {
+  0%, 20% { --p: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  25%, 74% { --p: 1; }
+  74.5%, 100% { --p: 0; }
+}
+
+@keyframes ds-slot-3 {
+  0%, 27% { --p: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  32%, 74% { --p: 1; }
+  74.5%, 100% { --p: 0; }
+}
+
+@keyframes ds-slot-4 {
+  0%, 34% { --p: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  39%, 74% { --p: 1; }
+  74.5%, 100% { --p: 0; }
+}
+
+@keyframes ds-slot-5 {
+  0%, 41% { --p: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  46%, 74% { --p: 1; }
+  74.5%, 100% { --p: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-stack__inner,
+  .ds-stack__slot {
+    animation: none;
   }
 
-  .ds-collage__table {
-    display: none;
+  .ds-stack__slot {
+    --p: 1;
   }
 }
 
@@ -544,17 +664,19 @@ button {
   initial-value: 0;
 }
 
+/* The dark mode preview sits inside the rounded box like the design
+   system one. Equal percentage insets keep the screen at 16:10. */
+.wipe-box .wipe {
+  inset: 7%;
+}
+
 .wipe {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  outline: 1px solid var(--color-border-subtle);
-  box-shadow: 0 1px 2px rgb(10 12 20 / 0.06), 0 30px 60px -30px rgb(10 12 20 / 0.35);
+  position: absolute;
+  inset: 0;
   animation: wipe 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.project__media .wipe img {
+.wipe img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -568,29 +690,17 @@ button {
   clip-path: inset(0 0 0 var(--wipe));
 }
 
+/* The divider runs past the top and bottom of the screen, into the
+   white box around it. */
 .wipe__line {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: -5%;
+  bottom: -5%;
   left: var(--wipe);
   width: 2px;
   margin-left: -1px;
-  background: var(--cobalt-50);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35);
+  background: #000;
   opacity: var(--wipe-line);
-}
-
-.wipe__line::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--cobalt-50);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.9);
 }
 
 @keyframes wipe {
@@ -632,157 +742,22 @@ button {
 }
 
 
-.project__body {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--space-5) clamp(var(--space-6), 6vw, var(--space-9));
-  margin-top: var(--space-5);
-}
-
-.project__title {
-  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-  transition: color 0.2s ease;
-}
-
-.project:hover .project__title {
-  color: var(--color-link-text-hover);
-}
-
-.project__summary {
-  max-width: 52ch;
-  margin-top: var(--space-4);
-  color: var(--color-text-secondary);
-}
-
-.project__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-5);
-  font-weight: 500;
-  font-size: var(--type-small-size);
-}
-
-.project__cta svg {
-  width: 16px;
-  height: 16px;
-  transition: translate 0.3s var(--motion-ease);
-}
-
-.project:hover .project__cta svg {
-  translate: 4px 0;
-}
-
-.spec {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: var(--space-5);
-  align-content: start;
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.spec > div {
-  display: contents;
-}
-
-.spec dt,
-.spec dd {
-  padding-block: 10px;
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.spec dt {
-  padding-top: 13px;
-}
-
-.spec dd {
-  font-size: var(--type-small-size);
-  line-height: 1.45;
-}
-
-@media (max-width: 860px) {
-  .project__body {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================================
-   Footer (all pages)
-   ========================================================================== */
-
-.site-footer {
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.site-footer__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-5) var(--space-7);
-  align-items: end;
-  padding-block: var(--space-7) var(--space-6);
-}
-
-.site-footer__cta {
+.section-title {
   font-size: var(--type-heading-size);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
-.site-footer__cta a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  transition: color 0.2s ease;
-}
+/* ==========================================================================
+   Footer (all pages)
+   ========================================================================== */
 
-.site-footer__cta a:hover {
-  color: var(--color-link-text-hover);
-}
-
-.site-footer__cta svg {
-  width: 0.8em;
-  height: 0.8em;
-  transition: translate 0.3s var(--motion-ease);
-}
-
-.site-footer__cta a:hover svg {
-  translate: 4px 0;
-}
-
-.site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  list-style: none;
-  font-size: var(--type-small-size);
-}
-
-.site-footer__meta {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border-subtle);
+.site-footer__inner {
+  padding-block: var(--space-6);
+  text-align: right;
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
-}
-
-.site-footer__meta p {
-  max-width: 64ch;
-}
-
-@media (max-width: 640px) {
-  .site-footer__inner {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
 }
 
 /* ==========================================================================
@@ -790,69 +765,36 @@ button {
    ========================================================================== */
 
 .page-head {
-  padding-top: clamp(var(--space-8), 9vw, 136px);
+  padding-top: clamp(var(--space-7), 6vw, 104px);
 }
 
-.page-title {
-  font-size: var(--type-title-size);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
 
 /* ==========================================================================
    About
    ========================================================================== */
 
+/* Heading with the paragraphs stacked under it, spaced like the home intro. */
 .about-intro {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-7) clamp(var(--space-6), 6vw, var(--space-9));
-  padding-bottom: clamp(var(--space-8), 8vw, var(--space-10));
-}
-
-.about-intro__aside {
-  display: grid;
   gap: var(--space-5);
-  align-content: start;
-  margin-top: var(--space-7);
-}
-
-.about-intro__aside dt {
-  margin-bottom: var(--space-2);
-}
-
-.about-intro__aside dd {
-  font-size: var(--type-small-size);
+  padding-bottom: clamp(var(--space-7), 5vw, 80px); /* same as the home intro */
 }
 
 .about-intro__body {
   display: grid;
   gap: var(--space-5);
-  max-width: 60ch;
-  padding-top: var(--space-2);
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  line-height: 1.55;
 }
 
-.about-intro__body p:not(:first-child) {
-  color: var(--color-text-secondary);
-}
 
-@media (max-width: 860px) {
-  .about-intro {
-    grid-template-columns: 1fr;
-  }
-
-  .about-intro__aside {
-    order: 3;
-    margin-top: 0;
-  }
-}
 
 .about-section {
-  padding-block: clamp(var(--space-8), 8vw, var(--space-10));
-  border-top: 1px solid var(--color-border-subtle);
+  padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+}
+
+/* The first section after the intro is spaced like "Recent work" on the
+   home page, so the two pages line up. */
+.about-intro + .about-section {
+  padding-top: var(--space-4);
 }
 
 .about-section__head {
@@ -879,8 +821,11 @@ button {
   }
 }
 
+/* Cover padding and type scale with the cover's width (cqi), so the
+   covers hold together in a full-width row or a half-width column. */
 .book {
   perspective: 900px;
+  container-type: inline-size;
 }
 
 .book__cover {
@@ -889,7 +834,7 @@ button {
   flex-direction: column;
   justify-content: space-between;
   aspect-ratio: 2 / 3;
-  padding: clamp(14px, 1.8vw, 24px) clamp(14px, 1.8vw, 22px) clamp(14px, 1.8vw, 22px) clamp(20px, 2.4vw, 30px);
+  padding: min(11cqi, 24px) min(10cqi, 22px) min(10cqi, 22px) min(15cqi, 30px);
   overflow: hidden;
   border-radius: 2px 6px 6px 2px;
   background: var(--cover);
@@ -921,7 +866,7 @@ button {
 .book__cover-title {
   position: relative;
   z-index: 1;
-  font-size: clamp(1.125rem, 0.8rem + 1.1vw, 1.75rem);
+  font-size: min(14cqi, 1.75rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -932,7 +877,7 @@ button {
   position: relative;
   z-index: 1;
   font-family: var(--font-family-mono);
-  font-size: 0.6875rem;
+  font-size: clamp(9px, 6.4cqi, 0.6875rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -996,7 +941,6 @@ button {
 
 .history {
   list-style: none;
-  border-top: 1px solid var(--color-border-strong);
 }
 
 .history li {
@@ -1043,7 +987,6 @@ button {
 }
 
 .contact-page__lede {
-  max-width: 44ch;
   margin-top: var(--space-5);
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
   line-height: 1.5;
@@ -1175,17 +1118,10 @@ button {
 }
 
 .cs-title {
-  max-width: 17ch;
   margin-top: clamp(var(--space-6), 5vw, var(--space-8));
-  font-size: var(--type-title-size);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
 }
 
 .cs-lede {
-  max-width: 50ch;
   margin-top: var(--space-6);
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
   line-height: 1.5;
@@ -1198,8 +1134,6 @@ button {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
   margin-top: clamp(var(--space-7), 6vw, var(--space-9));
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-strong);
 }
 
 .cs-meta dt {
@@ -1289,6 +1223,19 @@ button {
   background: var(--color-text-accent);
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
+}
+
+/* On wide screens the contents list hangs in the left margin so the
+   article keeps the full content width. The breakpoint is the content
+   width (--layout-content-max, 1200px) plus 264px of margin on each side
+   plus a little breathing room; update it if the content width changes. */
+@media (min-width: 1780px) {
+  .cs-layout {
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    gap: 64px;
+    max-width: calc(var(--layout-content-max) + 2 * 264px);
+    padding-inline: 0;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1820,10 +1767,16 @@ button {
   color: var(--color-text-secondary);
 }
 
-.table td.type-sample {
+/* Each style's name is set in that style, in Source Sans 3 like BID. */
+.table .type-sample {
   font-family: "Source Sans 3", sans-serif;
+  font-weight: 400; /* row headers default to bold; each style sets its own */
   color: var(--color-text-primary);
   width: 40%;
+}
+
+.table tr:last-child .type-sample {
+  border-bottom: 0;
 }
 
 /* ---- Breakpoint ruler ---- */
