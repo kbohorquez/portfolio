@@ -1,12 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .bg { fill: #141518; }
-    .fg { fill: #fbfaf7; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #e9eaee; }
-      .fg { fill: #0f1012; }
-    }
-  </style>
-  <rect class="bg" width="32" height="32" rx="7"/>
-  <text class="fg" x="16" y="21.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="-0.6">kb</text>
+  <!-- "K" in Chivo Mono SemiBold, outlined so it renders without the web font. -->
+  <rect width="32" height="32" rx="7" fill="#3d57ea"/>
+  <path fill="#ffffff" transform="translate(7.446 25.000) scale(0.02624 -0.02624)" d="M61 0V686H200.25V336.5L432 686H580L377.75 358.25L591 0H432.25L267.25 271L200.25 175.25V0Z"/>
 </svg>

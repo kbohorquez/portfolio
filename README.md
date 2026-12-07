@@ -5,9 +5,8 @@ Kat Bohorquez's product design portfolio. Plain HTML, CSS and JS, with no build 
 ## Structure
 
 ```
-index.html                         Home: short intro and project tiles
+index.html                         Home: intro, contact links and project tiles
 about/index.html                   About: bio, bookshelf, history
-contact/index.html                 Contact
 dark-mode/index.html               Case study: dark mode for the BID Component Library
 design-system-case-study/index.html  Case study: the BID Design System
 assets/css/tokens.css              Primitive + semantic tokens (light and dark)
