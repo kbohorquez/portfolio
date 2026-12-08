@@ -407,42 +407,6 @@ button {
   letter-spacing: -0.035em;
 }
 
-/* Hover a specialty in the home statement and it takes on its own color. */
-.hl {
-  --hl-ink: #e0482a;
-  transition: color 0.3s ease;
-}
-
-.hl:hover {
-  color: var(--hl-ink);
-}
-
-.hl--systems {
-  --hl-ink: #8a3ffc;
-}
-
-.hl--a11y {
-  --hl-ink: #138a52;
-}
-
-[data-theme="dark"] .hl--enterprise {
-  --hl-ink: #ff9a7d;
-}
-
-[data-theme="dark"] .hl--systems {
-  --hl-ink: #c9a8ff;
-}
-
-[data-theme="dark"] .hl--a11y {
-  --hl-ink: #6fdca3;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hl {
-    transition: none;
-  }
-}
-
 .intro__lede {
   margin-top: var(--space-5);
 }
