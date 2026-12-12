@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=67">
-  <link rel="stylesheet" href="../assets/css/site.css?v=67">
-  <script src="../assets/js/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=102">
+  <link rel="stylesheet" href="../assets/css/site.css?v=102">
+  <script src="../assets/js/site.js?v=14" defer></script>
 </head>
-<body>
+<body class="has-sidebar">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -44,64 +44,44 @@
     </div>
   </header>
 
-  <main id="main">
+  <nav class="toc" aria-label="Case study">
+    <a class="toc__back" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
+    <p class="toc__title">On this page</p>
+    <ol>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#architecture">Token architecture</a></li>
+      <li><a href="#collections">Building the collections</a></li>
+      <li><a href="#color">Color selection</a></li>
+      <li><a href="#design-handoff">Design handoff</a></li>
+      <li><a href="#dev-handoff">Developer handoff</a></li>
+      <li><a href="#maintenance">Maintenance</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ol>
+    <a class="toc__top" href="#main"><span aria-hidden="true">↑</span> Back to top</a>
+  </nav>
+
+  <main id="main" tabindex="-1">
     <header class="page cs-head">
-      <a class="back-link" href="../#work">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg>
-        All work
-      </a>
+      <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
       <h1 class="cs-title">Dark mode for the BID Component Library</h1>
       <p class="cs-lede">Users of the VA's claims platform spend eight or more hours a day in it, and dark mode was one of their most common requests. I led the work to get there: a two-layer token architecture, a WCAG AA dark palette, and a handoff that kept design and code in sync.</p>
       <dl class="cs-meta">
-        <div><dt class="label">Client</dt><dd>U.S. Department of Veterans Affairs</dd></div>
-        <div><dt class="label">Role</dt><dd>Lead designer: implementation strategy, color, coordination with the dev team</dd></div>
-        <div><dt class="label">Timeline</dt><dd>10 weeks, kickoff to developer handoff</dd></div>
+        <div><dt class="label">Role</dt><dd>Lead Designer</dd></div>
+        <div><dt class="label">Timeline</dt><dd>10 weeks</dd></div>
         <div><dt class="label">Tools</dt><dd>Figma variables, Storybook, Figma Token Exporter</dd></div>
+        <div><dt class="label">Results</dt><dd>WCAG AA compliant dark theme<br>Theme support adopted across all modernized apps</dd></div>
       </dl>
     </header>
 
     <div class="page cs-layout">
-      <nav class="toc" aria-label="On this page">
-        <span class="label">On this page</span>
-        <ol>
-          <li><a href="#overview">Overview</a></li>
-          <li><a href="#architecture">Token architecture</a></li>
-          <li><a href="#collections">Building the collections</a></li>
-          <li><a href="#color">Color selection</a></li>
-          <li><a href="#design-handoff">Design handoff</a></li>
-          <li><a href="#dev-handoff">Developer handoff</a></li>
-          <li><a href="#maintenance">Maintenance</a></li>
-          <li><a href="#reflection">Reflection</a></li>
-        </ol>
-        <div class="toc__progress" aria-hidden="true"><span></span></div>
-      </nav>
 
       <article class="prose">
-        <section id="overview">
-          <h2>Overview</h2>
-          <div class="overview">
-            <div>
-              <span class="label">My role</span>
-              <p>I was selected to spearhead the integration of dark mode into our user interface. I developed the implementation strategy, established the visual design through color selection, and coordinated closely with the design system development team throughout the process.</p>
-            </div>
-            <div>
-              <span class="label">Background</span>
-              <p>In November 2024, our team rolled out an in-app feedback tool that lets users submit suggestions directly. One of the most common requests was a dark mode theme to help ease eye strain. Most of our users spend eight or more hours a day in VBMS, so this became a priority.</p>
-            </div>
-            <div>
-              <span class="label">Objective</span>
-              <p>Develop a dark mode for the BID Design System that:</p>
-              <ul>
-                <li>Achieves at least WCAG Level AA compliance</li>
-                <li>Is tested by internal stakeholders for usability across all products</li>
-                <li>Is straightforward for designers and developers to implement</li>
-              </ul>
-            </div>
-            <div>
-              <span class="label">Timeline</span>
-              <p>This effort ran 10 weeks from kickoff to developer handoff.</p>
-            </div>
-          </div>
+        <section id="problem">
+          <h2>Problem</h2>
+          <p>In November 2024, our team rolled out an in-app feedback tool that lets users submit suggestions directly. One of the most common requests was a dark mode theme to help ease eye strain. Most of our users spend eight or more hours a day in VBMS, so this became a priority.</p>
+          <p>The design system wasn't ready for it. Components applied raw USWDS color variables directly, which worked for a single theme. Adding a second one would have meant duplicating every color decision and maintaining both by hand.</p>
+          <p>Whatever we built had to meet WCAG Level AA, hold up across all of our products, and be straightforward for designers and developers to implement.</p>
         </section>
 
         <section id="architecture">
@@ -305,6 +285,16 @@
               <img src="../assets/img/ai-summary-violets.png" width="3216" height="991" loading="lazy" alt="Violet swatches comparing the original shared token with the two new tokens for the summary card and the AI badge.">
             </div>
           </figure>
+        </section>
+
+        <section id="results">
+          <h2>Results</h2>
+          <ul class="results wide">
+            <li><b>WCAG AA dark theme</b><span>Surfaces, components and text checked against Level AA contrast in dark mode.</span></li>
+            <li><b>Two-layer token system</b><span>Every semantic token defined once in Figma, with a light and a dark value.</span></li>
+            <li><b>Reviewed in both modes</b><span>Every component checked in Storybook in light and dark before release.</span></li>
+            <li><b>A process that holds up</b><span>New tokens and color changes still follow the same update, export and review workflow.</span></li>
+          </ul>
         </section>
 
         <section id="reflection">

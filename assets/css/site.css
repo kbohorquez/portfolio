@@ -147,6 +147,8 @@ button {
    Header
    ========================================================================== */
 
+/* Full-width bar on every page: the name sits near the left edge (in
+   line with the case study sidebar) and a rule runs underneath. */
 .site-header {
   position: sticky;
   top: 0;
@@ -154,15 +156,12 @@ button {
   background: color-mix(in srgb, var(--color-surface-base) 86%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease;
-}
-
-.site-header.is-scrolled {
-  border-bottom-color: var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .site-header__inner {
+  max-width: none;
+  padding-inline: var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -319,7 +318,7 @@ button {
 }
 
 /* ==========================================================================
-   Welcome typewriter (home page, first load of the session)
+   Loading screen (home page, first load of the session)
    ========================================================================== */
 
 .intro-screen {
@@ -345,27 +344,114 @@ button {
   pointer-events: none;
 }
 
-.intro-screen__text {
-  font-family: var(--font-family-mono);
-  font-size: clamp(0.9375rem, 0.8rem + 0.8vw, 1.375rem);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Running stick figure. Each limb is a group that swings from its joint;
+   the second leg and arm run half a stride behind the first. */
+.runner {
+  width: clamp(72px, 9vw, 104px);
+  height: auto;
+  overflow: visible;
   color: var(--color-text-primary);
+  --stride: 0.66s;
 }
 
-.intro-screen__caret {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  margin-left: 0.15em;
-  vertical-align: -0.2em;
-  background: currentColor;
-  animation: intro-caret 1s steps(1) infinite;
+.runner g {
+  transform-box: view-box;
 }
 
-@keyframes intro-caret {
+.runner__body {
+  animation: runner-bob calc(var(--stride) / 2) ease-in-out infinite alternate;
+}
+
+.runner__thigh {
+  transform-origin: 50px 60px;
+  animation: runner-thigh var(--stride) ease-in-out infinite;
+}
+
+.runner__shin {
+  transform-origin: 50px 81px;
+  animation: runner-shin var(--stride) linear infinite;
+}
+
+.runner__arm {
+  transform-origin: 54px 32px;
+  translate: 5px 0;
+  animation: runner-arm var(--stride) ease-in-out infinite;
+}
+
+.runner__forearm {
+  transform-origin: 50px 47px;
+  rotate: -85deg;
+}
+
+.runner__thigh--b,
+.runner__shin--b,
+.runner__arm--b {
+  animation-delay: calc(var(--stride) / -2);
+}
+
+.runner__thigh--b,
+.runner__arm--b {
+  opacity: 0.45;
+}
+
+/* Dashes sliding left under the feet sell the forward motion. */
+.runner__ground {
+  stroke-width: 2.5;
+  stroke-dasharray: 10 14;
+  opacity: 0.35;
+  animation: runner-ground calc(var(--stride) * 1.2) linear infinite;
+}
+
+@keyframes runner-thigh {
+  0%,
+  100% {
+    rotate: -42deg;
+  }
   50% {
-    opacity: 0;
+    rotate: 34deg;
+  }
+}
+
+@keyframes runner-shin {
+  0% {
+    rotate: 20deg;
+  }
+  35% {
+    rotate: 15deg;
+  }
+  55% {
+    rotate: 55deg;
+  }
+  75% {
+    rotate: 105deg;
+  }
+  100% {
+    rotate: 20deg;
+  }
+}
+
+@keyframes runner-arm {
+  0%,
+  100% {
+    rotate: 40deg;
+  }
+  50% {
+    rotate: -45deg;
+  }
+}
+
+@keyframes runner-bob {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes runner-ground {
+  to {
+    stroke-dashoffset: 24;
   }
 }
 
@@ -416,7 +502,6 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-5) var(--space-7);
-  margin-top: clamp(var(--space-7), 5vw, 72px);
   padding-top: var(--space-5);
   border-top: 1px solid var(--color-border-subtle);
 }
@@ -472,6 +557,35 @@ button {
   }
 }
 
+/* ---- Line figures ----
+   Small single-weight drawings in the accent ink, in the spirit of the
+   loading screen's runner. Each one stands or sits on an edge of the page. */
+.line-figure {
+  display: block;
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.facts-wrap {
+  position: relative;
+  margin-top: clamp(var(--space-7), 5vw, 72px);
+}
+
+/* Reads on the top edge of the wood band, legs hanging over. The seat line
+   is 56 units down the drawing, drawn at 1.5x, so it's lifted 84px. */
+.line-figure--reader {
+  position: absolute;
+  top: -84px;
+  right: 6%;
+  width: 60px;
+  height: 120px;
+  stroke-width: 1.1; /* drawn 1.5x, so this renders at the same 1.6px */
+}
+
 /* Same body-large size as the About page paragraphs. */
 .intro__lede,
 .about-intro__body {
@@ -511,13 +625,16 @@ button {
 
 /* Both previews sit on white with a light dot grid. Pinned colors, not
    theme tokens: the boxes stay light in dark mode too. */
+/* Preview backdrop: a light surface with a faint square grid. */
 .work-card__media {
-  --media-bg: #fff;
-  --media-dot: #d4d4d8;
+  --media-bg: #f6f6f4;
+  --media-line: rgb(0 0 0 / 0.06);
   background-color: var(--media-bg);
-  background-image: radial-gradient(circle, var(--media-dot) 1px, transparent 1.4px);
-  background-size: 16px 16px;
-  background-position: 8px 8px;
+  background-image:
+    linear-gradient(var(--media-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--media-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -527,7 +644,7 @@ button {
 /* Each preview can carry its own backdrop color. */
 .work-card__media.wipe-box {
   --media-bg: #26272b;
-  --media-dot: #3d3e44;
+  --media-line: rgb(255 255 255 / 0.06);
 }
 
 /* The wipe line is black by default; on the dark backdrop it turns light
@@ -1192,27 +1309,146 @@ button {
 
 /* ---- History ---- */
 
+/* History as a timeline: a navy spine down the middle, entries alternating
+   left and right. Each entry hangs off a dashed connector that runs from a
+   dot on the spine out to a ring at the outer edge. Entries overlap
+   vertically a little so the two sides interleave. */
 .history {
+  --spine-gap: clamp(48px, 8vw, 112px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--spine-gap);
+  padding-block: var(--space-5) var(--space-3);
   list-style: none;
 }
 
-.history li {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-3) var(--space-7);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--color-border-subtle);
+.history::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--color-border-strong);
 }
 
-.history li:last-child {
-  border-bottom: 1px solid var(--color-border-subtle);
+.history__item {
+  position: relative;
+  padding-top: var(--space-6);
+}
+
+.history__item + .history__item {
+  margin-top: calc(-1 * var(--space-8));
+}
+
+/* Each entry gets its own row so the sides alternate in order. */
+.history__item:nth-child(1) {
+  grid-row: 1;
+}
+
+.history__item:nth-child(2) {
+  grid-row: 2;
+}
+
+.history__item:nth-child(3) {
+  grid-row: 3;
+}
+
+.history__item:nth-child(4) {
+  grid-row: 4;
+}
+
+.history__item:nth-child(5) {
+  grid-row: 5;
+}
+
+.history__item:nth-child(6) {
+  grid-row: 6;
+}
+
+.history__item:nth-child(7) {
+  grid-row: 7;
+}
+
+.history__item:nth-child(8) {
+  grid-row: 8;
+}
+
+.history__item:nth-child(odd) {
+  grid-column: 1;
+  text-align: right;
+}
+
+.history__item:nth-child(even) {
+  grid-column: 2;
+}
+
+/* Dashed connector, from the outer edge to the spine. */
+.history__item::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: calc(-1 * var(--spine-gap) / 2);
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.history__item:nth-child(even)::before {
+  left: calc(-1 * var(--spine-gap) / 2);
+  right: 0;
+}
+
+/* Solid dot where the connector meets the spine. */
+.history__item::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: calc(-1 * var(--spine-gap) / 2 - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.history__item:nth-child(even)::after {
+  right: auto;
+  left: calc(-1 * var(--spine-gap) / 2 - 3.5px);
+}
+
+/* Ring at the outer end of the connector. */
+.history__node {
+  position: absolute;
+  top: 1px;
+  left: -10px;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface-base);
+}
+
+.history__item:nth-child(odd) .history__node {
+  left: -10px;
+}
+
+.history__item:nth-child(even) .history__node {
+  left: auto;
+  right: -10px;
+}
+
+.history__date {
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 
 .history__role {
+  margin-top: var(--space-2);
   font-size: var(--type-subheading-size);
   font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.3;
+  line-height: 1.25;
+  color: var(--color-text-primary);
 }
 
 .history__org {
@@ -1220,18 +1456,47 @@ button {
   color: var(--color-text-secondary);
 }
 
-.history .label {
-  margin-top: var(--space-3);
-}
-
 .history__desc {
+  margin-top: var(--space-3);
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
+/* Narrow screens: spine on the left, every entry to its right. */
 @media (max-width: 760px) {
-  .history li {
-    grid-template-columns: 1fr;
+  .history {
+    --spine-gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: var(--spine-gap);
+  }
+
+  .history::before {
+    left: calc(var(--spine-gap) / 2);
+  }
+
+  .history__item:nth-child(n) {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  .history__item + .history__item {
+    margin-top: var(--space-6);
+  }
+
+  .history__item:nth-child(n)::before {
+    left: calc(-1 * var(--spine-gap) / 2);
+    right: 0;
+  }
+
+  .history__item:nth-child(n)::after {
+    right: auto;
+    left: calc(-1 * var(--spine-gap) / 2 - 3.5px);
+  }
+
+  .history__item:nth-child(n) .history__node {
+    left: auto;
+    right: -10px;
   }
 }
 
@@ -1243,27 +1508,21 @@ button {
   padding-top: clamp(var(--space-6), 5vw, var(--space-8));
 }
 
+/* Small-screen twin of the sidebar's ← Back to work link. */
 .back-link {
   display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--type-small-size);
+  gap: 6px;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
   color: var(--color-text-secondary);
   transition: color 0.2s ease;
 }
 
 .back-link:hover {
-  color: var(--color-link-text-hover);
-}
-
-.back-link svg {
-  width: 16px;
-  height: 16px;
-  transition: translate 0.3s var(--motion-ease);
-}
-
-.back-link:hover svg {
-  translate: -3px 0;
+  color: var(--color-text-primary);
 }
 
 .cs-title {
@@ -1280,9 +1539,11 @@ button {
 
 .cs-meta {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr); /* short role/timeline, roomier tools/results */
   gap: var(--space-5);
   margin-top: clamp(var(--space-7), 6vw, var(--space-9));
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle); /* subtle rule under the title and lede */
 }
 
 .cs-meta dt {
@@ -1297,7 +1558,6 @@ button {
 @media (max-width: 860px) {
   .cs-meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-5);
   }
 }
 
@@ -1314,87 +1574,135 @@ button {
 }
 
 
-/* ---- Body layout: table of contents + article ---- */
+/* ---- Body layout ---- */
 
 .cs-layout {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: clamp(var(--space-6), 6vw, var(--space-9));
   padding-top: clamp(var(--space-8), 8vw, var(--space-10));
-  padding-bottom: clamp(var(--space-8), 8vw, var(--space-10));
+  padding-bottom: var(--space-5);
+}
+
+/* ---- Sidebar: back link, section links, back to top ----
+   Fixed to the left edge under the header, full height. The page content
+   and footer shift right to make room. Hidden on narrow screens, where the
+   back link at the top of the case study takes over. */
+
+:root {
+  --sidebar-width: 220px;
 }
 
 .toc {
-  position: sticky;
-  top: 96px;
-  align-self: start;
+  display: none;
 }
 
-.toc ol {
-  display: grid;
-  gap: 2px;
-  margin-top: var(--space-4);
-  list-style: none;
-  border-left: 1px solid var(--color-border-subtle);
+@media (min-width: 961px) {
+  .has-sidebar main,
+  .has-sidebar .site-footer {
+    margin-left: var(--sidebar-width);
+  }
+
+  .has-sidebar .cs-head .back-link {
+    display: none;
+  }
+
+  .toc {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    border-right: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-base);
+    overflow-y: auto;
+  }
 }
 
 .toc a {
-  display: block;
-  margin-left: -1px;
-  padding: 5px 0 5px var(--space-4);
-  border-left: 1px solid transparent;
-  font-size: 0.875rem;
-  line-height: 1.35;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
   color: var(--color-text-secondary);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .toc a:hover {
   color: var(--color-text-primary);
 }
 
-.toc a.is-active {
-  color: var(--color-text-primary);
-  border-left-color: var(--color-text-accent);
+/* Back to work and Back to top share a small tinted chip. */
+.toc__back,
+.toc__top {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--color-surface-sunken);
 }
 
-.toc__progress {
-  margin-top: var(--space-5);
-  height: 2px;
-  background: var(--color-border-subtle);
-  overflow: hidden;
+.toc ol {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-5); /* keeps Back to top clear of a long list */
+  list-style: none;
 }
 
-.toc__progress span {
+
+/* Same mono caps as the back links; the section links under it are body text. */
+.toc__title {
+  margin-top: var(--space-4);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* A little hand-drawn wave: between the back link and "On this page",
+   and above each case study section heading. */
+.toc__title::before,
+.prose h2::before {
+  content: "";
   display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--color-text-accent);
-  transform-origin: left;
-  transform: scaleX(var(--progress, 0));
+  width: 52px;
+  height: 8px;
+  margin-bottom: var(--space-4);
+  background: var(--color-border-subtle);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 8'%3E%3Cpath d='M1.5 4.5c3-4 5.5-4 8.2 0s5.2 4 8.2 0 5.5-4 8.2 0 5.2 4 8.2 0 5.5-4 8.2 0 5.2 4 6.5 1' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 8'%3E%3Cpath d='M1.5 4.5c3-4 5.5-4 8.2 0s5.2 4 8.2 0 5.5-4 8.2 0 5.2 4 8.2 0 5.5-4 8.2 0 5.2 4 6.5 1' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* On wide screens the contents list hangs in the left margin so the
-   article keeps the full content width. The breakpoint is the content
-   width (--layout-content-max, 1200px) plus 264px of margin on each side
-   plus a little breathing room; update it if the content width changes. */
-@media (min-width: 1780px) {
-  .cs-layout {
-    grid-template-columns: 200px minmax(0, 1fr) 200px;
-    gap: 64px;
-    max-width: calc(var(--layout-content-max) + 2 * 264px);
-    padding-inline: 0;
-  }
+.toc ol a {
+  display: block;
+  padding-block: 6px;
+  font-family: var(--font-family-sans);
+  font-size: var(--type-small-size);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
-@media (max-width: 960px) {
-  .cs-layout {
-    grid-template-columns: 1fr;
-  }
+.toc ol a.is-active {
+  color: var(--color-nav-active);
+}
 
-  .toc {
-    display: none;
-  }
+/* Appears once the reader has scrolled a screen or so. */
+.toc__top {
+  margin-top: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, color 0.2s ease;
+}
+
+.toc.is-scrolled .toc__top {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ---- Article typography ---- */
@@ -1404,7 +1712,6 @@ button {
 }
 
 .prose > section > .wide,
-.prose > section > .overview,
 .prose > section > .reflection,
 .prose > section > .cards {
   max-width: 1040px;
@@ -1412,8 +1719,6 @@ button {
 
 .prose h2 {
   margin-top: clamp(var(--space-8), 8vw, 128px);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-strong);
   font-size: var(--type-heading-size);
   font-weight: 600;
   line-height: 1.1;
@@ -1422,6 +1727,10 @@ button {
 
 .prose > section:first-child > h2:first-child {
   margin-top: 0;
+}
+
+.prose h2::before {
+  margin-bottom: var(--space-5);
 }
 
 .prose h3 {
@@ -1496,33 +1805,6 @@ button {
 }
 
 /* ---- Overview grid ---- */
-
-.overview {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-7) clamp(var(--space-6), 5vw, var(--space-8));
-  margin-top: var(--space-6);
-}
-
-.overview > div > .label {
-  display: block;
-  margin-bottom: var(--space-3);
-}
-
-.overview p,
-.overview ul {
-  margin-top: 0;
-}
-
-.overview p + ul {
-  margin-top: var(--space-3);
-}
-
-@media (max-width: 700px) {
-  .overview {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* ---- Canvas ----
    Most diagrams were drawn on a light artboard with transparent
@@ -2047,6 +2329,41 @@ button {
   margin-top: var(--space-2);
   font-size: 0.875rem;
   color: var(--color-text-secondary);
+}
+
+/* ---- Results ---- */
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) clamp(var(--space-6), 5vw, var(--space-8));
+  margin-top: var(--space-6) !important;
+  list-style: none;
+}
+
+.results li {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.results b {
+  display: block;
+  font-size: var(--type-subheading-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.results span {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 760px) {
+  .results {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---- Reflection ---- */

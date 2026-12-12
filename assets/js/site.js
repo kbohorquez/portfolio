@@ -5,18 +5,15 @@
   const currentTheme = () => root.dataset.theme || "light";
 
   /* ------------------------------------------------------------------
-     Welcome typewriter (home page, first load of the session)
+     Loading screen (home page, first load of the session)
      The head script adds .has-intro to <html>, which shows the screen
-     before first paint. Here we type the line out, hold, then fade the
-     screen away. Click or any key skips it.
+     before first paint. A stick figure runs in place for a moment, then
+     the screen fades away. Click or any key skips it.
      ------------------------------------------------------------------ */
 
   const introScreen = document.querySelector(".intro-screen");
   if (introScreen && root.classList.contains("has-intro")) {
-    const line = "Welcome to my portfolio";
-    const out = introScreen.querySelector("[data-intro-text]");
     let done = false;
-    let timer;
 
     const finish = () => {
       if (done) return;
@@ -32,21 +29,7 @@
       }, 600);
     };
 
-    const type = (i) => {
-      out.textContent = line.slice(0, i);
-      if (i < line.length) {
-        // Slightly uneven keystrokes read as typing, not a ticker.
-        timer = setTimeout(() => type(i + 1), 55 + Math.random() * 55);
-      } else {
-        timer = setTimeout(finish, 900);
-      }
-    };
-
-    // Wait briefly for Chivo Mono so the letters don't swap font mid-line.
-    const fontReady = document.fonts ? document.fonts.load('400 1rem "Chivo Mono"') : Promise.resolve();
-    Promise.race([fontReady, new Promise((r) => setTimeout(r, 800))]).then(() => {
-      if (!done) timer = setTimeout(() => type(1), 250);
-    });
+    const timer = setTimeout(finish, 2200);
 
     introScreen.addEventListener("click", finish);
     window.addEventListener("keydown", finish, { once: true });
@@ -155,19 +138,18 @@
   }
 
   /* ------------------------------------------------------------------
-     Table of contents: active section + reading progress
+     Case study sidebar: highlight the section in view, and show
+     "Back to top" once the reader has scrolled down.
      ------------------------------------------------------------------ */
 
   const toc = document.querySelector(".toc");
   if (toc) {
-    const links = [...toc.querySelectorAll("a[href^='#']")];
+    const links = [...toc.querySelectorAll("ol a[href^='#']")];
     const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const article = document.querySelector(".prose");
-    const bar = toc.querySelector(".toc__progress");
 
     const update = () => {
       const line = window.innerHeight * 0.3;
-      let active = 0;
+      let active = -1;
       sections.forEach((s, i) => {
         if (s.getBoundingClientRect().top <= line) active = i;
       });
@@ -176,15 +158,17 @@
         if (i === active) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
       });
-      if (article && bar) {
-        const r = article.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (line - r.top) / (r.height - line)));
-        bar.style.setProperty("--progress", p.toFixed(3));
-      }
+      toc.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.6);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+
+    toc.querySelector(".toc__top")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      document.getElementById("main")?.focus({ preventScroll: true });
+    });
   }
 
   /* ------------------------------------------------------------------

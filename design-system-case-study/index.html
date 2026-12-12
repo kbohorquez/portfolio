@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=67">
-  <link rel="stylesheet" href="../assets/css/site.css?v=67">
-  <script src="../assets/js/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=102">
+  <link rel="stylesheet" href="../assets/css/site.css?v=102">
+  <script src="../assets/js/site.js?v=14" defer></script>
 </head>
-<body>
+<body class="has-sidebar">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -44,66 +44,41 @@
     </div>
   </header>
 
-  <main id="main">
+  <nav class="toc" aria-label="Case study">
+    <a class="toc__back" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
+    <p class="toc__title">On this page</p>
+    <ol>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#structure">System structure</a></li>
+      <li><a href="#foundations">Foundations</a></li>
+      <li><a href="#components">Component library</a></li>
+      <li><a href="#templates">Template library</a></li>
+      <li><a href="#results">Results</a></li>
+    </ol>
+    <a class="toc__top" href="#main"><span aria-hidden="true">↑</span> Back to top</a>
+  </nav>
+
+  <main id="main" tabindex="-1">
     <header class="page cs-head">
-      <a class="back-link" href="../#work">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg>
-        All work
-      </a>
+      <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
       <h1 class="cs-title">The BID Design System</h1>
       <p class="cs-lede">Foundations, a component library and a template library for the Veterans Benefits Management System, the VA's claims platform. A three-person team, built on USWDS and tuned for dense, all-day workflows and Section 508 accessibility.</p>
       <dl class="cs-meta">
-        <div><dt class="label">Client</dt><dd>U.S. Department of Veterans Affairs</dd></div>
-        <div><dt class="label">Role</dt><dd>Joined as a junior designer; grew into leading the system and all three of its products</dd></div>
+        <div><dt class="label">Role</dt><dd>Design System Lead</dd></div>
         <div><dt class="label">Timeline</dt><dd>Phase 1, 2023–2024</dd></div>
-        <div><dt class="label">Scope</dt><dd>Foundations, 44 components, organisms and templates</dd></div>
+        <div><dt class="label">Scope</dt><dd>Foundations, components, organisms and templates</dd></div>
+        <div><dt class="label">Results</dt><dd>44 components across 4 breakpoints<br>Templates shared across VBMS</dd></div>
       </dl>
     </header>
 
     <div class="page cs-layout">
-      <nav class="toc" aria-label="On this page">
-        <span class="label">On this page</span>
-        <ol>
-          <li><a href="#overview">Overview</a></li>
-          <li><a href="#structure">System structure</a></li>
-          <li><a href="#foundations">Foundations</a></li>
-          <li><a href="#components">Component library</a></li>
-          <li><a href="#templates">Template library</a></li>
-        </ol>
-        <div class="toc__progress" aria-hidden="true"><span></span></div>
-      </nav>
 
       <article class="prose">
-        <section id="overview">
-          <h2>Overview</h2>
-          <div class="overview">
-            <div>
-              <span class="label">My role</span>
-              <p>I joined the design system team as a junior designer and grew into leading the design system overall, owning all three of its core products.</p>
-            </div>
-            <div>
-              <span class="label">Background</span>
-              <p>The BID Design System supports the modernization of VBMS, the web-based platform the VA uses to process veterans' compensation and pension claims. It's part of the Benefits Integrated Delivery (BID) initiative, a VA effort to modernize benefits processing while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
-            </div>
-            <div>
-              <span class="label">Objective</span>
-              <p>Phase 1 focused on building the foundation:</p>
-              <ul>
-                <li>Establishing the system foundations and tokens</li>
-                <li>Assembling the component library</li>
-                <li>Creating the first set of templates</li>
-              </ul>
-            </div>
-            <div>
-              <span class="label">Timeline</span>
-              <p>This phase spanned approximately one year.</p>
-            </div>
-          </div>
-          <ul class="stat-row wide">
-            <li><b>44</b><span>components in the library</span></li>
-            <li><b>4</b><span>responsive breakpoints</span></li>
-            <li><b>3</b><span>designers, each balancing other projects</span></li>
-          </ul>
+        <section id="problem">
+          <h2>Problem</h2>
+          <p>The BID Design System supports the modernization of VBMS, the web-based platform the VA uses to process veterans' compensation and pension claims. It's part of the Benefits Integrated Delivery (BID) initiative, a VA effort to modernize benefits processing while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
+          <p>USWDS gave us an accessible, well-documented starting point, but VBMS users work in data-heavy screens for hours at a time. Its components needed to be denser, support the complex functionality people relied on in the legacy system, and close accessibility gaps inherited from both the legacy system and USWDS itself.</p>
+          <p>Phase 1 had to lay the foundation: system foundations and tokens, a component library, and a first set of templates, built by a team of three designers who were each balancing other projects.</p>
         </section>
 
         <section id="structure">
@@ -253,6 +228,21 @@
             <li><h4>Error pages</h4><p>Covers the 403, 404, 503 and 504 error states.</p></li>
             <li><h4>Wizard</h4><p>For any multi-step process: a step indicator plus footer navigation for moving between steps and saving progress.</p></li>
             <li><h4>Dashboard</h4><p>A template for AI-powered dashboards.</p></li>
+          </ul>
+        </section>
+
+        <section id="results">
+          <h2>Results</h2>
+          <ul class="stat-row wide">
+            <li><b>44</b><span>components in the library</span></li>
+            <li><b>4</b><span>responsive breakpoints</span></li>
+            <li><b>3</b><span>designers, each balancing other projects</span></li>
+          </ul>
+          <ul class="results wide">
+            <li><b>Foundations and tokens</b><span>Color, shadows, type, icons and a responsive grid, built on USWDS.</span></li>
+            <li><b>Component library</b><span>Components scaled for dense screens, with Excel-style table features and accessibility fixes.</span></li>
+            <li><b>Template library</b><span>Shared organisms and page templates that keep VBMS applications consistent.</span></li>
+            <li><b>Junior designer to lead</b><span>I grew into leading the design system and owning all three of its core products.</span></li>
           </ul>
         </section>
       </article>
