@@ -7,8 +7,8 @@ Kat Bohorquez's product design portfolio. Plain HTML, CSS and JS, with no build 
 ```
 index.html                         Home: intro, contact links and project tiles
 about/index.html                   About: bio, bookshelf, history
-dark-mode/index.html               Case study: dark mode for the BID Component Library
-design-system-case-study/index.html  Case study: the BID Design System
+dark-mode/index.html               Case study: dark mode for the Lantern Design System
+design-system-case-study/index.html  Case study: the Lantern Design System
 assets/css/tokens.css              Primitive + semantic tokens (light and dark)
 assets/css/site.css                Components and layout (semantic tokens only)
 assets/js/site.js                  Theme toggle, token inspector, TOC, lightbox
@@ -44,9 +44,9 @@ Image frames use this (`.canvas`), because most diagrams were drawn on a light a
 - **Light/dark wipe:** the dark mode project tile on the home page sweeps between
   `wireframe-light.png` and `wireframe-dark.png` on a loop (CSS only; holds at a 50/50
   split for reduced motion).
-- **USWDS → BID morph:** the design system tile cycles through four components
+- **USWDS → Lantern morph:** the design system tile cycles through four components
   (`assets/img/ds-anim/<name>-uswds.png` / `<name>-bid.png`), crossfading each USWDS
-  version into its BID version. CSS only; 24s loop. To add a pair, copy a `.ds-pair`
+  version into its Lantern version. CSS only; 24s loop. To add a pair, copy a `.ds-pair`
   block in `index.html`, set `--i`, the width `--w`, and `--ratio` (tallest image's
   height ÷ width), then bump the loop length in `site.css`.
 - **Inspect (press I, no button):** hover any element to see its semantic tokens, the primitive

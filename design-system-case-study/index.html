@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The BID Design System · Kat Bohorquez</title>
+  <title>The Lantern Design System · Kat Bohorquez</title>
   <meta name="description" content="A redesign of USWDS components into an enterprise-ready design system for the Veterans Benefits Management System (VBMS), built for dense, data-heavy workflows.">
-  <meta property="og:title" content="The BID Design System">
+  <meta property="og:title" content="The Lantern Design System">
   <meta property="og:image" content="../assets/img/design-system-hero.png">
   <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
   <script>
@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=102">
-  <link rel="stylesheet" href="../assets/css/site.css?v=102">
-  <script src="../assets/js/site.js?v=14" defer></script>
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=105">
+  <link rel="stylesheet" href="../assets/css/site.css?v=105">
+  <script src="../assets/js/site.js?v=15" defer></script>
 </head>
 <body class="has-sidebar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
   <main id="main" tabindex="-1">
     <header class="page cs-head">
       <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
-      <h1 class="cs-title">The BID Design System</h1>
+      <h1 class="cs-title">The Lantern Design System</h1>
       <p class="cs-lede">Foundations, a component library and a template library for the Veterans Benefits Management System, the VA's claims platform. A three-person team, built on USWDS and tuned for dense, all-day workflows and Section 508 accessibility.</p>
       <dl class="cs-meta">
         <div><dt class="label">Role</dt><dd>Design System Lead</dd></div>
@@ -76,7 +76,7 @@
       <article class="prose">
         <section id="problem">
           <h2>Problem</h2>
-          <p>The BID Design System supports the modernization of VBMS, the web-based platform the VA uses to process veterans' compensation and pension claims. It's part of the Benefits Integrated Delivery (BID) initiative, a VA effort to modernize benefits processing while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
+          <p>The Lantern Design System supports the modernization of VBMS, the web-based platform the VA uses to process veterans' compensation and pension claims. It's part of the Benefits Integrated Delivery (BID) initiative, a VA effort to modernize benefits processing while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
           <p>USWDS gave us an accessible, well-documented starting point, but VBMS users work in data-heavy screens for hours at a time. Its components needed to be denser, support the complex functionality people relied on in the legacy system, and close accessibility gaps inherited from both the legacy system and USWDS itself.</p>
           <p>Phase 1 had to lay the foundation: system foundations and tokens, a component library, and a first set of templates, built by a team of three designers who were each balancing other projects.</p>
         </section>
@@ -86,8 +86,8 @@
           <h3>Atomic design</h3>
           <p>The system is structured around <a href="https://atomicdesign.bradfrost.com/" target="_blank" rel="noopener">Brad Frost's atomic design methodology</a>, a framework for building UIs from small, reusable pieces up to full page layouts. Our products map to different levels of that hierarchy:</p>
           <ul class="cards">
-            <li><h4>BID Component Library</h4><p>Foundational elements and components, with usage guidance.</p></li>
-            <li><h4>BID Template Library</h4><p>Organisms and layouts, with usage guidance.</p></li>
+            <li><h4>Component Library</h4><p>Foundational elements and components, with usage guidance.</p></li>
+            <li><h4>Template Library</h4><p>Organisms and layouts, with usage guidance.</p></li>
           </ul>
           <p>Designers pull from both libraries to compose full pages tailored to their application's needs.</p>
         </section>
@@ -164,7 +164,7 @@
 
         <section id="components">
           <h2>Component library</h2>
-          <p>The BID Component Library houses 44 components. Most of the rework from USWDS centered on three priorities:</p>
+          <p>The Component Library houses 44 components. Most of the rework from USWDS centered on three priorities:</p>
           <ul>
             <li>Scaling everything down to fit high-density screens</li>
             <li>Supporting more complex functionality carried over from the legacy system</li>
@@ -177,19 +177,19 @@
           <div class="compare-group wide">
             <div class="compare">
               <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-accordions.png" width="1856" height="2112" loading="lazy" alt="USWDS accordions with default spacing."></div></figure>
-              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/bid-accordions.png" width="1856" height="1276" loading="lazy" alt="BID accordions with tighter spacing."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">Lantern</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/bid-accordions.png" width="1856" height="1276" loading="lazy" alt="Lantern accordions with tighter spacing."></div></figure>
             </div>
             <div class="compare">
               <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-uswds.png" width="1856" height="1088" loading="lazy" alt="USWDS combo box."></div></figure>
-              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-bid.png" width="1920" height="1688" loading="lazy" alt="BID combo box with denser options and added functionality."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">Lantern</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-bid.png" width="1920" height="1688" loading="lazy" alt="Lantern combo box with denser options and added functionality."></div></figure>
             </div>
             <div class="compare">
               <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-banners.png" width="1856" height="1912" loading="lazy" alt="USWDS alert banners."></div></figure>
-              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/bid-banners.png" width="1856" height="1348" loading="lazy" alt="BID alert banners with reduced padding."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">Lantern</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/bid-banners.png" width="1856" height="1348" loading="lazy" alt="Lantern alert banners with reduced padding."></div></figure>
             </div>
             <div class="compare">
               <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-modal.png" width="1856" height="1165" loading="lazy" alt="USWDS modal dialog."></div></figure>
-              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/bid-modal.png" width="1856" height="1165" loading="lazy" alt="BID modal dialog with tighter spacing."></div></figure>
+              <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">Lantern</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/bid-modal.png" width="1856" height="1165" loading="lazy" alt="Lantern modal dialog with tighter spacing."></div></figure>
             </div>
           </div>
 
@@ -202,7 +202,7 @@
           <div class="compare wide" style="--cols:3">
             <figure class="canvas" data-theme="light"><figcaption><span class="label">USWDS</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-uswds.png" width="686" height="720" loading="lazy" alt="USWDS date picker with no keyboard guidance."></div></figure>
             <figure class="canvas" data-theme="light"><figcaption><span class="label">WAI-ARIA example</span></figcaption><div class="compare__img"><img src="../assets/img/wcag-date-picker.png" width="652" height="1050" loading="lazy" alt="The WAI-ARIA reference date picker, with keyboard instructions."></div></figure>
-            <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">BID</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-bid.png" width="484" height="534" loading="lazy" alt="BID date picker with on-screen keyboard instructions."></div></figure>
+            <figure class="canvas is-after" data-theme="light"><figcaption><span class="label">Lantern</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-bid.png" width="484" height="534" loading="lazy" alt="Lantern date picker with on-screen keyboard instructions."></div></figure>
           </div>
 
           <h3>Net-new components</h3>
@@ -211,7 +211,7 @@
 
         <section id="templates">
           <h2>Template library</h2>
-          <p>The BID Template Library unifies the UI across the many applications and user types within VBMS, each with its own needs. Shared organisms and templates keep the experience consistent wherever someone is working in the system. Every template supports all four breakpoints.</p>
+          <p>The Template Library unifies the UI across the many applications and user types within VBMS, each with its own needs. Shared organisms and templates keep the experience consistent wherever someone is working in the system. Every template supports all four breakpoints.</p>
 
           <h3>Organisms</h3>
           <p>Complex, reusable UI structures assembled from components. The most used:</p>
@@ -251,7 +251,7 @@
     <section class="next page" aria-label="Next case study">
       <a href="../dark-mode/">
         <span class="label">Next case study</span>
-        <span class="next__title">Dark mode for the BID Component Library
+        <span class="next__title">Dark mode for the Lantern Design System
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
         </span>
       </a>

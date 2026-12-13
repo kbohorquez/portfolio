@@ -28,9 +28,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=102">
-  <link rel="stylesheet" href="assets/css/site.css?v=102">
-  <script src="assets/js/site.js?v=14" defer></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=105">
+  <link rel="stylesheet" href="assets/css/site.css?v=105">
+  <script src="assets/js/site.js?v=15" defer></script>
 </head>
 <body>
   <div class="intro-screen" aria-hidden="true">
@@ -66,7 +66,14 @@
 
   <main id="main">
     <section class="page intro" aria-label="Introduction">
-      <h1 class="intro__statement intro__statement--sentence">Kat Bohorquez is a designer specializing in enterprise software, design systems, and web accessibility.</h1>
+      <h1 class="intro__statement intro__name">Kat Bohorquez</h1>
+      <p class="intro__say">
+        <span>last name pronounced <span aria-hidden="true">/ </span>boh-OR-kez<span aria-hidden="true"> /</span></span>
+        <button class="intro__say-btn" type="button" data-say="Bohórquez" data-say-audio="assets/audio/bohorquez.mp3" aria-label="Hear how to pronounce Bohorquez">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        </button>
+      </p>
+      <p class="intro__bio">A designer specializing in enterprise software, design systems, and web accessibility.</p>
       <div class="facts-wrap">
         <dl class="facts">
           <div class="facts__item">
@@ -113,7 +120,7 @@
         </li>
         <li>
           <a class="work-card" href="design-system-case-study/">
-            <div class="work-card__media ds-stack" data-theme="light" role="img" aria-label="USWDS components (accordion, alert, date picker, combo box, buttons and side navigation) rebuilt one at a time as their denser BID Design System versions.">
+            <div class="work-card__media ds-stack" data-theme="light" role="img" aria-label="USWDS components (accordion, alert, date picker, combo box, buttons and side navigation) rebuilt one at a time as their denser Lantern Design System versions.">
               <div class="ds-stack__inner">
                 <div class="ds-stack__col">
                   <div class="ds-stack__slot" style="--ha:1.138; --hb:0.688; animation-name: ds-slot-0">
@@ -149,7 +156,7 @@
             </div>
             <div class="work-card__text">
               <p class="work-card__date label">Client work</p>
-              <h3 class="work-card__title">The BID Design System (Phase 1)</h3>
+              <h3 class="work-card__title">The Lantern Design System (Phase 1)</h3>
               <p class="work-card__meta">A redesign of USWDS components into an enterprise-ready design system for the Veterans Benefits Management System (VBMS), built for dense, data-heavy workflows.</p>
             </div>
           </a>

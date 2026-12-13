@@ -224,6 +224,35 @@
   });
 
   /* ------------------------------------------------------------------
+     Name pronunciation: plays a recording if one exists at
+     data-say-audio, otherwise falls back to the browser's Spanish voice.
+     ------------------------------------------------------------------ */
+
+  document.querySelectorAll("[data-say]").forEach((btn) => {
+    const done = () => btn.classList.remove("is-playing");
+    const speak = () => {
+      if (!("speechSynthesis" in window)) return done();
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(btn.dataset.say);
+      u.lang = "es-US";
+      const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+      if (voice) u.voice = voice;
+      u.rate = 0.85;
+      u.onend = done;
+      u.onerror = done;
+      speechSynthesis.speak(u);
+    };
+    btn.addEventListener("click", () => {
+      btn.classList.add("is-playing");
+      const src = btn.dataset.sayAudio;
+      if (!src) return speak();
+      const audio = new Audio(src);
+      audio.addEventListener("ended", done);
+      audio.play().catch(speak); // no recording yet, so use the voice
+    });
+  });
+
+  /* ------------------------------------------------------------------
      Token inspector
      Reads the semantic tokens straight out of tokens.css, resolves each
      one in both themes, then matches hovered elements' computed colors
