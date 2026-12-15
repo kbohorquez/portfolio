@@ -86,7 +86,8 @@
       btn.setAttribute("aria-pressed", String(theme === "dark"));
       const label = btn.querySelector("[data-theme-label]");
       if (label) label.textContent = theme === "dark" ? "Dark" : "Light";
-      btn.setAttribute("aria-label", `Switch to ${opposite(theme)} theme`);
+      btn.setAttribute("aria-label", `Switch to ${opposite(theme)} mode`);
+      btn.dataset.tip = `switch to ${opposite(theme)} mode`;
     });
     if (inspector.ready) inspector.refresh();
   }
@@ -209,17 +210,29 @@
      Copy email
      ------------------------------------------------------------------ */
 
+  // The tooltip flips to "copied" for a moment; the hidden label
+  // announces the same thing to screen readers.
   document.querySelectorAll("[data-copy]").forEach((btn) => {
-    const label = btn.querySelector("[data-copy-label]") || btn;
-    const original = label.textContent;
+    const label = btn.querySelector("[data-copy-label]");
+    const tip = btn.dataset.tip;
+    let timer;
     btn.addEventListener("click", async () => {
+      let message;
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
-        label.textContent = "Copied";
+        message = "copied";
       } catch (e) {
-        label.textContent = "Press ⌘C";
+        message = "press ⌘C to copy";
       }
-      window.setTimeout(() => (label.textContent = original), 1800);
+      if (label) label.textContent = message;
+      if (tip) btn.dataset.tip = message;
+      btn.classList.add("is-tip-shown");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = "";
+        if (tip) btn.dataset.tip = tip;
+        btn.classList.remove("is-tip-shown");
+      }, 1800);
     });
   });
 
@@ -234,8 +247,14 @@
       if (!("speechSynthesis" in window)) return done();
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(btn.dataset.say);
+      // Only ever choose from natural-sounding voices. Otherwise leave
+      // the voice unset so the browser uses its default for es-US (the
+      // voice list loads late, so picking "any Spanish voice" made the
+      // second play sound different from the first).
       u.lang = "es-US";
-      const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+      const preferred = ["Google español de Estados Unidos", "Paulina", "Mónica", "Google español"];
+      const voices = speechSynthesis.getVoices();
+      const voice = preferred.map((name) => voices.find((v) => v.name.startsWith(name))).find(Boolean);
       if (voice) u.voice = voice;
       u.rate = 0.85;
       u.onend = done;

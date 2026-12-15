@@ -275,6 +275,55 @@ button {
   color: var(--color-link-text-hover);
 }
 
+/* Tooltips for icon buttons (theme toggle, name pronunciation).
+   Square, in the mono face; shown on hover or keyboard focus. */
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  padding: 5px 8px;
+  border-radius: 0;
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-transform: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -2px;
+  transition: opacity 0.15s ease, translate 0.15s ease, visibility 0.15s;
+  pointer-events: none;
+}
+
+/* The theme toggle sits at the right edge, so its tooltip hangs left. */
+.tool-button[data-tip]::after {
+  left: auto;
+  right: 0;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after,
+[data-tip].is-tip-shown::after {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0.3s;
+}
+
+[data-tip].is-tip-shown::after {
+  transition-delay: 0s;
+}
+
 .theme-icon {
   fill: none;
   stroke: currentColor;
@@ -540,7 +589,7 @@ button {
 }
 
 .intro__bio {
-  max-width: 32ch;
+  max-width: 46ch;
   margin-top: var(--space-6);
   font-size: clamp(1.375rem, 1.05rem + 1.2vw, 2rem);
   font-weight: 400;
@@ -584,6 +633,13 @@ button {
   transition: color 0.2s ease;
 }
 
+/* 22px icons inside a 30px target (meets the 24px minimum); the
+   negative margin keeps the icons where they were. */
+.facts__icon {
+  padding: 4px;
+  margin: -4px;
+}
+
 .facts__icon svg {
   width: 22px;
   height: 22px;
@@ -592,15 +648,6 @@ button {
 
 .facts__icon:hover {
   color: var(--color-link-text-hover);
-}
-
-/* "Copied" appears beside the mail icon after a click. */
-.facts__copied {
-  font-family: var(--font-family-mono);
-  font-size: var(--type-label-size);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
 }
 
 @media (max-width: 760px) {
