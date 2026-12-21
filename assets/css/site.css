@@ -1679,7 +1679,7 @@ button {
    back link at the top of the case study takes over. */
 
 :root {
-  --sidebar-width: 220px;
+  --sidebar-width: 240px;
 }
 
 .toc {
@@ -1770,17 +1770,44 @@ button {
 }
 
 .toc ol a {
+  position: relative;
   display: block;
   padding-block: 6px;
+  padding-left: 16px;
   font-family: var(--font-family-sans);
   font-size: var(--type-small-size);
   letter-spacing: normal;
   text-transform: none;
 }
 
+/* Current section: a small dot in the indent, so labels never shift or wrap. */
+.toc ol a::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.25s ease;
+}
+
 .toc ol a.is-active {
   color: var(--color-nav-active);
 }
+
+.toc ol a.is-active::before {
+  transform: translateY(-50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc ol a::before {
+    transition: none;
+  }
+}
+
 
 /* Appears once the reader has scrolled a screen or so. */
 .toc__top {

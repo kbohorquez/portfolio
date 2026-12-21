@@ -150,7 +150,8 @@
 
     const update = () => {
       const line = window.innerHeight * 0.3;
-      let active = -1;
+      // Always mark one section: Overview until the next one reaches the line.
+      let active = 0;
       sections.forEach((s, i) => {
         if (s.getBoundingClientRect().top <= line) active = i;
       });
