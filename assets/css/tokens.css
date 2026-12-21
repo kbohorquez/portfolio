@@ -9,11 +9,11 @@
 
 :root {
   /* ---- Primitives: paper (warm light neutrals) ---- */
-  --paper-0: #f7f4ed;
-  --paper-5: #f0ece3;
-  --paper-10: #e8e3d8;
-  --paper-20: #d8d2c4;
-  --paper-30: #c2bba9;
+  --paper-0: #fbfaf8;
+  --paper-5: #f4f3f0;
+  --paper-10: #ebeae6;
+  --paper-20: #dddbd5;
+  --paper-30: #c5c3bb;
 
   /* ---- Primitives: ink (cool dark neutrals) ---- */
   --ink-90: #141518;

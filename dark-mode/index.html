@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=111">
-  <link rel="stylesheet" href="../assets/css/site.css?v=111">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=146">
+  <link rel="stylesheet" href="../assets/css/site.css?v=146">
   <script src="../assets/js/site.js?v=19" defer></script>
 </head>
 <body class="has-sidebar">
@@ -65,7 +65,7 @@
     <header class="page cs-head">
       <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
       <h1 class="cs-title">Dark mode for the Lantern Design System</h1>
-      <p class="cs-lede">Users of the VA's claims platform spend eight or more hours a day in it, and dark mode was one of their most common requests. I led the work to get there: a two-layer token architecture, a WCAG AA dark palette, and a handoff that kept design and code in sync.</p>
+      <p class="cs-lede">Users of a government case-management platform spend eight or more hours a day in it, and dark mode was one of their most common requests. I led the work to get there: a two-layer token architecture, a WCAG AA dark palette, and a handoff that kept design and code in sync.</p>
       <dl class="cs-meta">
         <div><dt class="label">Role</dt><dd>Lead Designer</dd></div>
         <div><dt class="label">Timeline</dt><dd>10 weeks</dd></div>
@@ -79,7 +79,7 @@
       <article class="prose">
         <section id="problem">
           <h2>Problem</h2>
-          <p>In November 2024, our team rolled out an in-app feedback tool that lets users submit suggestions directly. One of the most common requests was a dark mode theme to help ease eye strain. Most of our users spend eight or more hours a day in VBMS, so this became a priority.</p>
+          <p>In November 2024, our team rolled out an in-app feedback tool that lets users submit suggestions directly. One of the most common requests was a dark mode theme to help ease eye strain. Most of our users spend eight or more hours a day in the platform, so this became a priority.</p>
           <p>The design system wasn't ready for it. Components applied raw USWDS color variables directly, which worked for a single theme. Adding a second one would have meant duplicating every color decision and maintaining both by hand.</p>
           <p>Whatever we built had to meet WCAG Level AA, hold up across all of our products, and be straightforward for designers and developers to implement.</p>
         </section>
@@ -89,32 +89,53 @@
           <p>Previously, the design system applied raw USWDS color variables directly to components. That flat structure worked for a single theme, but couldn't support multiple modes without significant duplication and maintenance overhead. We landed on a two-layer token architecture, with a naming convention proposed by the developers so it would feel intuitive on both sides of the handoff.</p>
 
           <h3>Primitive tokens</h3>
-          <p>Primitives align with the USWDS color palette and represent fixed, literal values. For example, <code>blue-60v</code> is the hex code <code>#005EA2</code>. Their names follow the USWDS system color token convention:</p>
+          <p>Primitives align with the USWDS color palette and represent fixed, literal values. For example, <code>--blue-60v</code> is the hex code <code>#005EA2</code>. Their names follow the USWDS system color token convention:</p>
 
           <div class="formula">
-            <div class="formula__expr" aria-label="family, dash, grade, variant">
-              <span class="formula__part">family</span>
+            <div class="formula__expr" aria-label="family, dash, grade, variant (optional)">
+              <span class="formula__part fp-1">family</span>
               <span class="formula__sep">-</span>
-              <span class="formula__part">grade</span>
-              <span class="formula__part formula__part--optional">variant</span>
+              <span class="formula__part fp-2">grade</span>
+              <span class="formula__part fp-3 formula__part--optional">variant</span>
             </div>
-            <p class="formula__example">e.g. <b>blue</b>-<b>60</b><b>v</b> · <b>gray-cool</b>-<b>87</b></p>
+            <p class="formula__example">e.g. --<b class="fp-1">blue</b>-<b class="fp-2">60</b><b class="fp-3">v</b> · --<b class="fp-1">gray-cool</b>-<b class="fp-2">87</b></p>
             <dl>
-              <dt>family</dt><dd>The color family the token belongs to, such as blue, gray-cool, or red-warm.</dd>
-              <dt>grade</dt><dd>A number from 1–90 for lightness to darkness. Lower is lighter, higher is darker (e.g. 5, 80).</dd>
-              <dt>variant</dt><dd>A more saturated version of the color family, written as v (e.g. blue-40v).</dd>
+              <dt class="fp-1">family</dt><dd>The color family the token belongs to, such as blue, gray-cool, or red-warm.</dd>
+              <dt class="fp-2">grade</dt><dd>A number from 1–90 for lightness to darkness. Lower is lighter, higher is darker (e.g. 5, 80).</dd>
+              <dt class="fp-3">variant</dt><dd>Optional. A more saturated version of the color family, written as v (e.g. --blue-40v).</dd>
             </dl>
           </div>
-          <p>Where dark mode needed additional colors, I added new grades between existing USWDS grades to avoid naming conflicts, for example <code>gray-cool-87</code>.</p>
+          <p>Where dark mode needed additional colors, I added new grades between existing USWDS grades to avoid naming conflicts, for example <code>--gray-cool-87</code>.</p>
 
           <h3>Semantic tokens</h3>
-          <p>This is the layer that does the heavy lifting for theming. Semantic tokens carry meaning and reference a primitive that changes depending on the active mode. For example, <code>color-button-background-enabled</code> references <code>blue-60v</code> in light mode.</p>
+          <p>This is the layer that does the heavy lifting for theming. Semantic tokens carry meaning and reference a primitive that changes depending on the active mode. For example, <code>--color-button-background-enabled</code> references <code>--blue-60v</code> in light mode.</p>
 
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/token-structure.png" width="3216" height="896" loading="lazy" alt="Diagram: the hex value #005EA2 maps to the primitive blue-60v, which four semantic tokens reference: color-text-link, color-sidenav-indicator-active, color-button-background-enabled and color-step-indicator-active, each shown on its component.">
+          <figure class="figure wide figure--boxed">
+            <div class="figure__frame token-tree-frame" role="img" aria-label="Diagram: the hex value #005EA2 is stored as the primitive token blue-60v, which four semantic tokens reference: color-text-link for text links, color-sidenav-indicator-active for the active side navigation item, color-button-background-enabled for buttons, and color-step-indicator-active for the current step in a step indicator.">
+              <ul class="token-tree" aria-hidden="true">
+                <li class="tt-node">
+                  <span class="tt-hex"><span class="tt-swatch" aria-hidden="true"></span>#005EA2</span>
+                  <ul class="tt-level">
+                    <li class="tt-node">
+                      <span class="tt-primitive"><code>--blue-60v</code></span>
+                      <svg class="tt-branches" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M400 0C400 40 100 24 100 64"/>
+                        <path d="M400 0C400 40 300 24 300 64"/>
+                        <path d="M400 0C400 40 500 24 500 64"/>
+                        <path d="M400 0C400 40 700 24 700 64"/>
+                      </svg>
+                      <ul class="tt-semantic">
+                        <li><span class="tt-name"><code>--color-text-link</code></span><img src="../assets/img/token-map/text-link.png" width="74" height="32" style="width:74px" alt=""></li>
+                        <li><span class="tt-name"><code>--color-sidenav-indicator-active</code></span><img src="../assets/img/token-map/sidenav.png" width="114" height="58" style="width:114px" alt=""></li>
+                        <li><span class="tt-name"><code>--color-button-background-enabled</code></span><img src="../assets/img/token-map/button.png" width="74" height="39" style="width:74px" alt=""></li>
+                        <li><span class="tt-name"><code>--color-step-indicator-active</code></span><img src="../assets/img/token-map/step-indicator.png" width="228" height="21" style="width:228px" alt=""></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
             </div>
-            <figcaption>One primitive, many meanings. Each semantic token can point somewhere else in dark mode without touching the components.</figcaption>
+            <figcaption>The primitive <code>--blue-60v</code> (#005EA2) and four semantic tokens that reference it, each shown on the component it colors. In dark mode, each semantic token can point to a different primitive.</figcaption>
           </figure>
 
           <p>I built this architecture directly in Figma with native variable modes, defining each semantic token once with both a light and a dark value. Because the palette stayed rooted in USWDS, the system stayed consistent with our existing brand and accessibility standards while gaining the flexibility to support more themes later.</p>
@@ -122,22 +143,21 @@
 
           <div class="formula">
             <div class="formula__expr" aria-label="category, component, property (optional), state (optional), separated by dashes">
-              <span class="formula__part">category</span>
+              <span class="formula__part fp-1">category</span>
               <span class="formula__sep">-</span>
-              <span class="formula__part">component</span>
+              <span class="formula__part fp-2">component</span>
               <span class="formula__sep">-</span>
-              <span class="formula__part formula__part--optional">property</span>
+              <span class="formula__part fp-3 formula__part--optional">property</span>
               <span class="formula__sep">-</span>
-              <span class="formula__part formula__part--optional">state</span>
+              <span class="formula__part fp-4 formula__part--optional">state</span>
             </div>
-            <p class="formula__example">e.g. <b>color</b>-<b>button</b>-<b>background</b>-<b>enabled</b></p>
+            <p class="formula__example">e.g. --<b class="fp-1">color</b>-<b class="fp-2">button</b>-<b class="fp-3">background</b>-<b class="fp-4">enabled</b></p>
             <dl>
-              <dt>category</dt><dd>The type of value the token represents, such as color.</dd>
-              <dt>component</dt><dd>The element or context the token applies to, such as text or banner.</dd>
-              <dt>property</dt><dd>A more specific attribute of the component, such as background or warning.</dd>
-              <dt>state</dt><dd>The interactive or contextual state, such as hover or disabled.</dd>
+              <dt class="fp-1">category</dt><dd>The type of value the token represents, such as color.</dd>
+              <dt class="fp-2">component</dt><dd>The element or context the token applies to, such as text or banner.</dd>
+              <dt class="fp-3">property</dt><dd>Optional. A more specific attribute of the component, such as background or warning.</dd>
+              <dt class="fp-4">state</dt><dd>Optional. The interactive or contextual state, such as hover or disabled.</dd>
             </dl>
-            <p class="formula__note">Dashed outline: optional.</p>
           </div>
           <p>The system only includes color tokens today, but I kept category in the convention to future-proof it as we expand into spacing and typography tokens.</p>
         </section>
@@ -148,7 +168,7 @@
           <ol class="steps">
             <li><span>Entered every USWDS color we use into a collection called Primitive Colors.</span></li>
             <li><span>Created a Semantic Colors collection with light and dark modes.</span></li>
-            <li><span>Audited the component library to find shared fills and borders that should become semantic tokens (e.g. <code>color-input-border</code> applies to all form inputs).</span></li>
+            <li><span>Audited the component library to find shared fills and borders that should become semantic tokens (e.g. <code>--color-input-border</code> applies to all form inputs).</span></li>
             <li><span>Defined a hierarchy of background surface tokens based on common layouts, including extra layers for dark mode.</span></li>
             <li><span>Added the semantic tokens to the collection and mapped each to its light mode primitive.</span></li>
           </ol>
@@ -162,7 +182,7 @@
             <div class="figure__frame canvas" data-theme="light">
               <img src="../assets/img/surfaces-labeled.png" width="3216" height="998" loading="lazy" alt="An application layout annotated with surface tokens: color-app-header-background, color-app-subheader-background, color-navbar-background, color-page-background and color-background-elevated.">
             </div>
-            <figcaption>Surface tokens mapped onto a typical VBMS layout in light mode.</figcaption>
+            <figcaption>Surface tokens mapped onto a typical application layout in light mode.</figcaption>
           </figure>
         </section>
 
@@ -194,16 +214,16 @@
             <li><h4>Desaturated accents</h4><p>Brand colors were toned down but still recognizable.</p></li>
           </ul>
 
-          <p>With these patterns in mind, I started from the USWDS gray-cool palette. It had good dark, cool-tinted grays, but not enough values at the dark end to create the layering I needed. To fill the gaps I created three new primitives, <code>gray-cool-87</code>, <code>gray-cool-83</code> and <code>gray-cool-77</code>, slotted between existing USWDS grades.</p>
+          <p>With these patterns in mind, I started from the USWDS gray-cool palette. It had good dark, cool-tinted grays, but not enough values at the dark end to create the layering I needed. To fill the gaps I created three new primitives, <code>--gray-cool-87</code>, <code>--gray-cool-83</code> and <code>--gray-cool-77</code>, slotted between existing USWDS grades.</p>
           <p>The resulting surface stack:</p>
 
           <ul class="swatches wide" aria-label="Dark mode surface stack">
-            <li style="--swatch:#42496b"><span class="swatch__chip">#42496B</span><span class="swatch__name">indigo-75</span><span class="swatch__use">Application header</span></li>
-            <li style="--swatch:#1b1b1b"><span class="swatch__chip">#1B1B1B</span><span class="swatch__name">gray-90</span><span class="swatch__use">Darkest base layer</span></li>
-            <li style="--swatch:#252628"><span class="swatch__chip">#252628</span><span class="swatch__name">gray-cool-87</span><span class="swatch__use">Tertiary buttons &amp; form inputs</span></li>
-            <li style="--swatch:#292a2a"><span class="swatch__chip">#292A2A</span><span class="swatch__name">gray-cool-83</span><span class="swatch__use">Application subheader</span></li>
-            <li style="--swatch:#2d232f"><span class="swatch__chip">#2D232F</span><span class="swatch__name">gray-cool-80</span><span class="swatch__use">Application navbar</span></li>
-            <li style="--swatch:#2e2f30"><span class="swatch__chip">#2E2F30</span><span class="swatch__name">gray-cool-77</span><span class="swatch__use">Elevated surfaces such as modals and dropdowns</span></li>
+            <li style="--swatch:#42496b"><span class="swatch__chip">#42496B</span><span class="swatch__name">--indigo-75</span><span class="swatch__use">Application header</span></li>
+            <li style="--swatch:#1b1b1b"><span class="swatch__chip">#1B1B1B</span><span class="swatch__name">--gray-90</span><span class="swatch__use">Darkest base layer</span></li>
+            <li style="--swatch:#252628"><span class="swatch__chip">#252628</span><span class="swatch__name">--gray-cool-87</span><span class="swatch__use">Tertiary buttons &amp; form inputs</span></li>
+            <li style="--swatch:#292a2a"><span class="swatch__chip">#292A2A</span><span class="swatch__name">--gray-cool-83</span><span class="swatch__use">Application subheader</span></li>
+            <li style="--swatch:#2d232f"><span class="swatch__chip">#2D232F</span><span class="swatch__name">--gray-cool-80</span><span class="swatch__use">Application navbar</span></li>
+            <li style="--swatch:#2e2f30"><span class="swatch__chip">#2E2F30</span><span class="swatch__name">--gray-cool-77</span><span class="swatch__use">Elevated surfaces such as modals and dropdowns</span></li>
           </ul>
 
           <figure class="figure wide figure--zoomable">
@@ -235,7 +255,7 @@
           <p>I recreated several complex screens using layouts from other designers on the team. Seeing the full interface, I toned down colors that were too bright or saturated and confirmed the visual hierarchy held across each layout.</p>
           <figure class="figure wide figure--zoomable">
             <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/layout-both-themes.png" width="3216" height="991" loading="lazy" alt="A full VBMS screen with filter panel, data table and side panel, in light and dark mode.">
+              <img src="../assets/img/layout-both-themes.png" width="3216" height="991" loading="lazy" alt="A full application screen with filter panel, data table and side panel, in light and dark mode.">
             </div>
           </figure>
         </section>
@@ -266,10 +286,38 @@
           <h2>Maintenance</h2>
           <h3>Workflow</h3>
           <p>To keep design and code in sync over time, we set up a lightweight process. New tokens or color changes are made in the Figma library, logged in a changes tracker, then exported and shared with developers when the branch is merged. The same Storybook review carries forward for every update, with results logged in a review tracker.</p>
-          <figure class="figure figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/maintenance-flow.png" width="2268" height="2580" loading="lazy" alt="Flowchart: update Figma library, publish and export, implement tokens, Storybook UI review with comments looping back to implementation, then a new component library release.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame">
+              <ol class="flow">
+              <li class="flow__step flow__step--design">
+                <span class="flow__role"><svg class="flow__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>design</span>
+                <h4>Update Figma library</h4>
+                <p>Create new tokens or color changes in the working branch.</p>
+              </li>
+              <li class="flow__step flow__step--design">
+                <span class="flow__role"><svg class="flow__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>design</span>
+                <h4>Publish &amp; export</h4>
+                <p>Merge the Figma branch, publish components, and export the new tokens.</p>
+              </li>
+              <li class="flow__step flow__step--dev">
+                <span class="flow__role"><svg class="flow__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>development</span>
+                <h4>Implement tokens</h4>
+                <p>Apply changes to the affected variables and components.</p>
+              </li>
+              <li class="flow__step flow__step--design">
+                <span class="flow__role"><svg class="flow__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>design</span>
+                <h4>Storybook UI review</h4>
+                <p>Audit the new component to make sure tokens were applied correctly.</p>
+                <span class="flow__loop">comments<span class="visually-hidden"> go back to Implement tokens</span></span>
+              </li>
+              <li class="flow__step flow__step--dev">
+                <span class="flow__role"><svg class="flow__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>development</span>
+                <h4>New component library release</h4>
+                <p>Release a new component library version to developers across the project.</p>
+              </li>
+              </ol>
             </div>
+            <figcaption>The workflow for every token change, from the Figma library to a new component library release. Review comments go back to development until the tokens are right.</figcaption>
           </figure>
 
           <h3>A shared token becomes two</h3>

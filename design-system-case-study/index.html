@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Lantern Design System · Kat Bohorquez</title>
-  <meta name="description" content="A redesign of USWDS components into an enterprise-ready design system for the Veterans Benefits Management System (VBMS), built for dense, data-heavy workflows.">
+  <meta name="description" content="A redesign of USWDS components into an enterprise-ready design system for a large government case-management platform, built for dense, data-heavy workflows.">
   <meta property="og:title" content="The Lantern Design System">
   <meta property="og:image" content="../assets/img/design-system-hero.png">
   <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=111">
-  <link rel="stylesheet" href="../assets/css/site.css?v=111">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=146">
+  <link rel="stylesheet" href="../assets/css/site.css?v=146">
   <script src="../assets/js/site.js?v=19" defer></script>
 </head>
 <body class="has-sidebar">
@@ -62,12 +62,12 @@
     <header class="page cs-head">
       <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
       <h1 class="cs-title">The Lantern Design System</h1>
-      <p class="cs-lede">Foundations, a component library and a template library for the Veterans Benefits Management System, the VA's claims platform. A three-person team, built on USWDS and tuned for dense, all-day workflows and Section 508 accessibility.</p>
+      <p class="cs-lede">Foundations, a component library and a template library for a large government case-management platform. A three-person team, built on USWDS and tuned for dense, all-day workflows and Section 508 accessibility.</p>
       <dl class="cs-meta">
         <div><dt class="label">Role</dt><dd>Design System Lead</dd></div>
         <div><dt class="label">Timeline</dt><dd>Phase 1, 2023–2024</dd></div>
         <div><dt class="label">Scope</dt><dd>Foundations, components, organisms and templates</dd></div>
-        <div><dt class="label">Results</dt><dd>44 components across 4 breakpoints<br>Templates shared across VBMS</dd></div>
+        <div><dt class="label">Results</dt><dd>44 components across 4 breakpoints<br>Templates shared across the platform</dd></div>
       </dl>
     </header>
 
@@ -76,8 +76,8 @@
       <article class="prose">
         <section id="problem">
           <h2>Problem</h2>
-          <p>The Lantern Design System supports the modernization of VBMS, the web-based platform the VA uses to process veterans' compensation and pension claims. It's part of the Benefits Integrated Delivery (BID) initiative, a VA effort to modernize benefits processing while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
-          <p>USWDS gave us an accessible, well-documented starting point, but VBMS users work in data-heavy screens for hours at a time. Its components needed to be denser, support the complex functionality people relied on in the legacy system, and close accessibility gaps inherited from both the legacy system and USWDS itself.</p>
+          <p>The Lantern Design System supports the modernization of a web-based government platform where staff process complex cases. It's part of a broader effort to modernize that work while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
+          <p>USWDS gave us an accessible, well-documented starting point, but the platform's users work in data-heavy screens for hours at a time. Its components needed to be denser, support the complex functionality people relied on in the legacy system, and close accessibility gaps inherited from both the legacy system and USWDS itself.</p>
           <p>Phase 1 had to lay the foundation: system foundations and tokens, a component library, and a first set of templates, built by a team of three designers who were each balancing other projects.</p>
         </section>
 
@@ -129,9 +129,7 @@
                 <tr><th scope="row" class="type-sample" style="font-size:14px;font-weight:700;letter-spacing:1.12px">HEADING 3</th><td>14px</td><td>700</td><td>normal</td><td>1.12px</td></tr>
                 <tr><th scope="row" class="type-sample" style="font-size:14px">Body</th><td>14px</td><td>400</td><td>normal</td><td>normal</td></tr>
                 <tr><th scope="row" class="type-sample" style="font-size:14px;font-weight:700">Body bold</th><td>14px</td><td>700</td><td>normal</td><td>normal</td></tr>
-                <tr><th scope="row" class="type-sample" style="font-size:14px;text-decoration:underline">Link</th><td>14px</td><td>400</td><td>normal</td><td>normal</td></tr>
-                <tr><th scope="row" class="type-sample" style="font-size:18px;font-weight:700">Search result</th><td>18px</td><td>700</td><td>normal</td><td>normal</td></tr>
-                <tr><th scope="row" class="type-sample" style="font-size:14px;font-style:italic">Placeholder</th><td>14px</td><td>400</td><td>italic</td><td>normal</td></tr>
+                <tr><th scope="row" class="type-sample" style="font-size:14px;text-decoration:underline">Link</th><td>14px</td><td>400</td><td>normal</td><td>normal</td></tr>                <tr><th scope="row" class="type-sample" style="font-size:14px;font-style:italic">Placeholder</th><td>14px</td><td>400</td><td>italic</td><td>normal</td></tr>
                 <tr><th scope="row" class="type-sample" style="font-size:12px;font-style:italic">Disclaimer</th><td>12px</td><td>400</td><td>italic</td><td>normal</td></tr>
               </tbody>
             </table>
@@ -154,7 +152,7 @@
             <li><b>Large</b><span>881–1440px</span></li>
             <li><b>Extra-large</b><span>1440–1920px</span></li>
           </ul>
-          <p>Our support range is intentionally scoped. The VA provides users' equipment, so we know exactly which resolutions they work at and can design for those.</p>
+          <p>Our support range is intentionally scoped. The agency provides users' equipment, so we know exactly which resolutions they work at and can design for those.</p>
           <figure class="figure wide figure--zoomable">
             <div class="figure__frame canvas" data-theme="light">
               <img src="../assets/img/grid.png" width="3520" height="900" loading="lazy" alt="The 12-column grid with 12px margins and gutters.">
@@ -211,20 +209,20 @@
 
         <section id="templates">
           <h2>Template library</h2>
-          <p>The Template Library unifies the UI across the many applications and user types within VBMS, each with its own needs. Shared organisms and templates keep the experience consistent wherever someone is working in the system. Every template supports all four breakpoints.</p>
+          <p>The Template Library unifies the UI across the many applications and user types within the platform, each with its own needs. Shared organisms and templates keep the experience consistent wherever someone is working in the system. Every template supports all four breakpoints.</p>
 
           <h3>Organisms</h3>
           <p>Complex, reusable UI structures assembled from components. The most used:</p>
           <ul class="cards" style="--cols:3">
             <li><h4>Filter panel</h4><p>A left-side panel paired with data table pages. Filters sit in accordions and can be saved, renamed and deleted, so users control their frequent configurations.</p></li>
-            <li><h4>Application header and subheader</h4><p>The main navigation header shared across VBMS, followed by a subheader with local context for the part of the system the user is in.</p></li>
-            <li><h4>Veteran summary panel</h4><p>A right-side panel on veteran-specific pages showing name, date of birth, military service and awards, organized into accordions for scanning.</p></li>
+            <li><h4>Application header and subheader</h4><p>The main navigation header shared across the platform, followed by a subheader with local context for the part of the system the user is in.</p></li>
+            <li><h4>Profile summary panel</h4><p>A right-side panel on person-specific pages showing key details and history, organized into accordions for scanning.</p></li>
           </ul>
 
           <h3>Templates</h3>
           <p>Organisms and components combined into full page layouts. The most used:</p>
           <ul class="cards">
-            <li><h4>Table, filter panel and side panel</h4><p>Standardizes spacing and responsive behavior for one of the most common page patterns in VBMS.</p></li>
+            <li><h4>Table, filter panel and side panel</h4><p>Standardizes spacing and responsive behavior for one of the most common page patterns in the platform.</p></li>
             <li><h4>Error pages</h4><p>Covers the 403, 404, 503 and 504 error states.</p></li>
             <li><h4>Wizard</h4><p>For any multi-step process: a step indicator plus footer navigation for moving between steps and saving progress.</p></li>
             <li><h4>Dashboard</h4><p>A template for AI-powered dashboards.</p></li>
@@ -241,7 +239,7 @@
           <ul class="results wide">
             <li><b>Foundations and tokens</b><span>Color, shadows, type, icons and a responsive grid, built on USWDS.</span></li>
             <li><b>Component library</b><span>Components scaled for dense screens, with Excel-style table features and accessibility fixes.</span></li>
-            <li><b>Template library</b><span>Shared organisms and page templates that keep VBMS applications consistent.</span></li>
+            <li><b>Template library</b><span>Shared organisms and page templates that keep the platform's applications consistent.</span></li>
             <li><b>Junior designer to lead</b><span>I grew into leading the design system and owning all three of its core products.</span></li>
           </ul>
         </section>

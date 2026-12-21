@@ -213,7 +213,9 @@ button {
   color: var(--color-link-text-hover);
 }
 
-.site-nav__links a[aria-current="page"]::after {
+/* Underline: always on for the current page; on the others it draws in
+   from the left on hover or keyboard focus. */
+.site-nav__links a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -221,6 +223,21 @@ button {
   bottom: -4px;
   height: 1px;
   background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.site-nav__links a:hover::after,
+.site-nav__links a:focus-visible::after,
+.site-nav__links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__links a::after {
+    transition: none;
+  }
 }
 
 .site-nav__tools {
@@ -1740,10 +1757,8 @@ button {
   color: var(--color-text-secondary);
 }
 
-/* A little hand-drawn wave: between the back link and "On this page",
-   and above each case study section heading. */
-.toc__title::before,
-.prose h2::before {
+/* A little hand-drawn wave between the back link and "On this page". */
+.toc__title::before {
   content: "";
   display: block;
   width: 52px;
@@ -1793,7 +1808,7 @@ button {
 }
 
 .prose h2 {
-  margin-top: clamp(var(--space-8), 8vw, 128px);
+  margin-top: clamp(var(--space-7), 5vw, 80px);
   font-size: var(--type-heading-size);
   font-weight: 600;
   line-height: 1.1;
@@ -1802,10 +1817,6 @@ button {
 
 .prose > section:first-child > h2:first-child {
   margin-top: 0;
-}
-
-.prose h2::before {
-  margin-bottom: var(--space-5);
 }
 
 .prose h3 {
@@ -1887,12 +1898,11 @@ button {
    (data-theme="light" in the markup) and sit on a cooler, softer
    gray in dark mode. */
 
+/* Case study image backgrounds are off for now. To bring them back:
+   .canvas { background: var(--color-surface-sunken); }
+   [data-theme="dark"] .canvas { background: var(--night-canvas); } */
 .canvas {
-  background: var(--color-surface-sunken);
-}
-
-[data-theme="dark"] .canvas {
-  background: var(--night-canvas);
+  background: none;
 }
 
 /* ---- Figures ---- */
@@ -1905,18 +1915,229 @@ button {
 .figure__frame {
   overflow: hidden;
   border-radius: var(--radius-media);
-  background: var(--color-surface-sunken);
 }
 
+/* No padding while the backgrounds are off, so images line up with the text. */
 .figure__frame img {
   width: 100%;
-  padding: clamp(var(--space-3), 3vw, var(--space-7));
 }
 
 .figure__frame--flush img {
   padding: 0;
 }
 
+
+/* ---- Token tree (dark mode case study) ----
+   hex -> primitive -> four semantic tokens, each over its component.
+   The frame is one role="img" with a sentence label; the lists inside are
+   hidden from screen readers. The dashed connectors march top to bottom. */
+.token-tree-frame {
+  container-type: inline-size;
+}
+
+.token-tree,
+.token-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.token-tree {
+  --tt-ink: var(--color-text-primary);
+  --tt-dash: 6px;
+  padding-block: var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  color: var(--tt-ink);
+}
+
+.tt-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tt-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tt-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #005ea2;
+}
+
+/* Same chip as inline code in the article text, at the diagram's size. */
+.token-tree code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-surface-sunken);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.tt-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* hex -> primitive */
+.tt-level::before {
+  content: "";
+  width: 1px;
+  height: 40px;
+  margin-block: 8px;
+  background: linear-gradient(180deg, var(--tt-ink) 50%, transparent 0) 0 0 / 1px var(--tt-dash) repeat-y;
+  animation: tt-march-down 0.6s linear infinite;
+}
+
+/* primitive -> semantic: four mirrored curves. The SVG stretches to the
+   frame's width; non-scaling-stroke keeps the line 1px and dashes even. */
+.tt-branches {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-top: 8px;
+  overflow: visible;
+  color: var(--tt-ink);
+}
+
+.tt-branches path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+  animation: tt-dash 0.6s linear infinite;
+}
+
+/* Four equal columns with no gap, so each centre sits at 12.5%, 37.5%,
+   62.5% and 87.5%: exactly where the curves land. */
+.tt-semantic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+.tt-semantic li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 0;
+  text-align: center;
+}
+
+/* Long names wrap at their hyphens; the chip highlights each line. */
+.tt-name {
+  max-width: 100%;
+}
+
+.tt-semantic code {
+  white-space: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  line-height: 1.7;
+}
+
+.figure .tt-semantic img {
+  box-sizing: content-box;
+  max-width: calc(100% - 22px);
+  height: auto;
+  padding: 8px 10px;
+  border: 1px solid #dfe1e2;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@keyframes tt-march-down {
+  to { background-position-y: var(--tt-dash); }
+}
+
+@keyframes tt-march-right {
+  to { background-position-x: var(--tt-dash); }
+}
+
+@keyframes tt-dash {
+  to { stroke-dashoffset: -6; }
+}
+
+/* Narrow columns: one rail down the left, branching right to each token,
+   with its component tucked underneath. */
+@container (max-width: 900px) {
+  .tt-node {
+    align-items: flex-start;
+  }
+
+  .tt-level {
+    align-items: flex-start;
+  }
+
+  .tt-level::before {
+    margin-left: 7.5px; /* under the middle of the swatch */
+  }
+
+  .tt-branches {
+    display: none;
+  }
+
+  .tt-semantic {
+    display: block;
+    padding-left: 8px;
+  }
+
+  .tt-semantic li {
+    position: relative;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 0 14px 38px;
+    text-align: left;
+  }
+
+  /* rail */
+  .tt-semantic li::before {
+    content: "";
+    position: absolute;
+    left: -0.5px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--tt-ink) 50%, transparent 0) 0 0 / 1px var(--tt-dash) repeat-y;
+    animation: tt-march-down 0.6s linear infinite;
+  }
+
+  .tt-semantic li:last-child::before {
+    bottom: auto;
+    height: 26px;
+  }
+
+  /* branch to the token */
+  .tt-semantic li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 26px;
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--tt-ink) 50%, transparent 0) 0 0 / var(--tt-dash) 1px repeat-x;
+    animation: tt-march-right 0.6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-level::before,
+  .tt-branches path,
+  .tt-semantic li::before,
+  .tt-semantic li::after {
+    animation: none;
+  }
+}
 
 .figure figcaption {
   margin-top: var(--space-3);
@@ -1927,6 +2148,23 @@ button {
 
 .figure--zoomable img {
   cursor: zoom-in;
+}
+
+/* Boxed figure: a hairline box with the caption inside, under a divider. */
+.figure--boxed {
+  border: 1px solid var(--color-border-subtle);
+}
+
+.figure--boxed .figure__frame {
+  border-radius: 0;
+  padding: var(--space-6) var(--space-5);
+}
+
+.figure--boxed figcaption {
+  margin-top: 0;
+  max-width: none;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 /* ---- Comparison (USWDS vs BID) ---- */
@@ -1943,13 +2181,12 @@ button {
   flex-direction: column;
   border-radius: var(--radius-media);
   overflow: hidden;
-  background: var(--color-surface-sunken);
 }
 
 .compare figcaption {
   display: flex;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-4);
+  padding: 0 0 var(--space-3);
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
@@ -1962,7 +2199,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(var(--space-3), 2.5vw, var(--space-6));
+  padding-top: var(--space-4);
 }
 
 .compare .compare__img img {
@@ -1985,10 +2222,6 @@ button {
 
 .formula {
   margin-top: var(--space-5);
-  padding: clamp(var(--space-5), 4vw, var(--space-7));
-  border-radius: var(--radius-media);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border-subtle);
 }
 
 .formula__expr {
@@ -2000,12 +2233,44 @@ button {
   font-size: clamp(0.9375rem, 0.8rem + 0.6vw, 1.25rem);
 }
 
+/* One soft hue per position, carried through the boxes, the example and
+   the definitions so each part of the name can be traced. */
+.formula {
+  --fp-1-bg: #eeebf5; --fp-1-border: #b9afe0; --fp-1-ink: #574b9c;
+  --fp-2-bg: #e7efe6; --fp-2-border: #a9c9ad; --fp-2-ink: #3c6a48;
+  --fp-3-bg: #f6ecdc; --fp-3-border: #dcc195; --fp-3-ink: #7a5418;
+  --fp-4-bg: #e4eef5; --fp-4-border: #a6c4da; --fp-4-ink: #2f5f80;
+}
+
+[data-theme="dark"] .formula {
+  --fp-1-bg: #1c1a27; --fp-1-border: #4a4270; --fp-1-ink: #b6abeb;
+  --fp-2-bg: #151f19; --fp-2-border: #3a5a44; --fp-2-ink: #9fcfae;
+  --fp-3-bg: #241c10; --fp-3-border: #5a4527; --fp-3-ink: #e3bf85;
+  --fp-4-bg: #121c24; --fp-4-border: #34506a; --fp-4-ink: #9cc6e6;
+}
+
 .formula__part {
   position: relative;
   padding: 8px 14px;
   border: 1px solid var(--color-border-strong);
   border-radius: 4px;
   background: var(--color-surface-base);
+}
+
+.formula .fp-1 { --fp-bg: var(--fp-1-bg); --fp-border: var(--fp-1-border); --fp-ink: var(--fp-1-ink); }
+.formula .fp-2 { --fp-bg: var(--fp-2-bg); --fp-border: var(--fp-2-border); --fp-ink: var(--fp-2-ink); }
+.formula .fp-3 { --fp-bg: var(--fp-3-bg); --fp-border: var(--fp-3-border); --fp-ink: var(--fp-3-ink); }
+.formula .fp-4 { --fp-bg: var(--fp-4-bg); --fp-border: var(--fp-4-border); --fp-ink: var(--fp-4-ink); }
+
+.formula__part[class*="fp-"] {
+  border-color: var(--fp-border);
+  background: var(--fp-bg);
+  color: var(--fp-ink);
+}
+
+.formula__example b[class*="fp-"],
+.formula dt[class*="fp-"] {
+  color: var(--fp-ink);
 }
 
 .formula__part--optional {
@@ -2025,27 +2290,37 @@ button {
 
 .formula__example b {
   font-weight: 400;
-  color: var(--color-text-accent);
 }
 
+/* Definitions as a bordered table: one row per part, a rule between rows. */
 .formula dl {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: var(--space-3) var(--space-5);
   margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border-subtle);
   font-size: var(--type-small-size);
 }
 
+.formula dt,
+.formula dd {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.formula dt:first-of-type,
+.formula dt:first-of-type + dd {
+  border-top: 0;
+}
+
 .formula dt {
+  padding-right: var(--space-7);
   font-family: var(--font-family-mono);
   font-size: 0.8125rem;
-  padding-top: 2px;
+  line-height: 1.85;
 }
 
 .formula dd {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .formula__note {
@@ -2057,11 +2332,15 @@ button {
 @media (max-width: 560px) {
   .formula dl {
     grid-template-columns: 1fr;
-    gap: 2px;
   }
 
-  .formula dd + dt {
-    margin-top: var(--space-3);
+  .formula dt {
+    padding-bottom: 0;
+  }
+
+  .formula dd {
+    padding-top: var(--space-1);
+    border-top: 0;
   }
 }
 
@@ -2071,121 +2350,327 @@ button {
   margin-top: var(--space-5) !important;
   list-style: none;
   counter-reset: step;
-  border-top: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border-subtle);
+  font-size: var(--type-small-size);
 }
 
+/* Same bordered table as the definitions and findings: a mono step number,
+   then the step, with a rule between rows. */
 .steps li {
   counter-increment: step;
   display: grid;
-  grid-template-columns: 40px 1fr;
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--color-border-subtle);
+  grid-template-columns: 2.5rem 1fr;
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text-primary);
+}
+
+.steps li + li {
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .steps li::before {
   content: counter(step);
   font-family: var(--font-family-mono);
   font-size: 0.8125rem;
+  line-height: 1.85;
   color: var(--color-text-tertiary);
-  padding-top: 3px;
+}
+
+/* ---- Maintenance flow (dark mode case study) ----
+   Five steps joined by marching dashed connectors; a second connector
+   beside the fourth step runs back up, labeled "comments". */
+
+.flow {
+  --flow-gap: 48px;
+  --tt-dash: 6px;
+  max-width: 520px;
+  margin: 0 auto !important;
+  padding: 0;
+  list-style: none;
+}
+
+/* Soft tints by role, echoing the original chart: lavender for design,
+   sage for development. The label color carries the role at AA contrast. */
+.flow {
+  --flow-design-bg: #eeebf5;
+  --flow-design-border: #d3cce8;
+  --flow-design-ink: #574b9c;
+  --flow-dev-bg: #e7efe6;
+  --flow-dev-border: #c5d9c6;
+  --flow-dev-ink: #3c6a48;
+}
+
+[data-theme="dark"] .flow {
+  --flow-design-bg: #1c1a27;
+  --flow-design-border: #363150;
+  --flow-design-ink: #b6abeb;
+  --flow-dev-bg: #151f19;
+  --flow-dev-border: #2c4334;
+  --flow-dev-ink: #9fcfae;
+}
+
+.flow__step {
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-base);
+}
+
+.flow__step--design {
+  border-color: var(--flow-design-border);
+  background: var(--flow-design-bg);
+}
+
+.flow__step--dev {
+  border-color: var(--flow-dev-border);
+  background: var(--flow-dev-bg);
+}
+
+.flow__step--design .flow__role {
+  color: var(--flow-design-ink);
+}
+
+.flow__step--dev .flow__role {
+  color: var(--flow-dev-ink);
+}
+
+.flow__step + .flow__step {
+  margin-top: var(--flow-gap);
+}
+
+.flow__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.flow__icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prose .flow h4 {
+  margin-top: var(--space-2);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.prose .flow p {
+  margin-top: var(--space-1);
+  font-size: var(--type-small-size);
+  color: var(--color-text-secondary);
+}
+
+/* Connector down into each step after the first, with a small arrowhead. */
+.flow__step + .flow__step::before,
+.flow__loop::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: calc(var(--flow-gap) - 4px);
+  background: linear-gradient(180deg, var(--color-text-tertiary) 50%, transparent 0) 0 0 / 1px var(--tt-dash) repeat-y;
+  animation: tt-march-down 0.6s linear infinite;
+}
+
+.flow__step + .flow__step::before {
+  left: 50%;
+  bottom: calc(100% + 3px);
+}
+
+.flow__step + .flow__step::after,
+.flow__loop::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: solid var(--color-text-tertiary);
+  border-width: 0 1px 1px 0;
+}
+
+.flow__step + .flow__step::after {
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%) rotate(45deg);
+  margin-left: 0.5px;
+}
+
+/* "comments": runs back up from the review step to Implement tokens. */
+.flow__loop {
+  position: absolute;
+  left: calc(50% + 56px);
+  bottom: 100%;
+  height: var(--flow-gap);
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+}
+
+.flow__loop::before {
+  left: 0;
+  top: 3px;
+  animation-direction: reverse;
+}
+
+.flow__loop::after {
+  left: -2.5px;
+  top: 4px;
+  transform: rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__step + .flow__step::before,
+  .flow__loop::before {
+    animation: none;
+  }
 }
 
 /* ---- Patterns (findings) ---- */
 
 .findings {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  grid-template-columns: max-content 1fr;
   margin-top: var(--space-5) !important;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-media);
-  background: var(--color-border-subtle);
-  overflow: hidden;
   list-style: none;
 }
 
+/* Rows share the two columns (subgrid) so every description lines up. */
 .findings li {
-  padding: var(--space-5);
-  background: var(--color-surface-base);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-.findings li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.findings li:first-child {
+  border-top: 0;
+}
+
+.findings h4,
+.findings p {
+  padding: var(--space-4) var(--space-5);
 }
 
 .findings h4 {
-  font-size: 1rem;
+  padding-right: var(--space-7);
+  font-size: var(--type-small-size);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .findings p {
-  margin-top: var(--space-2) !important;
+  margin-top: 0 !important;
   font-size: var(--type-small-size);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 640px) {
   .findings {
     grid-template-columns: 1fr;
   }
+
+  .findings h4 {
+    padding-bottom: 0;
+  }
+
+  .findings p {
+    padding-top: var(--space-1);
+  }
 }
 
-/* ---- Surface stack (real swatches) ---- */
+/* ---- Surface stack ----
+   Same bordered table as the findings: a small color chip beside each hex,
+   then the token and where it is used. */
 
 .swatches {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
   margin-top: var(--space-5) !important;
-  border-radius: var(--radius-media);
-  overflow: hidden;
-  list-style: none;
   border: 1px solid var(--color-border-subtle);
+  list-style: none;
+  font-size: var(--type-small-size);
 }
 
 .swatches li {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--space-5);
-  padding-right: var(--space-5);
-  min-height: 64px;
-  background: var(--swatch);
-  color: #e9eaee;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-.swatches li + li {
-  border-top: 1px solid rgb(255 255 255 / 0.04);
+.swatches li:first-child {
+  border-top: 0;
 }
 
-.swatches .swatch__chip {
-  align-self: stretch;
-  display: flex;
-  align-items: end;
-  padding: var(--space-3);
-  font-family: var(--font-family-mono);
-  font-size: 0.75rem;
-  color: rgb(233 234 238 / 0.6);
+.swatches li > span {
+  padding: var(--space-4) var(--space-5);
 }
 
+.swatches .swatch__chip,
 .swatches .swatch__name {
   font-family: var(--font-family-mono);
   font-size: 0.875rem;
 }
 
+.swatches .swatch__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The color itself; a faint edge keeps near-black chips visible on the dark page. */
+.swatches .swatch__chip::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.swatches .swatch__name {
+  padding-right: var(--space-7);
+}
+
 .swatches .swatch__use {
-  font-size: 0.875rem;
-  color: #a3a6ad;
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 640px) {
-  .swatches li {
+  .swatches {
     grid-template-columns: 1fr;
-    gap: 2px;
-    padding: var(--space-4);
+  }
+
+  .swatches li {
+    padding-block: var(--space-4);
+  }
+
+  .swatches li > span {
+    padding-block: 0;
+  }
+
+  .swatches .swatch__name {
+    order: -1;
   }
 
   .swatches .swatch__chip {
-    padding: 0;
-    order: 3;
+    margin-block: var(--space-1);
   }
 }
 
@@ -2236,53 +2721,53 @@ button {
   }
 }
 
-/* ---- Tables ---- */
+/* ---- Tables ----
+   Same look as the other bordered tables: square hairline box, rules
+   between rows, roomy cells. Column headers in the body font, bold. */
 
 .table-wrap {
   margin-top: var(--space-5) !important;
   overflow-x: auto;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-media);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: var(--type-small-size);
 }
 
 .table th,
 .table td {
-  padding: 10px var(--space-4);
+  padding: var(--space-4) var(--space-5);
   text-align: left;
   white-space: nowrap;
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.table tr:last-child td {
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
   border-bottom: 0;
 }
 
 .table thead th {
+  font-weight: 600;
+  color: var(--color-text-primary);
   background: var(--color-surface-raised);
 }
 
 .table td {
   font-family: var(--font-family-mono);
   font-size: 0.8125rem;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
-/* Each style's name is set in that style, in Source Sans 3 like BID. */
+/* Each style's name is set in that style, in Source Sans 3 like the system. */
 .table .type-sample {
   font-family: "Source Sans 3", sans-serif;
   font-weight: 400; /* row headers default to bold; each style sets its own */
   color: var(--color-text-primary);
   width: 40%;
-}
-
-.table tr:last-child .type-sample {
-  border-bottom: 0;
 }
 
 /* ---- Breakpoint ruler ---- */
