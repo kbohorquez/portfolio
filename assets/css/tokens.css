@@ -9,11 +9,11 @@
 
 :root {
   /* ---- Primitives: paper (warm light neutrals) ---- */
-  --paper-0: #fbfaf7;
-  --paper-5: #f5f3ed;
-  --paper-10: #ece9e1;
-  --paper-20: #dcd8cd;
-  --paper-30: #c5c0b3;
+  --paper-0: #fbfaf8;
+  --paper-5: #f4f3f0;
+  --paper-10: #ebeae6;
+  --paper-20: #dddbd5;
+  --paper-30: #c5c3bb;
 
   /* ---- Primitives: ink (cool dark neutrals) ---- */
   --ink-90: #141518;
@@ -42,8 +42,12 @@
   --cobalt-10: #e4e8ff;
   --cobalt-90: #1a2252;
 
+  /* ---- Primitives: navy (current section in the sidebar) ---- */
+  --navy-70: #1f2d7a;
+  --navy-30: #aab5e6;
+
   /* ---- Primitives: type ---- */
-  --font-family-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-family-sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-family-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* ---- Primitives: space (4px base) ---- */
@@ -76,6 +80,7 @@
   --color-border-strong: var(--ink-90);
   --color-border-subtle: var(--paper-20);
   --color-link-text-hover: var(--cobalt-60);
+  --color-nav-active: var(--navy-70);
   --color-focus-ring: var(--cobalt-50);
   --color-selection-background: var(--cobalt-20);
   --color-inspector-outline: var(--cobalt-50);
@@ -97,10 +102,12 @@
   --type-label-size: 0.75rem;
 
   /* ---- Semantic: layout ---- */
-  --layout-page-padding: clamp(20px, 4vw, 56px);
-  --layout-page-max: 1440px;
-  --layout-prose-max: 680px;
+  --layout-page-padding: clamp(24px, 7vw, 96px);
+  --layout-content-max: 1200px; /* width of the content, not counting the page margins */
+  --layout-page-max: calc(var(--layout-content-max) + 2 * var(--layout-page-padding));
+  --layout-prose-max: none; /* article text fills the content column */
   --radius-media: 6px;
+  --radius-preview: 0; /* home page project previews: square corners */
 }
 
 /* ---- Semantic: color (dark) ----
@@ -118,6 +125,7 @@
   --color-border-strong: var(--night-text-10);
   --color-border-subtle: var(--night-80);
   --color-link-text-hover: var(--cobalt-30);
+  --color-nav-active: var(--navy-30);
   --color-focus-ring: var(--cobalt-30);
   --color-selection-background: var(--cobalt-90);
   --color-inspector-outline: var(--cobalt-30);

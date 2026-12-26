@@ -5,6 +5,144 @@
   const currentTheme = () => root.dataset.theme || "light";
 
   /* ------------------------------------------------------------------
+     Welcome typewriter (home page, first load of the session)
+     The head script adds .has-intro to <html>, which shows the screen
+     before first paint. Here we type the word out, hold, then fade the
+     screen away. Click or any key skips it.
+     ------------------------------------------------------------------ */
+
+  const introScreen = document.querySelector(".intro-screen");
+  if (introScreen && root.classList.contains("has-intro")) {
+    const line = "Welcome";
+    const out = introScreen.querySelector("[data-intro-text]");
+    let done = false;
+    let timer;
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try {
+        sessionStorage.setItem("introSeen", "1");
+      } catch (e) {}
+      introScreen.classList.add("is-leaving");
+      setTimeout(() => {
+        root.classList.remove("has-intro");
+        introScreen.remove();
+      }, 600);
+    };
+
+    const type = (i) => {
+      out.textContent = line.slice(0, i);
+      if (i < line.length) {
+        // Slightly uneven keystrokes read as typing, not a ticker.
+        timer = setTimeout(() => type(i + 1), 80 + Math.random() * 70);
+      } else {
+        timer = setTimeout(finish, 1000);
+      }
+    };
+
+    // Wait briefly for Chivo Mono so the letters don't swap font mid-word.
+    const fontReady = document.fonts ? document.fonts.load('400 1rem "Chivo Mono"') : Promise.resolve();
+    Promise.race([fontReady, new Promise((r) => setTimeout(r, 800))]).then(() => {
+      if (!done) timer = setTimeout(() => type(1), 300);
+    });
+
+    introScreen.addEventListener("click", finish);
+    window.addEventListener("keydown", finish, { once: true });
+  }
+
+  /* ------------------------------------------------------------------
+     Theme swap figures: a Light / Dark switch shows one component in
+     either mode, switching instantly. Here we set the mode, the pressed
+     state, and which layer screen readers get.
+     ------------------------------------------------------------------ */
+
+  /* Tabs (Figure 9 layouts): one panel at a time; arrow keys move along. */
+  document.querySelectorAll("[data-tabs]").forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const notes = group.closest("figure")?.querySelectorAll("[data-tab-note]") ?? [];
+
+    const select = (tab) => {
+      const key = tab.dataset.tab;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        group.querySelector(`[data-tab-panel="${t.dataset.tab}"]`).hidden = !on;
+      });
+      notes.forEach((n) => (n.hidden = n.dataset.tabNote !== key));
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        select(next);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-swap]").forEach((swap) => {
+    const buttons = swap.querySelectorAll("[data-swap-to]");
+    const layers = swap.querySelectorAll(".swap__layer");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.swapTo;
+        swap.dataset.swap = mode;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        layers.forEach((layer) =>
+          layer.setAttribute("aria-hidden", String(!layer.classList.contains(`swap__layer--${mode}`)))
+        );
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Bookshelf: click a cover to open it to my review. One book open at a
+     time; click the page, press Escape or open another book to close.
+     ------------------------------------------------------------------ */
+
+  const bookCovers = document.querySelectorAll(".book__cover[aria-controls]");
+
+  const setBook = (cover, open) => {
+    const book = cover.closest(".book");
+    book.classList.toggle("is-open", open);
+    cover.setAttribute("aria-expanded", String(open));
+    const title = cover.querySelector(".book__cover-title").textContent;
+    cover.setAttribute("aria-label", `${title}: ${open ? "close" : "open"} my review`);
+  };
+
+  bookCovers.forEach((cover) => {
+    cover.addEventListener("click", () => {
+      const opening = cover.getAttribute("aria-expanded") !== "true";
+      bookCovers.forEach((other) => other !== cover && setBook(other, false));
+      setBook(cover, opening);
+    });
+
+    const page = document.getElementById(cover.getAttribute("aria-controls"));
+    page.addEventListener("click", () => {
+      setBook(cover, false);
+      cover.focus();
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    bookCovers.forEach((cover) => {
+      if (cover.getAttribute("aria-expanded") === "true") {
+        setBook(cover, false);
+        cover.focus();
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------
      Theme
      ------------------------------------------------------------------ */
 
@@ -16,7 +154,8 @@
       btn.setAttribute("aria-pressed", String(theme === "dark"));
       const label = btn.querySelector("[data-theme-label]");
       if (label) label.textContent = theme === "dark" ? "Dark" : "Light";
-      btn.setAttribute("aria-label", `Switch to ${opposite(theme)} theme`);
+      btn.setAttribute("aria-label", `Switch to ${opposite(theme)} mode`);
+      btn.dataset.tip = `switch to ${opposite(theme)} mode`;
     });
     if (inspector.ready) inspector.refresh();
   }
@@ -68,18 +207,18 @@
   }
 
   /* ------------------------------------------------------------------
-     Table of contents: active section + reading progress
+     Case study sidebar: highlight the section in view, and show
+     "Back to top" once the reader has scrolled down.
      ------------------------------------------------------------------ */
 
   const toc = document.querySelector(".toc");
   if (toc) {
-    const links = [...toc.querySelectorAll("a[href^='#']")];
+    const links = [...toc.querySelectorAll("ol a[href^='#']")];
     const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const article = document.querySelector(".prose");
-    const bar = toc.querySelector(".toc__progress");
 
     const update = () => {
       const line = window.innerHeight * 0.3;
+      // Always mark one section: Overview until the next one reaches the line.
       let active = 0;
       sections.forEach((s, i) => {
         if (s.getBoundingClientRect().top <= line) active = i;
@@ -89,15 +228,17 @@
         if (i === active) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
       });
-      if (article && bar) {
-        const r = article.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (line - r.top) / (r.height - line)));
-        bar.style.setProperty("--progress", p.toFixed(3));
-      }
+      toc.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.6);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+
+    toc.querySelector(".toc__top")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      document.getElementById("main")?.focus({ preventScroll: true });
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -138,17 +279,64 @@
      Copy email
      ------------------------------------------------------------------ */
 
+  // The tooltip flips to "copied" for a moment; the hidden label
+  // announces the same thing to screen readers.
   document.querySelectorAll("[data-copy]").forEach((btn) => {
-    const label = btn.querySelector("[data-copy-label]") || btn;
-    const original = label.textContent;
+    const label = btn.querySelector("[data-copy-label]");
+    const tip = btn.dataset.tip;
+    let timer;
     btn.addEventListener("click", async () => {
+      let message;
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
-        label.textContent = "Copied";
+        message = "copied";
       } catch (e) {
-        label.textContent = "Press ⌘C";
+        message = "press ⌘C to copy";
       }
-      window.setTimeout(() => (label.textContent = original), 1800);
+      if (label) label.textContent = message;
+      if (tip) btn.dataset.tip = message;
+      btn.classList.add("is-tip-shown");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = "";
+        if (tip) btn.dataset.tip = tip;
+        btn.classList.remove("is-tip-shown");
+      }, 1800);
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Name pronunciation: plays a recording if one exists at
+     data-say-audio, otherwise falls back to the browser's Spanish voice.
+     ------------------------------------------------------------------ */
+
+  document.querySelectorAll("[data-say]").forEach((btn) => {
+    const done = () => btn.classList.remove("is-playing");
+    const speak = () => {
+      if (!("speechSynthesis" in window)) return done();
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(btn.dataset.say);
+      // Only ever choose from natural-sounding voices. Otherwise leave
+      // the voice unset so the browser uses its default for es-US (the
+      // voice list loads late, so picking "any Spanish voice" made the
+      // second play sound different from the first).
+      u.lang = "es-US";
+      const preferred = ["Google español de Estados Unidos", "Paulina", "Mónica", "Google español"];
+      const voices = speechSynthesis.getVoices();
+      const voice = preferred.map((name) => voices.find((v) => v.name.startsWith(name))).find(Boolean);
+      if (voice) u.voice = voice;
+      u.rate = 0.85;
+      u.onend = done;
+      u.onerror = done;
+      speechSynthesis.speak(u);
+    };
+    btn.addEventListener("click", () => {
+      btn.classList.add("is-playing");
+      const src = btn.dataset.sayAudio;
+      if (!src) return speak();
+      const audio = new Audio(src);
+      audio.addEventListener("ended", done);
+      audio.play().catch(speak); // no recording yet, so use the voice
     });
   });
 
