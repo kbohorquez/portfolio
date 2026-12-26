@@ -107,7 +107,7 @@
   --layout-page-max: calc(var(--layout-content-max) + 2 * var(--layout-page-padding));
   --layout-prose-max: none; /* article text fills the content column */
   --radius-media: 6px;
-  --radius-preview: 12px; /* home page project previews */
+  --radius-preview: 0; /* home page project previews: square corners */
 }
 
 /* ---- Semantic: color (dark) ----

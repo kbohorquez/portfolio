@@ -147,8 +147,9 @@ button {
    Header
    ========================================================================== */
 
-/* Full-width bar on every page: the name sits near the left edge (in
-   line with the case study sidebar) and a rule runs underneath. */
+/* Full-width bar on every page with a rule underneath. The links line up
+   with the page content; on case studies they sit near the edges instead,
+   in line with the sidebar. */
 .site-header {
   position: sticky;
   top: 0;
@@ -159,9 +160,12 @@ button {
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.site-header__inner {
+.has-sidebar .site-header__inner {
   max-width: none;
   padding-inline: var(--space-5);
+}
+
+.site-header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -384,7 +388,7 @@ button {
 }
 
 /* ==========================================================================
-   Loading screen (home page, first load of the session)
+   Welcome typewriter (home page, first load of the session)
    ========================================================================== */
 
 .intro-screen {
@@ -410,114 +414,27 @@ button {
   pointer-events: none;
 }
 
-/* Running stick figure. Each limb is a group that swings from its joint;
-   the second leg and arm run half a stride behind the first. */
-.runner {
-  width: clamp(72px, 9vw, 104px);
-  height: auto;
-  overflow: visible;
+.intro-screen__text {
+  font-family: var(--font-family-mono);
+  font-size: clamp(0.9375rem, 0.8rem + 0.8vw, 1.375rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-text-primary);
-  --stride: 0.66s;
 }
 
-.runner g {
-  transform-box: view-box;
+.intro-screen__caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  animation: intro-caret 1s steps(1) infinite;
 }
 
-.runner__body {
-  animation: runner-bob calc(var(--stride) / 2) ease-in-out infinite alternate;
-}
-
-.runner__thigh {
-  transform-origin: 50px 60px;
-  animation: runner-thigh var(--stride) ease-in-out infinite;
-}
-
-.runner__shin {
-  transform-origin: 50px 81px;
-  animation: runner-shin var(--stride) linear infinite;
-}
-
-.runner__arm {
-  transform-origin: 54px 32px;
-  translate: 5px 0;
-  animation: runner-arm var(--stride) ease-in-out infinite;
-}
-
-.runner__forearm {
-  transform-origin: 50px 47px;
-  rotate: -85deg;
-}
-
-.runner__thigh--b,
-.runner__shin--b,
-.runner__arm--b {
-  animation-delay: calc(var(--stride) / -2);
-}
-
-.runner__thigh--b,
-.runner__arm--b {
-  opacity: 0.45;
-}
-
-/* Dashes sliding left under the feet sell the forward motion. */
-.runner__ground {
-  stroke-width: 2.5;
-  stroke-dasharray: 10 14;
-  opacity: 0.35;
-  animation: runner-ground calc(var(--stride) * 1.2) linear infinite;
-}
-
-@keyframes runner-thigh {
-  0%,
-  100% {
-    rotate: -42deg;
-  }
+@keyframes intro-caret {
   50% {
-    rotate: 34deg;
-  }
-}
-
-@keyframes runner-shin {
-  0% {
-    rotate: 20deg;
-  }
-  35% {
-    rotate: 15deg;
-  }
-  55% {
-    rotate: 55deg;
-  }
-  75% {
-    rotate: 105deg;
-  }
-  100% {
-    rotate: 20deg;
-  }
-}
-
-@keyframes runner-arm {
-  0%,
-  100% {
-    rotate: 40deg;
-  }
-  50% {
-    rotate: -45deg;
-  }
-}
-
-@keyframes runner-bob {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -4px;
-  }
-}
-
-@keyframes runner-ground {
-  to {
-    stroke-dashoffset: 24;
+    opacity: 0;
   }
 }
 
@@ -537,11 +454,9 @@ button {
   padding-bottom: clamp(var(--space-7), 5vw, 80px);
 }
 
-/* Every page's h1 uses this one style. */
-.intro__statement,
-.page-title,
-.cs-title {
-  max-width: 20ch;
+/* The one h1 style. Every page's h1 uses this class and nothing else
+   changes its type. */
+.page-title {
   font-size: var(--type-title-size);
   font-weight: 600;
   line-height: 1;
@@ -549,25 +464,11 @@ button {
   text-wrap: balance;
 }
 
-/* Home statement and About title: lighter and smaller than the case
-   study titles. */
-.intro__statement--sentence {
-  max-width: 28ch;
-  font-size: clamp(1.875rem, 1.1rem + 3vw, 3.75rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-}
-
 .intro__lede {
   margin-top: var(--space-5);
 }
 
 /* Home hero: name, how to say it, then one line about me. */
-.intro__name {
-  max-width: none;
-}
-
 .intro__say {
   display: flex;
   align-items: center;
@@ -615,7 +516,7 @@ button {
   text-wrap: pretty;
 }
 
-/* Currently / Expertise / Around the web strip under the intro. */
+/* Currently / Based in / Contact strip under the intro. */
 .facts {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -1037,6 +938,8 @@ button {
 }
 
 
+/* The one h2 style. Every page's h2 uses this class and nothing else
+   changes its type. */
 .section-title {
   font-size: var(--type-heading-size);
   font-weight: 600;
@@ -1047,6 +950,11 @@ button {
 /* ==========================================================================
    Footer (all pages)
    ========================================================================== */
+
+/* Rule above the footer, edge to edge, to match the one under the header. */
+.site-footer {
+  border-top: 1px solid var(--color-border-subtle);
+}
 
 .site-footer__inner {
   display: flex;
@@ -1065,10 +973,6 @@ button {
   margin-right: 0.3em;
   vertical-align: -0.15em;
   fill: #d97757;
-}
-
-.site-footer__credit [aria-hidden="true"]:not(svg) {
-  margin-right: 0.25em;
 }
 
 /* ==========================================================================
@@ -1120,40 +1024,6 @@ button {
   align-items: baseline;
   gap: var(--space-5);
   margin-bottom: var(--space-5);
-}
-
-/* ---- Shelf panel: subtle wood grain (SVG noise stretched sideways) ---- */
-
-.about-section--shelf {
-  --wood-base: #efe4d2;
-  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='800'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.12' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.29 0 0 0 0 0.14 0.35 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23w)'/%3E%3C/svg%3E");
-  position: relative;
-  isolation: isolate;
-  margin-bottom: var(--space-5);
-  padding-block: clamp(var(--space-6), 4vw, var(--space-7));
-}
-
-.about-section + .about-section--shelf {
-  padding-top: clamp(var(--space-6), 4vw, var(--space-7));
-}
-
-/* Full-bleed band behind the section, edge to edge of the viewport. */
-.about-section--shelf::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  z-index: -1;
-  background-color: var(--wood-base);
-  background-image: var(--wood-grain);
-  background-size: 1600px 800px;
-  opacity: 0.55;
-}
-
-[data-theme="dark"] .about-section--shelf {
-  --wood-base: #211a14;
-  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='800'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.12' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.45 0 0 0 0 0.3 0.2 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 
 .about-section--shelf .about-section__head {
@@ -1399,147 +1269,49 @@ button {
   flex: none;
 }
 
-/* ---- History ---- */
-
-/* History as a timeline: a navy spine down the middle, entries alternating
-   left and right. Each entry hangs off a dashed connector that runs from a
-   dot on the spine out to a ring at the outer edge. Entries overlap
-   vertically a little so the two sides interleave. */
+/* ---- History ----
+   Same bordered table as the findings in the case studies: years in mono,
+   then the role and where, then a short description, with a rule between
+   rows. Rows share the columns (subgrid) so everything lines up. */
 .history {
-  --spine-gap: clamp(48px, 8vw, 112px);
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: var(--spine-gap);
-  padding-block: var(--space-5) var(--space-3);
+  grid-template-columns: max-content minmax(0, 16rem) minmax(0, 1fr);
+  border: 1px solid var(--color-border-subtle);
   list-style: none;
-}
-
-.history::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: var(--color-border-strong);
+  font-size: var(--type-small-size);
 }
 
 .history__item {
-  position: relative;
-  padding-top: var(--space-6);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
-.history__item + .history__item {
-  margin-top: calc(-1 * var(--space-8));
+.history__item:first-child {
+  border-top: 0;
 }
 
-/* Each entry gets its own row so the sides alternate in order. */
-.history__item:nth-child(1) {
-  grid-row: 1;
-}
-
-.history__item:nth-child(2) {
-  grid-row: 2;
-}
-
-.history__item:nth-child(3) {
-  grid-row: 3;
-}
-
-.history__item:nth-child(4) {
-  grid-row: 4;
-}
-
-.history__item:nth-child(5) {
-  grid-row: 5;
-}
-
-.history__item:nth-child(6) {
-  grid-row: 6;
-}
-
-.history__item:nth-child(7) {
-  grid-row: 7;
-}
-
-.history__item:nth-child(8) {
-  grid-row: 8;
-}
-
-.history__item:nth-child(odd) {
-  grid-column: 1;
-  text-align: right;
-}
-
-.history__item:nth-child(even) {
-  grid-column: 2;
-}
-
-/* Dashed connector, from the outer edge to the spine. */
-.history__item::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 0;
-  right: calc(-1 * var(--spine-gap) / 2);
-  border-top: 1px dashed var(--color-border-strong);
-}
-
-.history__item:nth-child(even)::before {
-  left: calc(-1 * var(--spine-gap) / 2);
-  right: 0;
-}
-
-/* Solid dot where the connector meets the spine. */
-.history__item::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  right: calc(-1 * var(--spine-gap) / 2 - 3.5px);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-border-strong);
-}
-
-.history__item:nth-child(even)::after {
-  right: auto;
-  left: calc(-1 * var(--spine-gap) / 2 - 3.5px);
-}
-
-/* Ring at the outer end of the connector. */
-.history__node {
-  position: absolute;
-  top: 1px;
-  left: -10px;
-  width: 19px;
-  height: 19px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
-  background: var(--color-surface-base);
-}
-
-.history__item:nth-child(odd) .history__node {
-  left: -10px;
-}
-
-.history__item:nth-child(even) .history__node {
-  left: auto;
-  right: -10px;
+.history__date,
+.history__what,
+.history__desc {
+  padding: var(--space-4) var(--space-5);
 }
 
 .history__date {
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  padding-right: var(--space-7);
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.85;
+  white-space: nowrap;
+  color: var(--color-text-tertiary);
 }
 
 .history__role {
-  margin-top: var(--space-2);
-  font-size: var(--type-subheading-size);
+  font-size: var(--type-small-size);
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
   color: var(--color-text-primary);
 }
 
@@ -1549,46 +1321,26 @@ button {
 }
 
 .history__desc {
-  margin-top: var(--space-3);
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
-/* Narrow screens: spine on the left, every entry to its right. */
+/* Narrow screens: one column, years above role above description. */
 @media (max-width: 760px) {
   .history {
-    --spine-gap: 40px;
     grid-template-columns: minmax(0, 1fr);
-    padding-left: var(--spine-gap);
   }
 
-  .history::before {
-    left: calc(var(--spine-gap) / 2);
+  .history__date {
+    padding-bottom: 0;
   }
 
-  .history__item:nth-child(n) {
-    grid-column: 1;
-    grid-row: auto;
-    text-align: left;
+  .history__what {
+    padding-block: var(--space-1) 0;
   }
 
-  .history__item + .history__item {
-    margin-top: var(--space-6);
-  }
-
-  .history__item:nth-child(n)::before {
-    left: calc(-1 * var(--spine-gap) / 2);
-    right: 0;
-  }
-
-  .history__item:nth-child(n)::after {
-    right: auto;
-    left: calc(-1 * var(--spine-gap) / 2 - 3.5px);
-  }
-
-  .history__item:nth-child(n) .history__node {
-    left: auto;
-    right: -10px;
+  .history__desc {
+    padding-top: var(--space-3);
   }
 }
 
@@ -1617,7 +1369,8 @@ button {
   color: var(--color-text-primary);
 }
 
-.cs-title {
+/* Space above the case study title (spacing only; type is .page-title). */
+.cs-head .page-title {
   margin-top: clamp(var(--space-6), 5vw, var(--space-8));
 }
 
@@ -1824,22 +1577,15 @@ button {
 
 /* ---- Article typography ---- */
 
+/* Everything in an article (text, figures, tables) fills the same column,
+   so all their edges line up. */
 .prose > section > * {
   max-width: var(--layout-prose-max);
 }
 
-.prose > section > .wide,
-.prose > section > .reflection,
-.prose > section > .cards {
-  max-width: 1040px;
-}
-
+/* Space above each case study section (spacing only; type is .section-title). */
 .prose h2 {
   margin-top: clamp(var(--space-7), 5vw, 80px);
-  font-size: var(--type-heading-size);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
 }
 
 .prose > section:first-child > h2:first-child {
@@ -2044,11 +1790,11 @@ button {
   animation: tt-dash 0.6s linear infinite;
 }
 
-/* Four equal columns with no gap, so each centre sits at 12.5%, 37.5%,
-   62.5% and 87.5%: exactly where the curves land. */
+/* Three equal columns with no gap, so each centre sits at 1/6, 1/2 and
+   5/6 of the width: exactly where the curves land. */
 .tt-semantic {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
 }
 
@@ -2097,7 +1843,7 @@ button {
 
 /* Narrow columns: one rail down the left, branching right to each token,
    with its component tucked underneath. */
-@container (max-width: 900px) {
+@container (max-width: 640px) {
   .tt-node {
     align-items: flex-start;
   }
@@ -2166,15 +1912,504 @@ button {
   }
 }
 
-.figure figcaption {
+/* ---- Annotated screenshots (dark mode case study) ----
+   A screenshot with token labels around it, each joined by a dashed line
+   to a dot on the part it colors. Every label is placed in percentages of
+   the screenshot, so the lines stay on target at any size:
+     --x, --y  where the dot sits on the screenshot
+     side      left / right: label level with the dot, outside that edge
+               top / bottom: label above or below, centred on the dot
+     --lift    extra height for a top label, so two never overlap
+   The space around the screenshot (--gl, --gr, --gt, --gb) holds the
+   labels. When the box is too narrow, the dots become numbers and the
+   labels move into a numbered list underneath. */
+/* The screenshots are light mode UI, so the whole plate stays light in
+   both themes (the frame is pinned to data-theme="light"). The caption
+   below still follows the page theme. */
+.anno-frame {
+  container-type: inline-size;
+  background: var(--paper-5);
+}
+
+.anno {
+  --reach: 20px; /* gap between the screenshot and its labels */
+  --anno-line: #1b1b1b;
+  max-width: calc(var(--max) + var(--gl, 0px) + var(--gr, 0px));
+  margin-inline: auto;
+  padding: var(--gt, 0px) var(--gr, 0px) var(--gb, 0px) var(--gl, 0px);
+  counter-reset: anno;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-primary);
+}
+
+.anno__stage {
+  position: relative;
+}
+
+/* The layout screenshot has see-through page areas; fill them white. */
+.anno--screen .anno__stage {
+  background: #fff;
+}
+
+.figure .anno__stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Label: a white tag with a hairline border and a swatch of the color.
+   (.anno .anno__chip outranks the article's inline code style.) */
+.anno .anno__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid #cfcdc6;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(27, 27, 27, 0.06);
+  color: #1b1b1b;
+  font: inherit;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.anno .anno__chip i {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: 0 0 0 1px rgb(27 27 27 / 0.3);
+}
+
+.anno__pin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  counter-increment: anno;
+}
+
+.anno__pin--left,
+.anno__pin--right {
+  top: var(--y);
+  height: 0;
+}
+
+.anno__pin--top {
+  --dot: 100%;
+  top: 0;
+  height: var(--y);
+}
+
+.anno__pin--bottom {
+  top: var(--y);
+  bottom: 0;
+}
+
+/* The marker: a ring with a white centre, so it reads on the dark header
+   and the blue hover row as well as on white. */
+.anno__pin::after {
+  content: "";
+  position: absolute;
+  left: var(--x);
+  top: var(--dot, 0);
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--anno-line);
+  border-radius: 50%;
+  background: var(--anno-dot-fill, #fff);
+  transform: translate(-50%, -50%);
+}
+
+/* The line, from the label to the marker. */
+.anno__pin::before {
+  content: "";
+  position: absolute;
+}
+
+.anno__pin--left::before {
+  top: 0;
+  left: calc(-1 * var(--reach));
+  width: calc(var(--x) + var(--reach));
+  border-top: 1px solid var(--anno-line);
+}
+
+.anno__pin--right::before {
+  top: 0;
+  left: var(--x);
+  right: calc(-1 * var(--reach));
+  border-top: 1px solid var(--anno-line);
+}
+
+.anno__pin--top::before {
+  left: var(--x);
+  top: calc(-1 * (var(--reach) + var(--lift, 0px)));
+  bottom: 0;
+  border-left: 1px solid var(--anno-line);
+}
+
+.anno__pin--bottom::before {
+  left: var(--x);
+  top: 0;
+  bottom: calc(-1 * var(--reach));
+  border-left: 1px solid var(--anno-line);
+}
+
+.anno__pin .anno__chip {
+  position: absolute;
+}
+
+.anno__pin--left .anno__chip {
+  right: calc(100% + var(--reach));
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.anno__pin--right .anno__chip {
+  left: calc(100% + var(--reach));
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.anno__pin--top .anno__chip {
+  left: var(--x);
+  bottom: calc(100% + var(--reach) + var(--lift, 0px));
+  transform: translateX(-50%);
+}
+
+.anno__pin--bottom .anno__chip {
+  left: var(--x);
+  top: calc(100% + var(--reach));
+  transform: translateX(-50%);
+}
+
+/* Numbers and the list only show in the narrow layout. */
+.anno__n,
+.anno__legend {
+  display: none;
+}
+
+.anno__n::before {
+  content: counter(anno);
+}
+
+.anno__legend {
+  counter-reset: anno;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  gap: var(--space-2) var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
+.anno__legend li {
+  counter-increment: anno;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Narrow: numbered dots on the screenshot, labels in a list below. */
+@container (max-width: 900px) {
+  .anno {
+    max-width: var(--max);
+    padding: 0;
+  }
+
+  .anno__pin::before,
+  .anno__pin::after,
+  .anno__pin .anno__chip {
+    display: none;
+  }
+
+  .anno__n {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--anno-line);
+    box-shadow: 0 0 0 2px var(--anno-dot-fill, #fff);
+    color: var(--anno-dot-fill, #fff);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  .anno__pin .anno__n {
+    position: absolute;
+    left: var(--x);
+    top: var(--dot, 0);
+    transform: translate(-50%, -50%);
+  }
+
+  .anno__legend {
+    display: grid;
+  }
+}
+
+/* ---- Theme swap (dark mode case study) ----
+   One component, shown in light or dark mode. Each mode is a layer on the
+   app's real page color (#fff light, #1b1b1b dark) with its screenshot.
+   The switch flips between them instantly. The figure's mode is its own,
+   separate from the page theme. */
+.figure--boxed .figure__frame.swap {
+  position: relative;
+  display: grid;
+  padding: 0;
+}
+
+.swap__layer {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 72px var(--space-5) var(--space-7);
+}
+
+/* Full-screen figures: bottom padding matches the sides. */
+.swap--even .swap__layer {
+  padding-bottom: var(--space-5);
+}
+
+.swap__layer--light {
+  background: #fff;
+}
+
+.swap__layer--dark {
+  background: #1b1b1b;
+  visibility: hidden;
+}
+
+.swap[data-swap="dark"] .swap__layer--dark {
+  visibility: visible;
+}
+
+/* Before/after: two dark-mode versions on the dark page color. */
+.swap__layer--before,
+.swap__layer--after {
+  background: #1b1b1b;
+}
+
+.swap__layer--after {
+  visibility: hidden;
+}
+
+.swap[data-swap="after"] .swap__layer--after {
+  visibility: visible;
+}
+
+.figure .swap__layer img {
+  width: 100%;
+  max-width: var(--swap-w, 480px);
+  height: auto;
+}
+
+/* Layout tabs: a strip of equal cells across the top of the figure picks
+   the layout; the theme switch below keeps its mode across tabs. */
+.figure--boxed .figure__frame.layouts {
+  padding: 0;
+}
+
+.layouts .swap {
+  position: relative;
+  display: grid;
+}
+
+.layouts__panel {
+  grid-area: 1 / 1;
+  display: grid;
+}
+
+.layouts__panel[hidden] {
+  display: none;
+}
+
+.layouts__tabs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.layouts__tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border: 0;
+  border-right: 1px solid var(--color-border-subtle);
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.layouts__tabs button:last-child {
+  border-right: 0;
+}
+
+.layouts__tabs button span {
+  color: var(--color-text-tertiary);
+}
+
+.layouts__tabs button:hover,
+.layouts__tabs button:hover span {
+  color: var(--color-link-text-hover);
+}
+
+.layouts__tabs button[aria-selected="true"] {
+  color: var(--color-text-primary);
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 -2px 0 var(--color-nav-active);
+}
+
+.layouts__tabs button[aria-selected="true"] span {
+  color: var(--color-nav-active);
+}
+
+.layouts__tabs button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+@media (max-width: 640px) {
+  .layouts__tabs {
+    grid-auto-flow: row;
+  }
+
+  .layouts__tabs button {
+    justify-content: flex-start;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .layouts__tabs button:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Switch: two square options whose colors follow the figure's mode. */
+.swap__toggle {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 1;
+  display: flex;
+  padding: 3px;
+  border: 1px solid #cfcdc6;
+  border-radius: 0;
+  background: #fff;
+}
+
+.swap__toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5c5c5c;
+  cursor: pointer;
+}
+
+.swap__toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.swap__toggle button[aria-pressed="true"] {
+  background: #1b1b1b;
+  color: #fff;
+}
+
+.swap__toggle button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.swap[data-swap="dark"] .swap__toggle,
+.swap[data-swap="before"] .swap__toggle,
+.swap[data-swap="after"] .swap__toggle {
+  border-color: #46484c;
+  background: #2e2f30;
+}
+
+.swap[data-swap="dark"] .swap__toggle button,
+.swap[data-swap="before"] .swap__toggle button,
+.swap[data-swap="after"] .swap__toggle button {
+  color: #b5b7bb;
+}
+
+.swap[data-swap="dark"] .swap__toggle button[aria-pressed="true"],
+.swap[data-swap="before"] .swap__toggle button[aria-pressed="true"],
+.swap[data-swap="after"] .swap__toggle button[aria-pressed="true"] {
+  background: #fff;
+  color: #1b1b1b;
+}
+
+.figure > figcaption {
   margin-top: var(--space-3);
   font-size: 0.875rem;
   color: var(--color-text-secondary);
   max-width: 64ch;
 }
 
+/* Figure numbers, counted per case study. A figure with a caption gets
+   "Figure N" ahead of it; one without a caption gets the number alone,
+   set like a caption. */
+.prose {
+  counter-reset: figure;
+}
+
+.prose .figure {
+  counter-increment: figure;
+}
+
+.prose .figure > figcaption::before,
+.prose .figure:not(:has(> figcaption))::after {
+  content: "Figure " counter(figure);
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+}
+
+.prose .figure > figcaption::before {
+  margin-right: 0.75em;
+}
+
+.prose .figure:not(:has(> figcaption))::after {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+/* In a boxed figure with no caption, the number gets the caption strip. */
+.prose .figure--boxed:not(:has(> figcaption))::after {
+  margin-top: 0;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
 .figure--zoomable img {
   cursor: zoom-in;
+}
+
+/* Plate: a white background that stays light in dark mode, for light-mode
+   screenshots with transparent backgrounds. */
+.figure__frame--plate {
+  background: #fff;
 }
 
 /* Boxed figure: a hairline box with the caption inside, under a divider. */
@@ -2187,11 +2422,222 @@ button {
   padding: var(--space-6) var(--space-5);
 }
 
-.figure--boxed figcaption {
+.figure--boxed > figcaption {
   margin-top: 0;
   max-width: none;
   padding: var(--space-3) var(--space-5);
   border-top: 1px solid var(--color-border-subtle);
+}
+
+/* ---- Shadow elevation chart (design system case study) ----
+   Each level is a dotted rule with the components that use that shadow,
+   set on a chip with the real shadow value. Shown in light mode only. */
+.elev {
+  --elev-alpha: 0.1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.elev__axis {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.elev__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.elev__rows li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  margin: 0;
+  padding: 0;
+}
+
+.elev__rows li::before {
+  content: none;
+}
+
+/* The dotted rule runs behind the chip. */
+.elev__rows li::after {
+  content: "";
+  position: absolute;
+  left: calc(2ch + var(--space-3));
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--color-border-subtle);
+}
+
+.elev__n {
+  justify-self: start;
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.elev__chip {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: var(--shadow) rgb(0 0 0 / var(--elev-alpha));
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* Level 0 has no shadow, so its chip gets a hairline to read as a chip. */
+.elev__rows li[style*="none"] .elev__chip {
+  box-shadow: 0 0 0 1px var(--color-border-subtle);
+}
+
+/* ---- Sort icon grid (design system case study) ----
+   Rows are the initial and updated icon sets; the custom unsorted icon is
+   outlined and labeled in the last column. */
+.sort-icons {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 7rem)) auto;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-5) var(--space-4);
+  padding-block: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.sort-icons__label,
+.sort-icons__note {
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.sort-icons__label--row {
+  justify-self: start;
+  padding-right: var(--space-4);
+}
+
+.sort-icons__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.sort-icons__custom {
+  position: relative;
+  display: grid;
+  padding: 7px;
+}
+
+/* Marching dotted outline, drawn in SVG so the dashes can move. */
+.sort-icons__outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sort-icons__outline rect {
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  animation: tt-dash 0.6s linear infinite;
+}
+
+/* Label for the custom icon, with a marching dotted leader that starts at
+   the box edge (same 1px, 3px-on-3px-off dashes as the dark mode figures). */
+.sort-icons__note {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sort-icons__note::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-text-primary) 50%, transparent 0) 0 0 / 6px 1px repeat-x;
+  animation: sort-leader 0.6s linear infinite;
+}
+
+@keyframes sort-leader {
+  to { background-position-x: 6px; }
+}
+
+/* Room in the last column for the leader and label. */
+.sort-icons__spacer {
+  width: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sort-icons__note::before,
+  .sort-icons__outline rect {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sort-icons {
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-2);
+  }
+
+  .sort-icons__label {
+    font-size: 0.75rem;
+  }
+
+  .sort-icons__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sort-icons > span:empty:nth-child(5),
+  .sort-icons > span:empty:nth-child(10),
+  .sort-icons__spacer {
+    display: none;
+  }
+
+  /* No room beside the box: the label sits underneath, without a leader. */
+  .sort-icons__note {
+    left: 50%;
+    top: calc(100% + 8px);
+    translate: -50% 0;
+  }
+
+  .sort-icons__note::before {
+    content: none;
+  }
 }
 
 /* ---- Comparison (USWDS vs BID) ---- */
@@ -2648,11 +3094,12 @@ button {
   padding: var(--space-4) var(--space-5);
 }
 
-.swatches .swatch__chip,
-.swatches .swatch__name {
+.swatches .swatch__chip {
   font-family: var(--font-family-mono);
   font-size: 0.875rem;
 }
+
+/* Token names use the inline code chip (.prose code). */
 
 .swatches .swatch__chip {
   display: inline-flex;
@@ -2701,50 +3148,60 @@ button {
   }
 }
 
-/* ---- Shadow scale (live) ---- */
+/* ---- Shadow tokens (design system case study) ----
+   Each token on a box with its real shadow. Shown in light mode only. */
+.figure--boxed .figure__frame.shadows-frame {
+  background: #fff;
+  color: var(--color-text-primary);
+}
 
-.shadow-scale {
+.shadows {
+  --elev-alpha: 0.1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-5) !important;
-  padding: clamp(var(--space-5), 4vw, var(--space-7));
-  border-radius: var(--radius-media);
-  background: #f0f0f0;
-  color: #1b1b1b;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-3) 0 var(--space-4);
   list-style: none;
 }
 
-.shadow-scale li {
+.shadows li {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.shadow-scale .shadow-scale__box {
-  aspect-ratio: 1;
-  border-radius: 4px;
-  background: #ffffff;
-}
-
-.shadow-scale .shadow-scale__level {
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-
-.shadow-scale code {
-  display: block;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
   padding: 0;
-  background: none;
-  white-space: normal;
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  color: #565c65;
+  text-align: center;
+}
+
+.shadows li::before {
+  content: none;
+}
+
+.prose .shadows code {
+  font-size: 0.8125rem;
+}
+
+.shadows__box {
+  width: min(100%, 120px);
+  aspect-ratio: 1;
+  margin-top: var(--space-3);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow) rgb(0 0 0 / var(--elev-alpha));
 }
 
 @media (max-width: 760px) {
-  .shadow-scale {
+  .shadows {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .shadows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2985,7 +3442,7 @@ button {
 
 .next a {
   display: block;
-  padding-block: clamp(var(--space-8), 8vw, var(--space-10)) var(--space-5);
+  padding-block: clamp(var(--space-8), 8vw, var(--space-10));
 }
 
 .next__title {
@@ -2993,18 +3450,18 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  margin-top: var(--space-4);
-  font-size: var(--type-title-size);
+  margin-top: var(--space-3);
+  font-size: var(--type-heading-size);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   transition: color 0.2s ease;
 }
 
 .next__title svg {
   flex: none;
-  width: clamp(32px, 5vw, 72px);
-  height: clamp(32px, 5vw, 72px);
+  width: clamp(24px, 3vw, 40px);
+  height: clamp(24px, 3vw, 40px);
   transition: translate 0.4s var(--motion-ease);
 }
 

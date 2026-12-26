@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dark mode for the Lantern Design System · Kat Bohorquez</title>
+  <title>Adding dark mode to an internal government software · Kat Bohorquez</title>
   <meta name="description" content="A two-layer token architecture enabling light and dark mode across a government design system, built for WCAG AA compliance and designed to scale.">
-  <meta property="og:title" content="Dark mode for the Lantern Design System">
+  <meta property="og:title" content="Adding dark mode to an internal government software">
   <meta property="og:image" content="../assets/img/hero-img.png">
   <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
   <script>
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=150">
-  <link rel="stylesheet" href="../assets/css/site.css?v=150">
-  <script src="../assets/js/site.js?v=20" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=177">
+  <script src="../assets/js/site.js?v=28" defer></script>
 </head>
 <body class="has-sidebar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
   <main id="main" tabindex="-1">
     <header class="page cs-head" id="overview">
       <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
-      <h1 class="cs-title">Dark mode for the Lantern Design System</h1>
+      <h1 class="page-title">Adding dark mode to an internal government software</h1>
       <p class="cs-lede">Users of a government case-management platform spend eight or more hours a day in it, and dark mode was one of their most common requests. I led the work to get there: a two-layer token architecture, a WCAG AA dark palette, and a handoff that kept design and code in sync.</p>
       <dl class="cs-meta">
         <div><dt class="label">Role</dt><dd>Lead Designer</dd></div>
@@ -79,14 +79,14 @@
 
       <article class="prose">
         <section id="problem">
-          <h2>Problem</h2>
+          <h2 class="section-title">Problem</h2>
           <p>In November 2024, our team rolled out an in-app feedback tool that lets users submit suggestions directly. One of the most common requests was a dark mode theme to help ease eye strain. Most of our users spend eight or more hours a day in the platform, so this became a priority.</p>
           <p>The design system wasn't ready for it. Components applied raw USWDS color variables directly, which worked for a single theme. Adding a second one would have meant duplicating every color decision and maintaining both by hand.</p>
           <p>Whatever we built had to meet WCAG Level AA, hold up across all of our products, and be straightforward for designers and developers to implement.</p>
         </section>
 
         <section id="architecture">
-          <h2>Token architecture</h2>
+          <h2 class="section-title">Token architecture</h2>
           <p>Previously, the design system applied raw USWDS color variables directly to components. That flat structure worked for a single theme, but couldn't support multiple modes without significant duplication and maintenance overhead. We landed on a two-layer token architecture, with a naming convention proposed by the developers so it would feel intuitive on both sides of the handoff.</p>
 
           <h3>Primitive tokens</h3>
@@ -112,7 +112,7 @@
           <p>This is the layer that does the heavy lifting for theming. Semantic tokens carry meaning and reference a primitive that changes depending on the active mode. For example, <code>--color-button-background-enabled</code> references <code>--blue-60v</code> in light mode.</p>
 
           <figure class="figure wide figure--boxed">
-            <div class="figure__frame token-tree-frame" role="img" aria-label="Diagram: the hex value #005EA2 is stored as the primitive token blue-60v, which four semantic tokens reference: color-text-link for text links, color-sidenav-indicator-active for the active side navigation item, color-button-background-enabled for buttons, and color-step-indicator-active for the current step in a step indicator.">
+            <div class="figure__frame token-tree-frame" role="img" aria-label="Diagram: the hex value #005EA2 is stored as the primitive token blue-60v, which three semantic tokens reference: color-sidenav-indicator-active for the active side navigation item, color-button-background-enabled for buttons, and color-step-indicator-active for the current step in a step indicator.">
               <ul class="token-tree" aria-hidden="true">
                 <li class="tt-node">
                   <span class="tt-hex"><span class="tt-swatch" aria-hidden="true"></span>#005EA2</span>
@@ -120,13 +120,11 @@
                     <li class="tt-node">
                       <span class="tt-primitive"><code>--blue-60v</code></span>
                       <svg class="tt-branches" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path d="M400 0C400 40 100 24 100 64"/>
-                        <path d="M400 0C400 40 300 24 300 64"/>
-                        <path d="M400 0C400 40 500 24 500 64"/>
-                        <path d="M400 0C400 40 700 24 700 64"/>
+                        <path d="M400 0C400 40 133.3 24 133.3 64"/>
+                        <path d="M400 0V64"/>
+                        <path d="M400 0C400 40 666.7 24 666.7 64"/>
                       </svg>
                       <ul class="tt-semantic">
-                        <li><span class="tt-name"><code>--color-text-link</code></span><img src="../assets/img/token-map/text-link.png" width="74" height="32" style="width:74px" alt=""></li>
                         <li><span class="tt-name"><code>--color-sidenav-indicator-active</code></span><img src="../assets/img/token-map/sidenav.png" width="114" height="58" style="width:114px" alt=""></li>
                         <li><span class="tt-name"><code>--color-button-background-enabled</code></span><img src="../assets/img/token-map/button.png" width="74" height="39" style="width:74px" alt=""></li>
                         <li><span class="tt-name"><code>--color-step-indicator-active</code></span><img src="../assets/img/token-map/step-indicator.png" width="228" height="21" style="width:228px" alt=""></li>
@@ -136,7 +134,7 @@
                 </li>
               </ul>
             </div>
-            <figcaption>The primitive <code>--blue-60v</code> (#005EA2) and four semantic tokens that reference it, each shown on the component it colors. In dark mode, each semantic token can point to a different primitive.</figcaption>
+            <figcaption>The primitive <code>--blue-60v</code> (#005EA2) and three semantic tokens that reference it, each shown on the component it colors. In dark mode, each semantic token can point to a different primitive.</figcaption>
           </figure>
 
           <p>I built this architecture directly in Figma with native variable modes, defining each semantic token once with both a light and a dark value. Because the palette stayed rooted in USWDS, the system stayed consistent with our existing brand and accessibility standards while gaining the flexibility to support more themes later.</p>
@@ -164,7 +162,7 @@
         </section>
 
         <section id="collections">
-          <h2>Building the collections</h2>
+          <h2 class="section-title">Building the collections</h2>
           <p>With the naming conventions set, I built the two variable collections in Figma:</p>
           <ol class="steps">
             <li><span>Entered every USWDS color we use into a collection called Primitive Colors.</span></li>
@@ -174,33 +172,73 @@
             <li><span>Added the semantic tokens to the collection and mapped each to its light mode primitive.</span></li>
           </ol>
 
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/dropdown-labeled.png" width="3216" height="824" loading="lazy" alt="A dropdown component annotated with the semantic tokens applied to its border, background and text.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame anno-frame" data-theme="light" role="img" aria-label="Diagram: a dropdown labeled with its semantic tokens. color-text-required colors the required marker, color-input-border the input border, color-text-primary the label and menu text, color-text-inverse the text of the hovered item, color-icon-primary the chevron, color-menu-item-border the lines between items, color-menu-item-background-hover the hovered item, and color-background-elevated the menu background.">
+              <div class="anno anno--component" style="--max:560px; --gl:190px; --gr:290px; --gt:44px;" aria-hidden="true">
+                <div class="anno__stage">
+                  <img src="../assets/img/token-map/dropdown.png" width="480" height="207" loading="lazy" alt="">
+                  <span class="anno__pin anno__pin--top" style="--x:16%; --y:1%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#b50909"></i>--color-text-required</code></span>
+                  <span class="anno__pin anno__pin--top" style="--x:70%; --y:10.1%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#565c65"></i>--color-input-border</code></span>
+                  <span class="anno__pin anno__pin--left" style="--x:1.6%; --y:31%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-text-primary</code></span>
+                  <span class="anno__pin anno__pin--left" style="--x:1.6%; --y:59%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-text-inverse</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:97.8%; --y:17.4%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-icon-primary</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:98%; --y:37.7%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#dfe1e2"></i>--color-menu-item-border</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:92%; --y:59%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1a4480"></i>--color-menu-item-background-hover</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:92%; --y:87%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></span>
+                </div>
+                <ol class="anno__legend">
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#b50909"></i>--color-text-required</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#565c65"></i>--color-input-border</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-text-primary</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-text-inverse</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-icon-primary</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#dfe1e2"></i>--color-menu-item-border</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1a4480"></i>--color-menu-item-background-hover</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></li>
+                </ol>
+              </div>
             </div>
+            <figcaption>Semantic tokens applied to the text, border, icon and menu items of a dropdown.</figcaption>
           </figure>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/surfaces-labeled.png" width="3216" height="998" loading="lazy" alt="An application layout annotated with surface tokens: color-app-header-background, color-app-subheader-background, color-navbar-background, color-page-background and color-background-elevated.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame anno-frame" data-theme="light" role="img" aria-label="Diagram: an application layout labeled with its surface tokens. color-app-header-background colors the top header, color-app-subheader-background the bar under it, color-navbar-background the navigation bar, color-page-background the page, and color-background-elevated an open dropdown menu.">
+              <div class="anno anno--screen" style="--max:760px; --gl:290px; --gr:220px; --gt:78px; --gb:44px;" aria-hidden="true">
+                <div class="anno__stage">
+                  <img src="../assets/img/token-map/app-layout.png" width="1200" height="300" loading="lazy" alt="">
+                  <span class="anno__pin anno__pin--top" style="--x:6%; --y:4.7%; --lift:34px;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-app-header-background</code></span>
+                  <span class="anno__pin anno__pin--top" style="--x:44%; --y:35%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></span>
+                  <span class="anno__pin anno__pin--left" style="--x:1%; --y:14.3%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#d9e8f6"></i>--color-app-subheader-background</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:75%; --y:24%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-navbar-background</code></span>
+                  <span class="anno__pin anno__pin--bottom" style="--x:30%; --y:65%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-page-background</code></span>
+                </div>
+                <ol class="anno__legend">
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-app-header-background</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#d9e8f6"></i>--color-app-subheader-background</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-navbar-background</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-page-background</code></li>
+                </ol>
+              </div>
             </div>
             <figcaption>Surface tokens mapped onto a typical application layout in light mode.</figcaption>
           </figure>
         </section>
 
         <section id="color">
-          <h2>Color selection</h2>
+          <h2 class="section-title">Color selection</h2>
           <p>With every semantic token mapped for light mode, the next step was assigning dark values. Two requirements shaped every decision: meet WCAG Level AA contrast, and be easy on the eyes, which was the whole reason users asked for dark mode.</p>
 
           <h3>Surface tokens</h3>
           <p>To ground my decisions in real-world patterns, I used Mobbin to pull dark mode examples from other enterprise applications, color-picked their surfaces, and labeled them in HSB to compare values across apps.</p>
 
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame">
               <img src="../assets/img/mobbin-screenshots.png" width="3216" height="1688" loading="lazy" alt="A grid of dark mode screenshots from enterprise applications collected on Mobbin.">
             </div>
+            <figcaption>Dark mode screens from twelve enterprise applications, collected on Mobbin.</figcaption>
           </figure>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame">
               <img src="../assets/img/dark-mode-swatches.png" width="3216" height="1688" loading="lazy" alt="Twelve nested sets of dark surface swatches, each layer labeled with its hue, saturation and brightness values.">
             </div>
             <figcaption>Surface layers from each app, labeled hue, saturation, brightness.</figcaption>
@@ -219,18 +257,28 @@
           <p>The resulting surface stack:</p>
 
           <ul class="swatches wide" aria-label="Dark mode surface stack">
-            <li style="--swatch:#42496b"><span class="swatch__chip">#42496B</span><span class="swatch__name">--indigo-75</span><span class="swatch__use">Application header</span></li>
-            <li style="--swatch:#1b1b1b"><span class="swatch__chip">#1B1B1B</span><span class="swatch__name">--gray-90</span><span class="swatch__use">Darkest base layer</span></li>
-            <li style="--swatch:#252628"><span class="swatch__chip">#252628</span><span class="swatch__name">--gray-cool-87</span><span class="swatch__use">Tertiary buttons &amp; form inputs</span></li>
-            <li style="--swatch:#292a2a"><span class="swatch__chip">#292A2A</span><span class="swatch__name">--gray-cool-83</span><span class="swatch__use">Application subheader</span></li>
-            <li style="--swatch:#2d232f"><span class="swatch__chip">#2D232F</span><span class="swatch__name">--gray-cool-80</span><span class="swatch__use">Application navbar</span></li>
-            <li style="--swatch:#2e2f30"><span class="swatch__chip">#2E2F30</span><span class="swatch__name">--gray-cool-77</span><span class="swatch__use">Elevated surfaces such as modals and dropdowns</span></li>
+            <li style="--swatch:#42496b"><span class="swatch__chip">#42496B</span><span class="swatch__name"><code>--indigo-75</code></span><span class="swatch__use">Application header</span></li>
+            <li style="--swatch:#1b1b1b"><span class="swatch__chip">#1B1B1B</span><span class="swatch__name"><code>--gray-90</code></span><span class="swatch__use">Darkest base layer</span></li>
+            <li style="--swatch:#252628"><span class="swatch__chip">#252628</span><span class="swatch__name"><code>--gray-cool-87</code></span><span class="swatch__use">Tertiary buttons &amp; form inputs</span></li>
+            <li style="--swatch:#292a2a"><span class="swatch__chip">#292A2A</span><span class="swatch__name"><code>--gray-cool-83</code></span><span class="swatch__use">Application subheader</span></li>
+            <li style="--swatch:#2d232f"><span class="swatch__chip">#2D232F</span><span class="swatch__name"><code>--gray-cool-80</code></span><span class="swatch__use">Application navbar</span></li>
+            <li style="--swatch:#2e2f30"><span class="swatch__chip">#2E2F30</span><span class="swatch__name"><code>--gray-cool-77</code></span><span class="swatch__use">Elevated surfaces such as modals and dropdowns</span></li>
           </ul>
 
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/surfaces-dark-labeled.png" width="3216" height="998" loading="lazy" alt="The same annotated application layout in dark mode, showing each surface token's dark value.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame swap swap--even" data-swap="dark" style="--swap-w:880px">
+              <div class="swap__toggle" role="group" aria-label="Show the component in">
+                <button type="button" data-swap-to="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Light</button>
+                <button type="button" data-swap-to="dark" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button>
+              </div>
+              <div class="swap__layer swap__layer--light" aria-hidden="true">
+                <img src="../assets/img/theme-swap/surfaces-light.png" width="1760" height="600" loading="lazy" alt="An application layout in light mode: navy header, light blue subheader, white navbar and page, with an open dropdown menu and form inputs.">
+              </div>
+              <div class="swap__layer swap__layer--dark">
+                <img src="../assets/img/theme-swap/surfaces-dark.png" width="1760" height="600" loading="lazy" alt="The same layout in dark mode: indigo header over stepped dark gray subheader, navbar, page and inputs, with the dropdown menu on the lightest gray.">
+              </div>
             </div>
+            <figcaption>A low-fidelity version of the application layout in light and dark mode. Switch between them to compare the surface layers.</figcaption>
           </figure>
           <p>Each step is a small but deliberate brightness increment, keeping depth and hierarchy while staying dark enough to address the eye strain users described.</p>
           <p>The table needed the most contrast checking because of everything that can live inside it. Body text and links had to meet AA against both striped row colors, and buttons had to meet AA against the table header.</p>
@@ -239,30 +287,85 @@
           <p>With surfaces in place, I worked through our components and assigned dark values, prioritizing desaturated USWDS colors that met Level AA against their backgrounds.</p>
           <p>Inputs, buttons and dropdown menu items share the same enabled, hover and active colors, so these were defined once and applied consistently. The challenge was telling states apart: light blues of the same hue and saturation are hard to distinguish in dark mode, so I used a cooler hue for hover.</p>
 
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/dropdown-both-themes.png" width="3216" height="750" loading="lazy" alt="Dropdown menu states in light and dark mode: enabled, hover and active.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame swap" data-swap="light" style="--swap-w:480px">
+              <div class="swap__toggle" role="group" aria-label="Show the component in">
+                <button type="button" data-swap-to="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Light</button>
+                <button type="button" data-swap-to="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button>
+              </div>
+              <div class="swap__layer swap__layer--light">
+                <img src="../assets/img/theme-swap/dropdown-light.png" width="960" height="414" loading="lazy" alt="Dropdown in light mode: white menu, Menu item 3 hovered in blue, Menu item 4 active in navy.">
+              </div>
+              <div class="swap__layer swap__layer--dark" aria-hidden="true">
+                <img src="../assets/img/theme-swap/dropdown-dark.png" width="960" height="414" loading="lazy" alt="Dropdown in dark mode: dark gray menu, Menu item 3 hovered in light blue, Menu item 4 active in a paler blue.">
+              </div>
             </div>
+            <figcaption>Dropdown menu states: enabled, hover (Menu item 3) and active (Menu item 4). Switch between light and dark mode to compare.</figcaption>
           </figure>
           <p>Status colors like warning yellow and error red had to be desaturated enough to be comfortable on a dark UI while staying recognizable.</p>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/toast-both-themes.png" width="3216" height="804" loading="lazy" alt="Success, info, warning and error toasts shown in light and dark mode.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame swap" data-swap="light" style="--swap-w:528px">
+              <div class="swap__toggle" role="group" aria-label="Show the component in">
+                <button type="button" data-swap-to="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Light</button>
+                <button type="button" data-swap-to="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button>
+              </div>
+              <div class="swap__layer swap__layer--light">
+                <img src="../assets/img/theme-swap/toast-light.png" width="1056" height="568" loading="lazy" alt="Success, informational, warning and error toasts in light mode: pale green, blue, yellow and red backgrounds with dark text and a saturated accent bar.">
+              </div>
+              <div class="swap__layer swap__layer--dark" aria-hidden="true">
+                <img src="../assets/img/theme-swap/toast-dark.png" width="1056" height="568" loading="lazy" alt="The same toasts in dark mode: muted green, navy, brown and maroon backgrounds with light text and a desaturated accent bar.">
+              </div>
             </div>
+            <figcaption>Success, informational, warning and error toasts. Switch between light and dark mode to compare.</figcaption>
           </figure>
           <p>Text tokens were verified last, since they had to hold up against every surface layer and every component they could appear inside.</p>
 
           <h3>Refinement</h3>
           <p>I recreated several complex screens using layouts from other designers on the team. Seeing the full interface, I toned down colors that were too bright or saturated and confirmed the visual hierarchy held across each layout.</p>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/layout-both-themes.png" width="3216" height="991" loading="lazy" alt="A full application screen with filter panel, data table and side panel, in light and dark mode.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame layouts" data-tabs>
+              <div class="layouts__tabs" role="tablist" aria-label="Page layout">
+                <button type="button" role="tab" id="layout-tab-list" aria-controls="layout-panel-list" aria-selected="true" data-tab="list"><span>01</span>Data list page</button>
+                <button type="button" role="tab" id="layout-tab-form" aria-controls="layout-panel-form" aria-selected="false" tabindex="-1" data-tab="form"><span>02</span>Form</button>
+                <button type="button" role="tab" id="layout-tab-dashboard" aria-controls="layout-panel-dashboard" aria-selected="false" tabindex="-1" data-tab="dashboard"><span>03</span>Dashboard</button>
+              </div>
+              <div class="swap swap--even" data-swap="dark" style="--swap-w:1440px">
+                <div class="swap__toggle" role="group" aria-label="Show the layout in">
+                  <button type="button" data-swap-to="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Light</button>
+                  <button type="button" data-swap-to="dark" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button>
+                </div>
+                <div class="layouts__panel" id="layout-panel-list" role="tabpanel" aria-labelledby="layout-tab-list" data-tab-panel="list">
+                  <div class="swap__layer swap__layer--light" aria-hidden="true">
+                    <img src="../assets/img/theme-swap/layout-list-light.png" width="2880" height="1800" loading="lazy" alt="A data list page with a filter panel, a table with selected rows, a success toast and a side panel, in light mode.">
+                  </div>
+                  <div class="swap__layer swap__layer--dark">
+                    <img src="../assets/img/theme-swap/layout-list-dark.png" width="2880" height="1800" loading="lazy" alt="A data list page with a filter panel, a table with selected rows, a success toast and a side panel, in dark mode.">
+                  </div>
+                </div>
+                <div class="layouts__panel" id="layout-panel-form" role="tabpanel" aria-labelledby="layout-tab-form" data-tab-panel="form" hidden>
+                  <div class="swap__layer swap__layer--light" aria-hidden="true">
+                    <img src="../assets/img/theme-swap/layout-form-light.png" width="2880" height="1800" loading="lazy" alt="A multi-step form with an error alert, required fields, checkboxes and a side panel, in light mode.">
+                  </div>
+                  <div class="swap__layer swap__layer--dark">
+                    <img src="../assets/img/theme-swap/layout-form-dark.png" width="2880" height="1800" loading="lazy" alt="A multi-step form with an error alert, required fields, checkboxes and a side panel, in dark mode.">
+                  </div>
+                </div>
+                <div class="layouts__panel" id="layout-panel-dashboard" role="tabpanel" aria-labelledby="layout-tab-dashboard" data-tab-panel="dashboard" hidden>
+                  <div class="swap__layer swap__layer--light" aria-hidden="true">
+                    <img src="../assets/img/theme-swap/layout-dashboard-light.png" width="2880" height="1800" loading="lazy" alt="A dashboard with summary cards, an open popover, status cards with colored badges, accordions and a table, in light mode.">
+                  </div>
+                  <div class="swap__layer swap__layer--dark">
+                    <img src="../assets/img/theme-swap/layout-dashboard-dark.png" width="2880" height="1800" loading="lazy" alt="A dashboard with summary cards, an open popover, status cards with colored badges, accordions and a table, in dark mode.">
+                  </div>
+                </div>
+              </div>
             </div>
+            <figcaption>Three layouts recreated in light and dark mode. Pick a layout, then switch themes to compare. <span data-tab-note="list">Filter panel, data table, toast and side panel.</span><span data-tab-note="form" hidden>A multi-step form with an error alert, required fields and a side panel.</span><span data-tab-note="dashboard" hidden>Summary cards, a popover, status badges, accordions and a table.</span></figcaption>
           </figure>
         </section>
 
         <section id="design-handoff">
-          <h2>Design handoff</h2>
+          <h2 class="section-title">Design handoff</h2>
           <p>With color finalized, I shifted to making sure the team could actually use what we'd built. Handoff happened on three fronts.</p>
           <ul class="cards" style="--cols:3">
             <li><h4>Library updates</h4><p>Applied semantic tokens to every component and removed the old color styles so designers couldn't use raw values by accident. Added in-library documentation of every primitive and semantic token, grouped by usage with notes on when to use each.</p></li>
@@ -272,19 +375,14 @@
         </section>
 
         <section id="dev-handoff">
-          <h2>Developer handoff</h2>
+          <h2 class="section-title">Developer handoff</h2>
           <p>I hosted a handoff call to walk the development team through the final solution and next steps.</p>
           <p>To streamline getting tokens from Figma into code, we researched and tested the Figma Token Exporter plugin, which let developers pull every variable value straight from the library without manual transcription. The team then replaced all hardcoded hex values and outdated variables with the new semantic tokens across every component.</p>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/figma-token-exporter.png" width="3216" height="1792" loading="lazy" alt="The Figma Token Exporter plugin exporting the semantic color collection.">
-            </div>
-          </figure>
           <p>Once implemented, we used Storybook to verify the work. I reviewed each component in both modes to confirm every token was applied correctly and nothing was missed.</p>
         </section>
 
         <section id="maintenance">
-          <h2>Maintenance</h2>
+          <h2 class="section-title">Maintenance</h2>
           <h3>Workflow</h3>
           <p>To keep design and code in sync over time, we set up a lightweight process. New tokens or color changes are made in the Figma library, logged in a changes tracker, then exported and shared with developers when the branch is merged. The same Storybook review carries forward for every update, with results logged in a review tracker.</p>
           <figure class="figure figure--boxed">
@@ -323,21 +421,41 @@
 
           <h3>A shared token becomes two</h3>
           <p>The AI summary card put this process to work. Once designers started applying tokens to complex screens, it became clear the card's dark background was too bright and saturated.</p>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/ai-summary-card-themes.png" width="3216" height="991" loading="lazy" alt="The AI summary card in light and dark mode, with the original dark background.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame swap swap--even" data-swap="dark" style="--swap-w:1440px">
+              <div class="swap__toggle" role="group" aria-label="Show the screen in">
+                <button type="button" data-swap-to="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Light</button>
+                <button type="button" data-swap-to="dark" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button>
+              </div>
+              <div class="swap__layer swap__layer--light" aria-hidden="true">
+                <img src="../assets/img/theme-swap/ai-summary-light.png" width="2880" height="1800" loading="lazy" alt="A low-fidelity application screen in light mode with two AI summary cards on a pale violet background with a violet border, and violet status badges in a table above.">
+              </div>
+              <div class="swap__layer swap__layer--dark">
+                <img src="../assets/img/theme-swap/ai-summary-dark-before.png" width="2880" height="1800" loading="lazy" alt="The same screen in dark mode. The AI summary cards use the same bright, saturated violet as the status badges.">
+              </div>
             </div>
+            <figcaption>AI summary cards in light and dark mode. In dark mode, the card shares the badge's bright violet, which is too heavy for a large surface.</figcaption>
           </figure>
           <p>In light mode, the summary card and the AI badge share a background color. In dark mode, that color felt too heavy for a large surface but still worked for a small badge meant to draw attention. We split it into two tokens so each could use the right color for its job.</p>
-          <figure class="figure wide figure--zoomable">
-            <div class="figure__frame canvas" data-theme="light">
-              <img src="../assets/img/ai-summary-violets.png" width="3216" height="991" loading="lazy" alt="Violet swatches comparing the original shared token with the two new tokens for the summary card and the AI badge.">
+          <figure class="figure figure--boxed">
+            <div class="figure__frame swap swap--even" data-swap="before" style="--swap-w:1440px">
+              <div class="swap__toggle" role="group" aria-label="Show the token">
+                <button type="button" data-swap-to="before" aria-pressed="true">Before</button>
+                <button type="button" data-swap-to="after" aria-pressed="false">After</button>
+              </div>
+              <div class="swap__layer swap__layer--before">
+                <img src="../assets/img/theme-swap/ai-summary-dark-before.png" width="2880" height="1800" loading="lazy" alt="Before the split: in dark mode, the AI summary cards and the status badges share one bright violet background.">
+              </div>
+              <div class="swap__layer swap__layer--after" aria-hidden="true">
+                <img src="../assets/img/theme-swap/ai-summary-dark-after.png" width="2880" height="1800" loading="lazy" alt="After the split: the AI summary cards use a darker, muted violet while the status badges keep the bright violet.">
+              </div>
             </div>
+            <figcaption>The dark mode screen before and after splitting the token. The summary card moves to a darker, muted violet, and the badge keeps the brighter one.</figcaption>
           </figure>
         </section>
 
         <section id="results">
-          <h2>Results</h2>
+          <h2 class="section-title">Results</h2>
           <ul class="results wide">
             <li><b>WCAG AA dark theme</b><span>Surfaces, components and text checked against Level AA contrast in dark mode.</span></li>
             <li><b>Two-layer token system</b><span>Every semantic token defined once in Figma, with a light and a dark value.</span></li>
@@ -347,7 +465,7 @@
         </section>
 
         <section id="reflection">
-          <h2>Reflection</h2>
+          <h2 class="section-title">Reflection</h2>
           <div class="reflection">
             <div>
               <span class="label">Challenges</span>
@@ -374,7 +492,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="page site-footer__inner"><span class="site-footer__credit">Made with the help of <svg class="footer-claude" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code and <span aria-hidden="true">🍵</span>matcha</span><span>© 2026 Kat Bohorquez</span></div>
+    <div class="page site-footer__inner"><span class="site-footer__credit">Made with the help of <svg class="footer-claude" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</span><span>© 2026 Kat Bohorquez</span></div>
   </footer>
 </body>
 </html>

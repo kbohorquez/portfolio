@@ -5,15 +5,18 @@
   const currentTheme = () => root.dataset.theme || "light";
 
   /* ------------------------------------------------------------------
-     Loading screen (home page, first load of the session)
+     Welcome typewriter (home page, first load of the session)
      The head script adds .has-intro to <html>, which shows the screen
-     before first paint. A stick figure runs in place for a moment, then
-     the screen fades away. Click or any key skips it.
+     before first paint. Here we type the word out, hold, then fade the
+     screen away. Click or any key skips it.
      ------------------------------------------------------------------ */
 
   const introScreen = document.querySelector(".intro-screen");
   if (introScreen && root.classList.contains("has-intro")) {
+    const line = "Welcome";
+    const out = introScreen.querySelector("[data-intro-text]");
     let done = false;
+    let timer;
 
     const finish = () => {
       if (done) return;
@@ -29,11 +32,76 @@
       }, 600);
     };
 
-    const timer = setTimeout(finish, 2200);
+    const type = (i) => {
+      out.textContent = line.slice(0, i);
+      if (i < line.length) {
+        // Slightly uneven keystrokes read as typing, not a ticker.
+        timer = setTimeout(() => type(i + 1), 80 + Math.random() * 70);
+      } else {
+        timer = setTimeout(finish, 1000);
+      }
+    };
+
+    // Wait briefly for Chivo Mono so the letters don't swap font mid-word.
+    const fontReady = document.fonts ? document.fonts.load('400 1rem "Chivo Mono"') : Promise.resolve();
+    Promise.race([fontReady, new Promise((r) => setTimeout(r, 800))]).then(() => {
+      if (!done) timer = setTimeout(() => type(1), 300);
+    });
 
     introScreen.addEventListener("click", finish);
     window.addEventListener("keydown", finish, { once: true });
   }
+
+  /* ------------------------------------------------------------------
+     Theme swap figures: a Light / Dark switch shows one component in
+     either mode, switching instantly. Here we set the mode, the pressed
+     state, and which layer screen readers get.
+     ------------------------------------------------------------------ */
+
+  /* Tabs (Figure 9 layouts): one panel at a time; arrow keys move along. */
+  document.querySelectorAll("[data-tabs]").forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const notes = group.closest("figure")?.querySelectorAll("[data-tab-note]") ?? [];
+
+    const select = (tab) => {
+      const key = tab.dataset.tab;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        group.querySelector(`[data-tab-panel="${t.dataset.tab}"]`).hidden = !on;
+      });
+      notes.forEach((n) => (n.hidden = n.dataset.tabNote !== key));
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        select(next);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-swap]").forEach((swap) => {
+    const buttons = swap.querySelectorAll("[data-swap-to]");
+    const layers = swap.querySelectorAll(".swap__layer");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.swapTo;
+        swap.dataset.swap = mode;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        layers.forEach((layer) =>
+          layer.setAttribute("aria-hidden", String(!layer.classList.contains(`swap__layer--${mode}`)))
+        );
+      });
+    });
+  });
 
   /* ------------------------------------------------------------------
      Bookshelf: click a cover to open it to my review. One book open at a
