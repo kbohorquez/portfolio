@@ -375,6 +375,10 @@ button {
 
 /* The full name plus three links is tight on phones. */
 @media (max-width: 420px) {
+  .has-sidebar .site-header__inner {
+    padding-inline: var(--layout-page-padding);
+  }
+
   .wordmark,
   .site-nav__links {
     font-size: 0.75rem;
@@ -1681,8 +1685,13 @@ button {
 /* ---- Figures ---- */
 
 .figure {
-  margin-top: var(--space-7);
+  margin-top: var(--space-5);
   margin-bottom: var(--space-3);
+}
+
+/* Back-to-back figures get a little more room to read as separate. */
+.figure + .figure {
+  margin-top: var(--space-6);
 }
 
 .figure__frame {
@@ -1829,6 +1838,26 @@ button {
   background: #fff;
 }
 
+/* Arrowheads: same shape as the workflow figure's, at the end of each
+   dashed line, 8px short of the name it points to. */
+.tt-primitive,
+.tt-name {
+  position: relative;
+}
+
+.tt-primitive::before,
+.tt-name::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  width: 6px;
+  height: 6px;
+  border: solid var(--tt-ink);
+  border-width: 0 1px 1px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
 @keyframes tt-march-down {
   to { background-position-y: var(--tt-dash); }
 }
@@ -1853,6 +1882,7 @@ button {
   }
 
   .tt-level::before {
+    height: 24px;
     margin-left: 7.5px; /* under the middle of the swatch */
   }
 
@@ -1860,7 +1890,9 @@ button {
     display: none;
   }
 
-  .tt-semantic {
+  /* .token-tree outranks the list reset above, which would zero this and
+     knock the rail out of line with the line under the swatch. */
+  .token-tree .tt-semantic {
     display: block;
     padding-left: 8px;
   }
@@ -1869,8 +1901,30 @@ button {
     position: relative;
     align-items: flex-start;
     gap: 10px;
-    padding: 14px 0 14px 38px;
+    padding: 14px 0 14px 30px;
     text-align: left;
+  }
+
+  .tt-primitive::before {
+    left: 8px;
+  }
+
+  /* The branches run sideways, so their arrows point right. */
+  .tt-name::before {
+    left: -15px;
+    top: 9.5px;
+    bottom: auto;
+    transform: rotate(-45deg);
+  }
+
+  /* The first token starts lower, so the primitive sits midway between the
+     hex code and the first token name. */
+  .tt-semantic li:first-child {
+    padding-top: 39px;
+  }
+
+  .tt-semantic li:first-child::after {
+    top: 51px;
   }
 
   /* rail */
@@ -1896,7 +1950,7 @@ button {
     position: absolute;
     left: 0;
     top: 26px;
-    width: 30px;
+    width: 22px;
     height: 1px;
     background: linear-gradient(90deg, var(--tt-ink) 50%, transparent 0) 0 0 / var(--tt-dash) 1px repeat-x;
     animation: tt-march-right 0.6s linear infinite;
@@ -1920,6 +1974,9 @@ button {
      side      left / right: label level with the dot, outside that edge
                top / bottom: label above or below, centred on the dot
      --lift    extra height for a top label, so two never overlap
+     --ring    (class) circles a small icon instead of covering it
+     --nx      where the number sits in the narrow layout, if the dot's
+               spot would cover something
    The space around the screenshot (--gl, --gr, --gt, --gb) holds the
    labels. When the box is too narrow, the dots become numbers and the
    labels move into a numbered list underneath. */
@@ -1934,6 +1991,7 @@ button {
 .anno {
   --reach: 20px; /* gap between the screenshot and its labels */
   --anno-line: #1b1b1b;
+  --tt-dash: 6px;
   max-width: calc(var(--max) + var(--gl, 0px) + var(--gr, 0px));
   margin-inline: auto;
   padding: var(--gt, 0px) var(--gr, 0px) var(--gb, 0px) var(--gl, 0px);
@@ -2024,38 +2082,83 @@ button {
   transform: translate(-50%, -50%);
 }
 
-/* The line, from the label to the marker. */
+/* The line: the same marching dashes as the token tree, moving from the
+   label to the marker. The gaps are white, so they vanish on the light
+   plate but keep the line visible across the dark menu rows. */
 .anno__pin::before {
   content: "";
   position: absolute;
+}
+
+.anno__pin--left::before,
+.anno__pin--right::before {
+  height: 1px;
+  background: linear-gradient(90deg, var(--anno-line) 50%, #fff 0) 0 0 / var(--tt-dash) 1px repeat-x;
+  animation: tt-march-right 0.6s linear infinite;
+}
+
+.anno__pin--top::before,
+.anno__pin--bottom::before {
+  width: 1px;
+  background: linear-gradient(180deg, var(--anno-line) 50%, #fff 0) 0 0 / 1px var(--tt-dash) repeat-y;
+  animation: tt-march-down 0.6s linear infinite;
+}
+
+.anno__pin--right::before,
+.anno__pin--bottom::before {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anno__pin::before,
+  .anno__pin::after {
+    animation: none !important;
+  }
 }
 
 .anno__pin--left::before {
   top: 0;
   left: calc(-1 * var(--reach));
   width: calc(var(--x) + var(--reach));
-  border-top: 1px solid var(--anno-line);
 }
 
 .anno__pin--right::before {
   top: 0;
   left: var(--x);
   right: calc(-1 * var(--reach));
-  border-top: 1px solid var(--anno-line);
 }
 
 .anno__pin--top::before {
   left: var(--x);
   top: calc(-1 * (var(--reach) + var(--lift, 0px)));
   bottom: 0;
-  border-left: 1px solid var(--anno-line);
 }
 
 .anno__pin--bottom::before {
   left: var(--x);
   top: 0;
   bottom: calc(-1 * var(--reach));
-  border-left: 1px solid var(--anno-line);
+}
+
+/* Ring: an open dashed circle around a small icon; the line stops at its
+   edge. Nine dashes, turning one dash per cycle, so they match the line's
+   length and speed. The mask cuts the disc down to a thin ring. */
+.anno__pin--ring::after {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: repeating-conic-gradient(var(--anno-line) 0 20deg, transparent 0 40deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  animation: anno-ring 0.6s linear infinite;
+}
+
+@keyframes anno-ring {
+  to { transform: translate(-50%, -50%) rotate(40deg); }
+}
+
+.anno__pin--ring::before {
+  left: calc(var(--x) + 9px);
 }
 
 .anno__pin .anno__chip {
@@ -2102,7 +2205,7 @@ button {
   padding: 0;
   list-style: none;
   gap: var(--space-2) var(--space-5);
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
 }
 
 .anno__legend li {
@@ -2140,13 +2243,23 @@ button {
 
   .anno__pin .anno__n {
     position: absolute;
-    left: var(--x);
+    left: var(--nx, var(--x));
     top: var(--dot, 0);
     transform: translate(-50%, -50%);
   }
 
   .anno__legend {
     display: grid;
+  }
+
+  /* When a row is tight the token name wraps; the number keeps its shape. */
+  .anno__legend .anno__n {
+    flex: none;
+  }
+
+  .anno__legend .anno__chip {
+    min-width: 0;
+    white-space: normal;
   }
 }
 
@@ -2187,10 +2300,6 @@ button {
 }
 
 /* Before/after: two dark-mode versions on the dark page color. */
-.swap__layer--before,
-.swap__layer--after {
-  background: #1b1b1b;
-}
 
 .swap__layer--after {
   visibility: hidden;
@@ -2204,6 +2313,26 @@ button {
   width: 100%;
   max-width: var(--swap-w, 480px);
   height: auto;
+}
+
+/* Full-page figures sit on a plate instead of the app's page color, so the
+   page reads as a screenshot: the annotated figures' off-white in light
+   mode, a gray just darker than the app's page in dark mode. The screenshots
+   have see-through areas, so the page color goes behind the image itself. */
+.swap--even .swap__layer {
+  background: var(--night-90);
+}
+
+.swap--even .swap__layer img {
+  background: #1b1b1b;
+}
+
+.swap--even .swap__layer--light {
+  background: var(--paper-5);
+}
+
+.swap--even .swap__layer--light img {
+  background: #fff;
 }
 
 /* Layout tabs: a strip of equal cells across the top of the figure picks
@@ -2400,10 +2529,6 @@ button {
   margin-top: 0;
   padding: var(--space-3) var(--space-5);
   border-top: 1px solid var(--color-border-subtle);
-}
-
-.figure--zoomable img {
-  cursor: zoom-in;
 }
 
 /* Plate: a white background that stays light in dark mode, for light-mode
@@ -2703,28 +2828,28 @@ button {
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-family-mono);
-  font-size: clamp(0.9375rem, 0.8rem + 0.6vw, 1.25rem);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
 }
 
-/* One soft hue per position, carried through the boxes, the example and
-   the definitions so each part of the name can be traced. */
+/* One soft hue per position, carried through the boxes and the
+   definitions so each part of the name can be traced. */
 .formula {
   --fp-1-bg: #eeebf5; --fp-1-border: #b9afe0; --fp-1-ink: #574b9c;
   --fp-2-bg: #e7efe6; --fp-2-border: #a9c9ad; --fp-2-ink: #3c6a48;
-  --fp-3-bg: #f6ecdc; --fp-3-border: #dcc195; --fp-3-ink: #7a5418;
+  --fp-3-bg: #f8e8ef; --fp-3-border: #e3aec4; --fp-3-ink: #96386a;
   --fp-4-bg: #e4eef5; --fp-4-border: #a6c4da; --fp-4-ink: #2f5f80;
 }
 
 [data-theme="dark"] .formula {
   --fp-1-bg: #1c1a27; --fp-1-border: #4a4270; --fp-1-ink: #b6abeb;
   --fp-2-bg: #151f19; --fp-2-border: #3a5a44; --fp-2-ink: #9fcfae;
-  --fp-3-bg: #241c10; --fp-3-border: #5a4527; --fp-3-ink: #e3bf85;
+  --fp-3-bg: #2a1822; --fp-3-border: #6e3d55; --fp-3-ink: #eda6c6;
   --fp-4-bg: #121c24; --fp-4-border: #34506a; --fp-4-ink: #9cc6e6;
 }
 
 .formula__part {
   position: relative;
-  padding: 8px 14px;
+  padding: 4px 8px;
   border: 1px solid var(--color-border-strong);
   border-radius: 4px;
   background: var(--color-surface-base);
@@ -2741,7 +2866,6 @@ button {
   color: var(--fp-ink);
 }
 
-.formula__example b[class*="fp-"],
 .formula dt[class*="fp-"] {
   color: var(--fp-ink);
 }
@@ -2752,17 +2876,6 @@ button {
 
 .formula__sep {
   color: var(--color-text-tertiary);
-}
-
-.formula__example {
-  margin-top: var(--space-4);
-  font-family: var(--font-family-mono);
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-}
-
-.formula__example b {
-  font-weight: 400;
 }
 
 /* Definitions as a bordered table: one row per part, a rule between rows. */
@@ -3375,6 +3488,57 @@ button {
   color: var(--color-text-secondary);
 }
 
+/* ---- Result boxes (dark mode case study) ----
+   One hairline box split into four cells, two by two. */
+.stat-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--space-6) !important;
+  border: 1px solid var(--color-border-subtle);
+  list-style: none;
+}
+
+.stat-boxes li {
+  padding: var(--space-5);
+}
+
+.stat-boxes li:nth-child(even) {
+  border-left: 1px solid var(--color-border-subtle);
+}
+
+.stat-boxes li:nth-child(n + 3) {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.stat-boxes b {
+  display: block;
+  font-size: var(--type-subheading-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.stat-boxes span {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--type-small-size);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 760px) {
+  .stat-boxes {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-boxes li:nth-child(even) {
+    border-left: 0;
+  }
+
+  .stat-boxes li + li {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+}
+
 /* ---- Results ---- */
 
 .results {
@@ -3406,30 +3570,6 @@ button {
 
 @media (max-width: 760px) {
   .results {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---- Reflection ---- */
-
-.reflection {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) clamp(var(--space-6), 5vw, var(--space-8));
-  margin-top: var(--space-6) !important;
-}
-
-.reflection > div {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.reflection p {
-  margin-top: var(--space-3);
-}
-
-@media (max-width: 760px) {
-  .reflection {
     grid-template-columns: 1fr;
   }
 }
@@ -3473,6 +3613,76 @@ button {
   translate: 8px 0;
 }
 
+/* Label beside the pointer on images that enlarge ("zoom in", "close").
+   Same look as the other tooltips, plus a hairline in the opposite color
+   so it stands out on dark and light screenshots alike. */
+.cursor-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--color-surface-inverse);
+  box-shadow: 0 0 0 1px var(--color-text-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s;
+  pointer-events: none;
+}
+
+.cursor-tip svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A keyboard key, in figure captions and the enlarged view. */
+.key {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-family-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+/* Shortcut reminder at the right of a zoomable figure's caption. */
+.zoom-hint {
+  float: right;
+  margin-left: var(--space-5);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* No hint on touch screens, where there's no keyboard to press. */
+@media (hover: none) {
+  .zoom-hint {
+    display: none;
+  }
+}
+
+.cursor-tip.is-shown {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* ==========================================================================
    Lightbox
    ========================================================================== */
@@ -3484,15 +3694,43 @@ button {
   max-height: none;
   margin: 0;
   padding: clamp(var(--space-4), 4vw, var(--space-8));
+  padding-top: var(--space-8); /* room for the Close button */
   border: 0;
   background: transparent;
-  cursor: zoom-out;
+  cursor: pointer;
 }
 
 .lightbox::backdrop {
   background: color-mix(in srgb, var(--color-surface-base) 94%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+}
+
+.lightbox__close {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  padding: 5px 8px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0;
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: none) {
+  .lightbox__close .key {
+    display: none;
+  }
 }
 
 .lightbox[open] {
@@ -3653,4 +3891,59 @@ button {
   background: color-mix(in srgb, var(--color-inspector-text) 14%, transparent);
   font: inherit;
   cursor: pointer;
+}
+
+/* ---- Boxed figures on small screens ----
+   Tighter padding on every side, so the images get more of the width.
+   Last in the file so it wins over the figure styles above. */
+@media (max-width: 760px) {
+  .figure--boxed .figure__frame {
+    padding: var(--space-2);
+  }
+
+  .figure--boxed > figcaption,
+  .prose .figure--boxed:not(:has(> figcaption))::after {
+    padding: var(--space-2);
+  }
+
+  .token-tree {
+    padding-block: 0;
+  }
+
+  /* The "custom" label hangs below the icon grid, so it needs the room. */
+  .figure--boxed .figure__frame:has(> .sort-icons) {
+    padding-bottom: var(--space-5);
+  }
+
+  /* The top leaves room for the light/dark switch. */
+  .swap__layer,
+  .swap--even .swap__layer {
+    padding: 52px var(--space-2) var(--space-2);
+  }
+
+  .swap__toggle {
+    top: var(--space-2);
+    right: var(--space-2);
+  }
+}
+
+/* Phone-width annotated screenshots: smaller numbers, so neighbors don't
+   touch. */
+@container (max-width: 480px) {
+  .anno__pin .anno__n {
+    width: 14px;
+    height: 14px;
+    box-shadow: 0 0 0 1px var(--anno-dot-fill, #fff);
+    font-size: 0.625rem;
+  }
+}
+
+/* Phones: a token name wider than the text column wraps instead of running
+   into the page margin. Shorter names stay on one line. */
+@media (max-width: 420px) {
+  .prose p > code {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+  }
 }

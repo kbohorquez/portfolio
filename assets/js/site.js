@@ -252,17 +252,70 @@
     dialog.setAttribute("aria-label", "Enlarged image");
     const big = document.createElement("img");
     dialog.appendChild(big);
+    // Always visible and focused on open, so Esc is discoverable without a
+    // mouse. Its click bubbles to the dialog, which closes.
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "lightbox__close";
+    closeButton.setAttribute("aria-label", "Close");
+    closeButton.setAttribute("aria-keyshortcuts", "Escape");
+    closeButton.innerHTML = 'close <kbd class="key">esc</kbd>';
+    dialog.appendChild(closeButton);
+    // Holding Enter to open shouldn't immediately press Close.
+    dialog.addEventListener("keydown", (e) => {
+      if (e.repeat && e.key === "Enter") e.preventDefault();
+    });
     document.body.appendChild(dialog);
-    dialog.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", () => {
+      hideTip();
+      dialog.close();
+    });
+
+    // A small label beside the pointer: "zoom in" over an image, "close"
+    // over the enlarged one. Mouse only and decorative: the keys are in the
+    // caption and on the Close button.
+    const tip = document.createElement("div");
+    tip.className = "cursor-tip";
+    tip.setAttribute("aria-hidden", "true");
+    const tipIcons = {
+      "zoom in": '<path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/>',
+      close: '<path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/>',
+    };
+    const hideTip = () => tip.classList.remove("is-shown");
+    const showTip = (text, x, y, parent) => {
+      if (tip.parentNode !== parent) parent.appendChild(tip);
+      if (tip.dataset.label !== text) {
+        tip.dataset.label = text;
+        tip.innerHTML = `<svg viewBox="0 0 16 16" focusable="false">${tipIcons[text]}</svg>${text}`;
+      }
+      const left = Math.min(x + 14, window.innerWidth - tip.offsetWidth - 8);
+      const top = Math.min(y + 18, window.innerHeight - tip.offsetHeight - 8);
+      tip.style.transform = `translate(${Math.max(8, left)}px, ${Math.max(8, top)}px)`;
+      tip.classList.add("is-shown");
+    };
+    const followPointer = (el, text, parent) => {
+      el.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        if (closeButton.contains(e.target)) hideTip();
+        else showTip(text, e.clientX, e.clientY, parent);
+      });
+      el.addEventListener("pointerleave", hideTip);
+    };
+    followPointer(dialog, "close", dialog);
+    dialog.addEventListener("cancel", hideTip); // Esc
+    dialog.addEventListener("close", () => { if (!dialog.open) hideTip(); });
+    window.addEventListener("scroll", () => { if (!dialog.open) hideTip(); }, { passive: true });
 
     zoomables.forEach((img) => {
-      img.style.cursor = "zoom-in";
+      img.style.cursor = "pointer";
+      followPointer(img, "zoom in", document.body);
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       img.setAttribute("aria-label", `Enlarge image: ${img.alt}`);
       const open = () => {
         big.src = img.currentSrc || img.src;
         big.alt = img.alt;
+        hideTip();
         dialog.showModal();
       };
       img.addEventListener("click", open);
@@ -272,6 +325,18 @@
           open();
         }
       });
+    });
+
+    // Name the key in the caption: Enter zooms the image that has focus.
+    const figures = new Set([...zoomables].map((img) => img.closest(".prose .figure")).filter(Boolean));
+    figures.forEach((figure) => {
+      const caption = figure.querySelector(":scope > figcaption");
+      if (!caption) return;
+      const hint = document.createElement("span");
+      hint.className = "zoom-hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.innerHTML = '<kbd class="key">enter</kbd> zoom in';
+      caption.prepend(hint);
     });
   }
 

@@ -135,3 +135,12 @@
 
   color-scheme: dark;
 }
+
+/* Phones (the smallest breakpoint): fixed page margin, smaller h1 and h2. */
+@media (max-width: 420px) {
+  :root {
+    --layout-page-padding: 20px;
+    --type-title-size: 1.875rem;
+    --type-heading-size: 1.375rem;
+  }
+}
