@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=150">
-  <link rel="stylesheet" href="../assets/css/site.css?v=177">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=152">
+  <link rel="stylesheet" href="../assets/css/site.css?v=191">
   <script src="../assets/js/site.js?v=28" defer></script>
 </head>
 <body class="has-sidebar">
@@ -50,11 +50,9 @@
     <ol>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#problem">Problem</a></li>
-      <li><a href="#architecture">Token architecture</a></li>
-      <li><a href="#collections">Building the collections</a></li>
+      <li><a href="#architecture">Two-layer color token solution</a></li>
       <li><a href="#color">Color selection</a></li>
-      <li><a href="#design-handoff">Design handoff</a></li>
-      <li><a href="#dev-handoff">Developer handoff</a></li>
+      <li><a href="#handoff">Handoff</a></li>
       <li><a href="#maintenance">Maintenance</a></li>
       <li><a href="#results">Results</a></li>
       <li><a href="#reflection">Reflection</a></li>
@@ -66,7 +64,7 @@
     <header class="page cs-head" id="overview">
       <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
       <h1 class="page-title">Adding dark mode to an internal government software</h1>
-      <p class="cs-lede">Users of a government case-management platform spend eight or more hours a day in it, and dark mode was one of their most common requests. I led the work to get there: a two-layer token architecture, a WCAG AA dark palette, and a handoff that kept design and code in sync.</p>
+      <p class="cs-lede">A dark theme for a government case-management platform, built on a new two-layer token system.</p>
       <dl class="cs-meta">
         <div><dt class="label">Role</dt><dd>Lead Designer</dd></div>
         <div><dt class="label">Timeline</dt><dd>10 weeks</dd></div>
@@ -80,36 +78,54 @@
       <article class="prose">
         <section id="problem">
           <h2 class="section-title">Problem</h2>
-          <p>In November 2024, our team rolled out an in-app feedback tool that lets users submit suggestions directly. One of the most common requests was a dark mode theme to help ease eye strain. Most of our users spend eight or more hours a day in the platform, so this became a priority.</p>
-          <p>The design system wasn't ready for it. Components applied raw USWDS color variables directly, which worked for a single theme. Adding a second one would have meant duplicating every color decision and maintaining both by hand.</p>
-          <p>Whatever we built had to meet WCAG Level AA, hold up across all of our products, and be straightforward for designers and developers to implement.</p>
+          <p>Users complained of eye strain after spending eight or more hours a day in the platform, and dark mode became one of the most common requests in our in-app feedback tool. But the design system could only support one theme. Components used raw USWDS color variables, so adding dark mode would have meant duplicating every color decision and maintaining both sets by hand. Any solution also had to meet WCAG Level AA and work across all of our products.</p>
         </section>
 
         <section id="architecture">
-          <h2 class="section-title">Token architecture</h2>
-          <p>Previously, the design system applied raw USWDS color variables directly to components. That flat structure worked for a single theme, but couldn't support multiple modes without significant duplication and maintenance overhead. We landed on a two-layer token architecture, with a naming convention proposed by the developers so it would feel intuitive on both sides of the handoff.</p>
+          <h2 class="section-title">Two-layer color token solution</h2>
+          <p>We moved to two layers: primitive tokens that hold color values, and semantic tokens that give those colors a purpose. Developers proposed the naming convention, so it made sense on both sides of the handoff.</p>
 
           <h3>Primitive tokens</h3>
-          <p>Primitives align with the USWDS color palette and represent fixed, literal values. For example, <code>--blue-60v</code> is the hex code <code>#005EA2</code>. Their names follow the USWDS system color token convention:</p>
+          <p>Primitives are fixed values from the USWDS palette, and they keep the USWDS naming convention. For example, <code>--blue-60v</code> is <code>#005EA2</code>.</p>
 
           <div class="formula">
-            <div class="formula__expr" aria-label="family, dash, grade, variant (optional)">
+            <div class="formula__expr" aria-label="two leading dashes, family, dash, grade, variant (optional)">
+              <span class="formula__sep">--</span>
               <span class="formula__part fp-1">family</span>
               <span class="formula__sep">-</span>
               <span class="formula__part fp-2">grade</span>
               <span class="formula__part fp-3 formula__part--optional">variant</span>
             </div>
-            <p class="formula__example">e.g. --<b class="fp-1">blue</b>-<b class="fp-2">60</b><b class="fp-3">v</b> · --<b class="fp-1">gray-cool</b>-<b class="fp-2">87</b></p>
             <dl>
-              <dt class="fp-1">family</dt><dd>The color family the token belongs to, such as blue, gray-cool, or red-warm.</dd>
-              <dt class="fp-2">grade</dt><dd>A number from 1–90 for lightness to darkness. Lower is lighter, higher is darker (e.g. 5, 80).</dd>
-              <dt class="fp-3">variant</dt><dd>Optional. A more saturated version of the color family, written as v (e.g. --blue-40v).</dd>
+              <dt class="fp-1">family</dt><dd>The color family, such as blue, gray-cool or red-warm.</dd>
+              <dt class="fp-2">grade</dt><dd>A number from 1 (lightest) to 90 (darkest).</dd>
+              <dt class="fp-3">variant</dt><dd>Optional. A more saturated version, written as v.</dd>
             </dl>
           </div>
-          <p>Where dark mode needed additional colors, I added new grades between existing USWDS grades to avoid naming conflicts, for example <code>--gray-cool-87</code>.</p>
 
           <h3>Semantic tokens</h3>
-          <p>This is the layer that does the heavy lifting for theming. Semantic tokens carry meaning and reference a primitive that changes depending on the active mode. For example, <code>--color-button-background-enabled</code> references <code>--blue-60v</code> in light mode.</p>
+          <p>Semantic tokens make theming work. Each one describes where a color is used and can point to a different primitive in each mode. For example, <code>--color-button-background-enabled</code> is <code>--blue-60v</code> in light mode. I defined them in Figma with native variable modes, so every token has one name and two values.</p>
+
+          <p>Names follow a consistent formula, so they're predictable to find and apply:</p>
+
+          <div class="formula">
+            <div class="formula__expr" aria-label="two leading dashes, then category, component, property (optional), state (optional), separated by dashes">
+              <span class="formula__sep">--</span>
+              <span class="formula__part fp-1">category</span>
+              <span class="formula__sep">-</span>
+              <span class="formula__part fp-2">component</span>
+              <span class="formula__sep">-</span>
+              <span class="formula__part fp-3 formula__part--optional">property</span>
+              <span class="formula__sep">-</span>
+              <span class="formula__part fp-4 formula__part--optional">state</span>
+            </div>
+            <dl>
+              <dt class="fp-1">category</dt><dd>The type of value. Only color today, with room for spacing and typography later.</dd>
+              <dt class="fp-2">component</dt><dd>The element it applies to, such as text or banner.</dd>
+              <dt class="fp-3">property</dt><dd>Optional. A specific attribute, such as background or warning.</dd>
+              <dt class="fp-4">state</dt><dd>Optional. The state, such as hover or disabled.</dd>
+            </dl>
+          </div>
 
           <figure class="figure wide figure--boxed">
             <div class="figure__frame token-tree-frame" role="img" aria-label="Diagram: the hex value #005EA2 is stored as the primitive token blue-60v, which three semantic tokens reference: color-sidenav-indicator-active for the active side navigation item, color-button-background-enabled for buttons, and color-step-indicator-active for the current step in a step indicator.">
@@ -137,53 +153,22 @@
             <figcaption>The primitive <code>--blue-60v</code> (#005EA2) and three semantic tokens that reference it, each shown on the component it colors. In dark mode, each semantic token can point to a different primitive.</figcaption>
           </figure>
 
-          <p>I built this architecture directly in Figma with native variable modes, defining each semantic token once with both a light and a dark value. Because the palette stayed rooted in USWDS, the system stayed consistent with our existing brand and accessibility standards while gaining the flexibility to support more themes later.</p>
-          <p>Semantic token names follow a consistent formula, so they're predictable and easy to implement:</p>
-
-          <div class="formula">
-            <div class="formula__expr" aria-label="category, component, property (optional), state (optional), separated by dashes">
-              <span class="formula__part fp-1">category</span>
-              <span class="formula__sep">-</span>
-              <span class="formula__part fp-2">component</span>
-              <span class="formula__sep">-</span>
-              <span class="formula__part fp-3 formula__part--optional">property</span>
-              <span class="formula__sep">-</span>
-              <span class="formula__part fp-4 formula__part--optional">state</span>
-            </div>
-            <p class="formula__example">e.g. --<b class="fp-1">color</b>-<b class="fp-2">button</b>-<b class="fp-3">background</b>-<b class="fp-4">enabled</b></p>
-            <dl>
-              <dt class="fp-1">category</dt><dd>The type of value the token represents, such as color.</dd>
-              <dt class="fp-2">component</dt><dd>The element or context the token applies to, such as text or banner.</dd>
-              <dt class="fp-3">property</dt><dd>Optional. A more specific attribute of the component, such as background or warning.</dd>
-              <dt class="fp-4">state</dt><dd>Optional. The interactive or contextual state, such as hover or disabled.</dd>
-            </dl>
-          </div>
-          <p>The system only includes color tokens today, but I kept category in the convention to future-proof it as we expand into spacing and typography tokens.</p>
-        </section>
-
-        <section id="collections">
-          <h2 class="section-title">Building the collections</h2>
-          <p>With the naming conventions set, I built the two variable collections in Figma:</p>
-          <ol class="steps">
-            <li><span>Entered every USWDS color we use into a collection called Primitive Colors.</span></li>
-            <li><span>Created a Semantic Colors collection with light and dark modes.</span></li>
-            <li><span>Audited the component library to find shared fills and borders that should become semantic tokens (e.g. <code>--color-input-border</code> applies to all form inputs).</span></li>
-            <li><span>Defined a hierarchy of background surface tokens based on common layouts, including extra layers for dark mode.</span></li>
-            <li><span>Added the semantic tokens to the collection and mapped each to its light mode primitive.</span></li>
-          </ol>
+          <h3>Mapping the library</h3>
+          <p>I audited the component library for shared fills and borders that should become semantic tokens. <code>--color-input-border</code>, for example, covers every form input. I then defined a hierarchy of surface tokens from our common layouts, with extra layers for dark mode.</p>
 
           <figure class="figure figure--boxed">
-            <div class="figure__frame anno-frame" data-theme="light" role="img" aria-label="Diagram: a dropdown labeled with its semantic tokens. color-text-required colors the required marker, color-input-border the input border, color-text-primary the label and menu text, color-text-inverse the text of the hovered item, color-icon-primary the chevron, color-menu-item-border the lines between items, color-menu-item-background-hover the hovered item, and color-background-elevated the menu background.">
-              <div class="anno anno--component" style="--max:560px; --gl:190px; --gr:290px; --gt:44px;" aria-hidden="true">
+            <div class="figure__frame anno-frame" data-theme="light" role="img" aria-label="Diagram: a dropdown labeled with its semantic tokens. color-text-required colors the required marker, color-input-border the input border, color-text-primary the label and menu text, color-text-inverse the text of the hovered item, color-icon-primary the chevron, color-menu-item-border the lines between items, color-menu-item-background-hover the hovered item, color-menu-item-background-active the active item, and color-background-elevated the menu background.">
+              <div class="anno anno--component" style="--max:560px; --gl:190px; --gr:298px; --gt:44px;" aria-hidden="true">
                 <div class="anno__stage">
-                  <img src="../assets/img/token-map/dropdown.png" width="480" height="207" loading="lazy" alt="">
-                  <span class="anno__pin anno__pin--top" style="--x:16%; --y:1%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#b50909"></i>--color-text-required</code></span>
+                  <img src="../assets/img/theme-swap/dropdown-light.png" width="960" height="414" loading="lazy" alt="">
+                  <span class="anno__pin anno__pin--top" style="--x:16%; --y:1%; --nx:27%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#b50909"></i>--color-text-required</code></span>
                   <span class="anno__pin anno__pin--top" style="--x:70%; --y:10.1%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#565c65"></i>--color-input-border</code></span>
-                  <span class="anno__pin anno__pin--left" style="--x:1.6%; --y:31%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-text-primary</code></span>
-                  <span class="anno__pin anno__pin--left" style="--x:1.6%; --y:59%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-text-inverse</code></span>
-                  <span class="anno__pin anno__pin--right" style="--x:97.8%; --y:17.4%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-icon-primary</code></span>
-                  <span class="anno__pin anno__pin--right" style="--x:98%; --y:37.7%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#dfe1e2"></i>--color-menu-item-border</code></span>
+                  <span class="anno__pin anno__pin--left" style="--x:4.4%; --y:31.2%; --nx:22%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-text-primary</code></span>
+                  <span class="anno__pin anno__pin--left" style="--x:4.4%; --y:59.2%; --nx:22%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-text-inverse</code></span>
+                  <span class="anno__pin anno__pin--right anno__pin--ring" style="--x:95%; --y:17.2%; --nx:90%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-icon-primary</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:92%; --y:37.8%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#dfe1e2"></i>--color-menu-item-border</code></span>
                   <span class="anno__pin anno__pin--right" style="--x:92%; --y:59%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1a4480"></i>--color-menu-item-background-hover</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:92%; --y:73%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-menu-item-background-active</code></span>
                   <span class="anno__pin anno__pin--right" style="--x:92%; --y:87%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></span>
                 </div>
                 <ol class="anno__legend">
@@ -194,6 +179,7 @@
                 <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1b1b1b"></i>--color-icon-primary</code></li>
                 <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#dfe1e2"></i>--color-menu-item-border</code></li>
                 <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#1a4480"></i>--color-menu-item-background-hover</code></li>
+                <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-menu-item-background-active</code></li>
                 <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></li>
                 </ol>
               </div>
@@ -204,12 +190,12 @@
             <div class="figure__frame anno-frame" data-theme="light" role="img" aria-label="Diagram: an application layout labeled with its surface tokens. color-app-header-background colors the top header, color-app-subheader-background the bar under it, color-navbar-background the navigation bar, color-page-background the page, and color-background-elevated an open dropdown menu.">
               <div class="anno anno--screen" style="--max:760px; --gl:290px; --gr:220px; --gt:78px; --gb:44px;" aria-hidden="true">
                 <div class="anno__stage">
-                  <img src="../assets/img/token-map/app-layout.png" width="1200" height="300" loading="lazy" alt="">
-                  <span class="anno__pin anno__pin--top" style="--x:6%; --y:4.7%; --lift:34px;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-app-header-background</code></span>
+                  <img src="../assets/img/token-map/app-layout.png?v=2" width="1760" height="600" loading="lazy" alt="">
+                  <span class="anno__pin anno__pin--top" style="--x:6%; --y:4.8%; --lift:34px;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-app-header-background</code></span>
                   <span class="anno__pin anno__pin--top" style="--x:44%; --y:35%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-background-elevated</code></span>
-                  <span class="anno__pin anno__pin--left" style="--x:1%; --y:14.3%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#d9e8f6"></i>--color-app-subheader-background</code></span>
-                  <span class="anno__pin anno__pin--right" style="--x:75%; --y:24%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-navbar-background</code></span>
-                  <span class="anno__pin anno__pin--bottom" style="--x:30%; --y:65%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-page-background</code></span>
+                  <span class="anno__pin anno__pin--left" style="--x:1%; --y:14.5%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#d9e8f6"></i>--color-app-subheader-background</code></span>
+                  <span class="anno__pin anno__pin--right" style="--x:92%; --y:24.2%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-navbar-background</code></span>
+                  <span class="anno__pin anno__pin--bottom" style="--x:30%; --y:87%;"><span class="anno__n"></span><code class="anno__chip"><i style="--c:#ffffff"></i>--color-page-background</code></span>
                 </div>
                 <ol class="anno__legend">
                 <li><span class="anno__n"></span><code class="anno__chip"><i style="--c:#162e51"></i>--color-app-header-background</code></li>
@@ -226,10 +212,8 @@
 
         <section id="color">
           <h2 class="section-title">Color selection</h2>
-          <p>With every semantic token mapped for light mode, the next step was assigning dark values. Two requirements shaped every decision: meet WCAG Level AA contrast, and be easy on the eyes, which was the whole reason users asked for dark mode.</p>
-
           <h3>Surface tokens</h3>
-          <p>To ground my decisions in real-world patterns, I used Mobbin to pull dark mode examples from other enterprise applications, color-picked their surfaces, and labeled them in HSB to compare values across apps.</p>
+          <p>I collected dark mode screens from twelve enterprise applications and compared their surface colors in HSB.</p>
 
           <figure class="figure figure--boxed figure--zoomable">
             <div class="figure__frame">
@@ -244,17 +228,16 @@
             <figcaption>Surface layers from each app, labeled hue, saturation, brightness.</figcaption>
           </figure>
 
-          <p>A few clear patterns emerged:</p>
+          <p>Clear patterns emerged:</p>
           <ul class="findings">
-            <li><h4>Low saturation</h4><p>Surfaces stayed between roughly 4–12% saturation. Never flat zero, but never colorful enough to feel harsh.</p></li>
-            <li><h4>Cool-tinted surfaces</h4><p>Most apps leaned toward a slightly blue-tinted gray, as in Notion, Asana and Google Drive. Surface hues clustered around 200–240.</p></li>
-            <li><h4>Low brightness</h4><p>Base layers clustered between 4–13% brightness: dark enough to reduce glare without tipping into a flat black void.</p></li>
-            <li><h4>Tight layering</h4><p>Adjacent layers stayed close in brightness. Small, deliberate steps create depth without jarring contrast.</p></li>
+            <li><h4>Low saturation</h4><p>Surfaces stayed around 4–12% saturation: never fully neutral, never colorful.</p></li>
+            <li><h4>Cool-tinted surfaces</h4><p>Most used a slightly blue gray, with hues around 200–240.</p></li>
+            <li><h4>Low brightness</h4><p>Base layers sat at 4–13% brightness, dark enough to reduce glare without going pure black.</p></li>
+            <li><h4>Tight layering</h4><p>Small brightness steps between layers created depth.</p></li>
             <li><h4>Desaturated accents</h4><p>Brand colors were toned down but still recognizable.</p></li>
           </ul>
 
-          <p>With these patterns in mind, I started from the USWDS gray-cool palette. It had good dark, cool-tinted grays, but not enough values at the dark end to create the layering I needed. To fill the gaps I created three new primitives, <code>--gray-cool-87</code>, <code>--gray-cool-83</code> and <code>--gray-cool-77</code>, slotted between existing USWDS grades.</p>
-          <p>The resulting surface stack:</p>
+          <p>The USWDS gray-cool palette was a good base, but it didn't have enough dark values to layer. I added three primitives between existing grades, <code>--gray-cool-87</code>, <code>--gray-cool-83</code> and <code>--gray-cool-77</code>, to complete the surface stack:</p>
 
           <ul class="swatches wide" aria-label="Dark mode surface stack">
             <li style="--swatch:#42496b"><span class="swatch__chip">#42496B</span><span class="swatch__name"><code>--indigo-75</code></span><span class="swatch__use">Application header</span></li>
@@ -280,12 +263,10 @@
             </div>
             <figcaption>A low-fidelity version of the application layout in light and dark mode. Switch between them to compare the surface layers.</figcaption>
           </figure>
-          <p>Each step is a small but deliberate brightness increment, keeping depth and hierarchy while staying dark enough to address the eye strain users described.</p>
-          <p>The table needed the most contrast checking because of everything that can live inside it. Body text and links had to meet AA against both striped row colors, and buttons had to meet AA against the table header.</p>
-
+          
           <h3>Component and text tokens</h3>
-          <p>With surfaces in place, I worked through our components and assigned dark values, prioritizing desaturated USWDS colors that met Level AA against their backgrounds.</p>
-          <p>Inputs, buttons and dropdown menu items share the same enabled, hover and active colors, so these were defined once and applied consistently. The challenge was telling states apart: light blues of the same hue and saturation are hard to distinguish in dark mode, so I used a cooler hue for hover.</p>
+          <p>For components, I prioritized desaturated USWDS colors that met Level AA contrast against their backgrounds.</p>
+          <p>Inputs, buttons and menu items share one set of enabled, hover and active colors. The challenge was telling those states apart: light blues with the same hue and saturation blur together in dark mode, so I gave hover a cooler hue.</p>
 
           <figure class="figure figure--boxed">
             <div class="figure__frame swap" data-swap="light" style="--swap-w:480px">
@@ -302,7 +283,7 @@
             </div>
             <figcaption>Dropdown menu states: enabled, hover (Menu item 3) and active (Menu item 4). Switch between light and dark mode to compare.</figcaption>
           </figure>
-          <p>Status colors like warning yellow and error red had to be desaturated enough to be comfortable on a dark UI while staying recognizable.</p>
+          <p>Status colors had to be muted enough for a dark UI but still recognizable as success, warning or error.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame swap" data-swap="light" style="--swap-w:528px">
               <div class="swap__toggle" role="group" aria-label="Show the component in">
@@ -318,10 +299,9 @@
             </div>
             <figcaption>Success, informational, warning and error toasts. Switch between light and dark mode to compare.</figcaption>
           </figure>
-          <p>Text tokens were verified last, since they had to hold up against every surface layer and every component they could appear inside.</p>
 
           <h3>Refinement</h3>
-          <p>I recreated several complex screens using layouts from other designers on the team. Seeing the full interface, I toned down colors that were too bright or saturated and confirmed the visual hierarchy held across each layout.</p>
+          <p>I tested the palette on complex screens from other designers on the team, then toned down anything too bright and confirmed the hierarchy held.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame layouts" data-tabs>
               <div class="layouts__tabs" role="tablist" aria-label="Page layout">
@@ -364,27 +344,23 @@
           </figure>
         </section>
 
-        <section id="design-handoff">
-          <h2 class="section-title">Design handoff</h2>
-          <p>With color finalized, I shifted to making sure the team could actually use what we'd built. Handoff happened on three fronts.</p>
+        <section id="handoff">
+          <h2 class="section-title">Handoff</h2>
+          <h3>Designers</h3>
           <ul class="cards" style="--cols:3">
-            <li><h4>Library updates</h4><p>Applied semantic tokens to every component and removed the old color styles so designers couldn't use raw values by accident. Added in-library documentation of every primitive and semantic token, grouped by usage with notes on when to use each.</p></li>
-            <li><h4>Team presentation</h4><p>Presented a deck on how the token system works, why we moved to it, and what it changes day to day. Getting everyone aligned before they met the changes in the library made rollout much smoother.</p></li>
-            <li><h4>Documentation</h4><p>Wrote "Dark Mode Support for Designers": the purpose of the token system, Figma setup, updating components, applying tokens in wireframes, and a pre-handoff checklist.</p></li>
+            <li><h4>Library updates</h4><p>Applied semantic tokens to every component, documented when to use each one, and removed the old color styles so no one could use raw values by accident.</p></li>
+            <li><h4>Team presentation</h4><p>Walked the team through how tokens work, why we moved to them, and what would change day to day, before the library update went out.</p></li>
+            <li><h4>Documentation</h4><p>Wrote a guide covering Figma setup, applying tokens in wireframes, and a pre-handoff checklist.</p></li>
           </ul>
-        </section>
 
-        <section id="dev-handoff">
-          <h2 class="section-title">Developer handoff</h2>
-          <p>I hosted a handoff call to walk the development team through the final solution and next steps.</p>
-          <p>To streamline getting tokens from Figma into code, we researched and tested the Figma Token Exporter plugin, which let developers pull every variable value straight from the library without manual transcription. The team then replaced all hardcoded hex values and outdated variables with the new semantic tokens across every component.</p>
-          <p>Once implemented, we used Storybook to verify the work. I reviewed each component in both modes to confirm every token was applied correctly and nothing was missed.</p>
+          <h3>Developers</h3>
+          <p>We tested and adopted the Figma Token Exporter plugin, so developers could pull values straight from the library instead of transcribing them. They replaced every hardcoded hex value and outdated variable with semantic tokens, and I reviewed each component in Storybook in both modes.</p>
         </section>
 
         <section id="maintenance">
           <h2 class="section-title">Maintenance</h2>
           <h3>Workflow</h3>
-          <p>To keep design and code in sync over time, we set up a lightweight process. New tokens or color changes are made in the Figma library, logged in a changes tracker, then exported and shared with developers when the branch is merged. The same Storybook review carries forward for every update, with results logged in a review tracker.</p>
+          <p>Every token change follows the same path from Figma to release, with changes and reviews logged in shared trackers.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame">
               <ol class="flow">
@@ -420,7 +396,7 @@
           </figure>
 
           <h3>A shared token becomes two</h3>
-          <p>The AI summary card put this process to work. Once designers started applying tokens to complex screens, it became clear the card's dark background was too bright and saturated.</p>
+          <p>The AI summary card put this process to work. It shared a background token with the AI badge, which worked in light mode. In dark mode, the color suited a small badge but was too bright for a large card.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame swap swap--even" data-swap="dark" style="--swap-w:1440px">
               <div class="swap__toggle" role="group" aria-label="Show the screen in">
@@ -436,7 +412,7 @@
             </div>
             <figcaption>AI summary cards in light and dark mode. In dark mode, the card shares the badge's bright violet, which is too heavy for a large surface.</figcaption>
           </figure>
-          <p>In light mode, the summary card and the AI badge share a background color. In dark mode, that color felt too heavy for a large surface but still worked for a small badge meant to draw attention. We split it into two tokens so each could use the right color for its job.</p>
+          <p>We split it into two tokens so each could use the right color for its job.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame swap swap--even" data-swap="before" style="--swap-w:1440px">
               <div class="swap__toggle" role="group" aria-label="Show the token">
@@ -469,11 +445,11 @@
           <div class="reflection">
             <div>
               <span class="label">Challenges</span>
-              <p>The technical side came together well: the architecture was solid, the developer handoff was smooth, and the maintenance process has held up. The bigger challenge was designer adoption. Developers picked up the new system quickly, but getting designers comfortable with tokens took more time than I expected. It showed most in design QA, where I regularly found missing or misapplied tokens. The documentation and presentation were a good start, but passive resources aren't always enough to change behavior.</p>
+              <p>Designer adoption was harder than the technical work. Developers picked up the system quickly, but in design QA I regularly found missing or misapplied tokens. Documentation and a presentation weren't enough to change habits.</p>
             </div>
             <div>
               <span class="label">What I'd do differently</span>
-              <p>I'd invest in hands-on training earlier, like interactive workshops where designers practice applying tokens in context, ask questions, and build confidence before working alone. Designers are the link between the token system and the development team, so their understanding directly shapes what gets built. Getting that right from the start would have saved QA time and led to a more consistent implementation.</p>
+              <p>I'd run hands-on workshops early, so designers could practice applying tokens and ask questions before working alone. That would have saved QA time and led to a more consistent implementation.</p>
             </div>
           </div>
         </section>
