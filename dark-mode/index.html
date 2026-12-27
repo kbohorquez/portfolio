@@ -213,7 +213,7 @@
         <section id="color">
           <h2 class="section-title">Color selection</h2>
           <h3>Surface tokens</h3>
-          <p>I collected dark mode screens from twelve enterprise applications and compared their surface colors in HSB.</p>
+          <p>I collected dark mode screens from twelve enterprise applications and compared their surface colors by hue (color family), saturation (intensity), and brightness using the HSB color model.</p>
 
           <figure class="figure figure--boxed figure--zoomable">
             <div class="figure__frame">
@@ -432,7 +432,7 @@
 
         <section id="results">
           <h2 class="section-title">Results</h2>
-          <ul class="results wide">
+          <ul class="stat-boxes wide">
             <li><b>WCAG AA dark theme</b><span>Surfaces, components and text checked against Level AA contrast in dark mode.</span></li>
             <li><b>Two-layer token system</b><span>Every semantic token defined once in Figma, with a light and a dark value.</span></li>
             <li><b>Reviewed in both modes</b><span>Every component checked in Storybook in light and dark before release.</span></li>
@@ -442,16 +442,10 @@
 
         <section id="reflection">
           <h2 class="section-title">Reflection</h2>
-          <div class="reflection">
-            <div>
-              <span class="label">Challenges</span>
-              <p>Designer adoption was harder than the technical work. Developers picked up the system quickly, but in design QA I regularly found missing or misapplied tokens. Documentation and a presentation weren't enough to change habits.</p>
-            </div>
-            <div>
-              <span class="label">What I'd do differently</span>
-              <p>I'd run hands-on workshops early, so designers could practice applying tokens and ask questions before working alone. That would have saved QA time and led to a more consistent implementation.</p>
-            </div>
-          </div>
+          <h3>Challenges</h3>
+          <p>Designer adoption was harder than the technical work. Developers picked up the system quickly, but in design QA I regularly found missing or misapplied tokens. Documentation and a presentation weren't enough to change habits.</p>
+          <h3>What I'd do differently</h3>
+          <p>I'd run hands-on workshops early, so designers could practice applying tokens and ask questions before working alone. That would have saved QA time and led to a more consistent implementation.</p>
         </section>
       </article>
     </div>
