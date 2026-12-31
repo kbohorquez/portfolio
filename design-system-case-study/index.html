@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400..700&family=Schibsted+Grotesk:wght@400..800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=152">
-  <link rel="stylesheet" href="../assets/css/site.css?v=202">
-  <script src="../assets/js/site.js?v=32" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=218">
+  <script src="../assets/js/site.js?v=36" defer></script>
 </head>
 <body class="has-sidebar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,7 +63,7 @@
     <header class="page cs-head" id="overview">
       <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to work</a>
       <h1 class="page-title">The Lantern Design System</h1>
-      <p class="cs-lede">Foundations, a component library and a template library for a large government case-management platform. A three-person team, built on USWDS and tuned for dense, all-day workflows and Section 508 accessibility.</p>
+      <p class="cs-lede">A design system for a government case-management platform, built on USWDS for dense, all-day workflows.</p>
       <dl class="cs-meta">
         <div><dt class="label">Role</dt><dd>Design System Lead</dd></div>
         <div><dt class="label">Timeline</dt><dd>Phase 1, 2023–2024</dd></div>
@@ -77,32 +77,28 @@
       <article class="prose">
         <section id="problem">
           <h2 class="section-title">Problem</h2>
-          <p>The Lantern Design System supports the modernization of a web-based government platform where staff process complex cases. It's part of a broader effort to modernize that work while meeting <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 accessibility standards</a>.</p>
-          <p>USWDS gave us an accessible, well-documented starting point, but the platform's users work in data-heavy screens for hours at a time. Its components needed to be denser, support the complex functionality people relied on in the legacy system, and close accessibility gaps inherited from both the legacy system and USWDS itself.</p>
-          <p>Phase 1 had to lay the foundation: system foundations and tokens, a component library, and a first set of templates, built by a team of three designers who were each balancing other projects.</p>
+          <p>As the platform was modernized, designers and developers were solving the same problems more than once. Design was slow, code was duplicated, and without components tested against <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener">Section 508 standards</a>, accessibility defects made it into the product.</p>
+          <p>USWDS was an accessible starting point, but it wasn't built for staff who process complex cases in data-heavy screens for hours at a time. Its components weren't dense enough, lacked functionality people relied on in the legacy system, and had accessibility gaps of their own. Closing those gaps fell to three designers who were each balancing other projects.</p>
         </section>
 
         <section id="structure">
           <h2 class="section-title">System structure</h2>
-          <h3>Atomic design</h3>
-          <p>The system is structured around <a href="https://atomicdesign.bradfrost.com/" target="_blank" rel="noopener">Brad Frost's atomic design methodology</a>, a framework for building UIs from small, reusable pieces up to full page layouts. Our products map to different levels of that hierarchy:</p>
-          <ul class="cards">
-            <li><h4>Component Library</h4><p>Foundational elements and components, with usage guidance.</p></li>
-            <li><h4>Template Library</h4><p>Organisms and layouts, with usage guidance.</p></li>
+          <p>The system follows <a href="https://atomicdesign.bradfrost.com/" target="_blank" rel="noopener">Brad Frost's atomic design methodology</a>, which builds interfaces from small, reusable pieces up to full pages. Designers combine two libraries to build pages for their applications.</p>
+          <ul class="stat-boxes wide">
+            <li><b>Component Library</b><span>Foundational elements and components, with usage guidance.</span></li>
+            <li><b>Template Library</b><span>Organisms and layouts, with usage guidance.</span></li>
           </ul>
-          <p>Designers pull from both libraries to compose full pages tailored to their application's needs.</p>
         </section>
 
         <section id="foundations">
           <h2 class="section-title">Foundations</h2>
-          <h3>Starting point</h3>
-          <p>Our team had three members, each balancing other projects alongside this work, so starting from scratch wasn't realistic. We took stock of what we could reuse from USWDS and what we needed to change, and found that its utilities made solid building blocks, saving time without sacrificing quality.</p>
+          <p>Starting from scratch wasn't realistic for a team our size, so we kept what worked in USWDS and changed what didn't. Its utilities made solid building blocks.</p>
 
           <h3>Color</h3>
-          <p>We began with USWDS's existing color values, translated directly into Figma color styles with the same naming conventions. This later evolved into a two-tiered token structure, covered in my <a href="../dark-mode/">dark mode case study</a>.</p>
+          <p>We brought the USWDS colors into Figma as styles with the same names. They later became a two-layer token system, covered in my <a href="../dark-mode/">dark mode case study</a>.</p>
 
           <h3>Shadows</h3>
-          <p>USWDS provides five drop shadow tokens. Our components needed four, but since the system is growing, we included all five in our utilities to leave room for future use.</p>
+          <p>We kept all five USWDS shadow tokens. Our components only needed four, but the extra one leaves room to grow.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame shadows-frame" data-theme="light">
               <ul class="shadows" aria-label="Shadow tokens">
@@ -147,7 +143,7 @@
           </figure>
 
           <h3>Typography</h3>
-          <p>We kept Source Sans 3, the typeface used in USWDS components. It's a humanist sans-serif designed for legibility at small sizes, well suited to a data-dense interface where people read and scan for hours. We defined a custom type scale from feedback gathered in limited releases, iterating on sizes until we landed on what best supported high-density workflows.</p>
+          <p>We kept Source Sans 3, the USWDS typeface, because it stays legible at small sizes in dense interfaces. We set a custom type scale based on feedback from limited releases.</p>
           <div class="table-wrap wide">
             <table class="table">
               <thead>
@@ -166,148 +162,268 @@
           </div>
 
           <h3>Icons</h3>
-          <p>USWDS's icon library was too limited, so we switched to Material Icons: a larger, widely adopted library with replacements for everything we needed and room to grow. We use the rounded variant throughout for consistency. When we need a custom icon, we draw it on <a href="https://m2.material.io/design/iconography/system-icons.html#grid-and-keyline-shapes" target="_blank" rel="noopener">Material's icon grid</a> so it matches the visual weight of the rest of the set.</p>
-          <p>The data table's sort icons are a good example. User feedback flagged that the original arrows were too small to tell ascending, descending and unsorted apart. Material had matches for ascending and descending, but we built the unsorted icon ourselves by combining vectors from the two.</p>
+          <p>The USWDS icon library was too limited, so we switched to Material Icons and use the rounded variant throughout. We draw custom icons on <a href="https://m2.material.io/design/iconography/system-icons.html#grid-and-keyline-shapes" target="_blank" rel="noopener">Material's icon grid</a> so they match the rest of the set.</p>
+          <p>For example, users told us the data table's sort arrows were too small to tell apart. Material covered ascending and descending, and we combined the two to make the unsorted icon.</p>
           <figure class="figure figure--boxed">
             <div class="figure__frame">
               <div class="sort-icons" role="img" aria-label="Sort icons before and after. Initial: small arrows for ascending, descending and unsorted. Updated: larger Material arrows for ascending and descending, and a custom unsorted icon combining the two.">
-                <span></span>
-                <span class="sort-icons__label">ascending</span>
-                <span class="sort-icons__label">descending</span>
-                <span class="sort-icons__label">unsorted</span>
-                <span></span>
-                <span class="sort-icons__label sort-icons__label--row">initial</span>
+                <span class="sort-icons__label sort-icons__label--first">initial</span>
+                <span class="sort-icons__label">updated</span>
+                <span class="sort-icons__label sort-icons__label--row">ascending</span>
                 <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.0458 2.746L9.25578 5.536C8.93578 5.856 9.15578 6.396 9.60578 6.396H11.3958L11.3958 20.396C11.3958 20.946 11.8458 21.396 12.3958 21.396C12.9458 21.396 13.3958 20.946 13.3958 20.396L13.3958 6.396H15.1858C15.6358 6.396 15.8558 5.856 15.5358 5.546L12.7458 2.756C12.5558 2.556 12.2358 2.556 12.0458 2.746Z"/></svg>
-                <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.7457 21.2545L15.5357 18.4645C15.8557 18.1445 15.6357 17.6045 15.1857 17.6045L13.3957 17.6045L13.3957 3.60449C13.3957 3.05449 12.9457 2.60449 12.3957 2.60449C11.8457 2.60449 11.3957 3.05449 11.3957 3.60449L11.3957 17.6045L9.60572 17.6045C9.15572 17.6045 8.93572 18.1445 9.25572 18.4545L12.0457 21.2445C12.2357 21.4445 12.5557 21.4445 12.7457 21.2545Z"/></svg>
-                <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 6.98978H14.79C15.24 6.98978 15.46 6.44978 15.14 6.13979L12.35 3.35979C12.15 3.16979 11.84 3.16979 11.64 3.35979L8.86003 6.13979C8.54003 6.44978 8.76003 6.98978 9.21003 6.98978H11V17.0098H9.21003C8.76003 17.0098 8.54003 17.5498 8.86003 17.8598L11.65 20.6398C11.85 20.8298 12.16 20.8298 12.36 20.6398L15.15 17.8598C15.47 17.5498 15.24 17.0098 14.8 17.0098H13V6.98978Z"/></svg>
-                <span></span>
-                <span class="sort-icons__label sort-icons__label--row">updated</span>
                 <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.70998 9.70021C6.09998 10.0902 6.72998 10.0902 7.11998 9.70021L11 5.83021V21.0002C11 21.5502 11.45 22.0002 12 22.0002C12.55 22.0002 13 21.5502 13 21.0002V5.83021L16.88 9.71021C17.27 10.1002 17.9 10.1002 18.29 9.71021C18.68 9.32021 18.68 8.69021 18.29 8.30021L12.7 2.70021C12.31 2.31021 11.68 2.31021 11.29 2.70021L5.70998 8.29021C5.31998 8.68021 5.31998 9.32021 5.70998 9.70021Z"/></svg>
+                <span class="sort-icons__label sort-icons__label--row">descending</span>
+                <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.7457 21.2545L15.5357 18.4645C15.8557 18.1445 15.6357 17.6045 15.1857 17.6045L13.3957 17.6045L13.3957 3.60449C13.3957 3.05449 12.9457 2.60449 12.3957 2.60449C11.8457 2.60449 11.3957 3.05449 11.3957 3.60449L11.3957 17.6045L9.60572 17.6045C9.15572 17.6045 8.93572 18.1445 9.25572 18.4545L12.0457 21.2445C12.2357 21.4445 12.5557 21.4445 12.7457 21.2545Z"/></svg>
                 <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.3 14.29C17.91 13.9 17.28 13.9 16.89 14.29L13 18.17V3C13 2.45 12.55 2 12 2C11.45 2 11 2.45 11 3V18.18L7.11998 14.3C6.72998 13.91 6.09998 13.91 5.70998 14.3C5.31998 14.69 5.31998 15.32 5.70998 15.71L11.3 21.3C11.69 21.69 12.32 21.69 12.71 21.3L18.3 15.71C18.68 15.32 18.68 14.68 18.3 14.29Z"/></svg>
+                <span class="sort-icons__label sort-icons__label--row">unsorted</span>
+                <svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 6.98978H14.79C15.24 6.98978 15.46 6.44978 15.14 6.13979L12.35 3.35979C12.15 3.16979 11.84 3.16979 11.64 3.35979L8.86003 6.13979C8.54003 6.44978 8.76003 6.98978 9.21003 6.98978H11V17.0098H9.21003C8.76003 17.0098 8.54003 17.5498 8.86003 17.8598L11.65 20.6398C11.85 20.8298 12.16 20.8298 12.36 20.6398L15.15 17.8598C15.47 17.5498 15.24 17.0098 14.8 17.0098H13V6.98978Z"/></svg>
                 <span class="sort-icons__custom"><svg class="sort-icons__outline" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" rx="9.5"/></svg><svg class="sort-icons__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.71 9.70021C6.1 10.0902 6.73 10.0902 7.12 9.70021L11 5.83021V21.0002C11 21.5502 11.45 22.0002 12 22.0002C12.55 22.0002 13 21.5502 13 21.0002V5.83021L16.88 9.71021C17.27 10.1002 17.9 10.1002 18.29 9.71021C18.68 9.32021 18.68 8.69021 18.29 8.30021L12.7 2.70021C12.31 2.31021 11.68 2.31021 11.29 2.70021L5.71 8.29021C5.32 8.68021 5.32 9.32021 5.71 9.70021Z" /><path d="M18.3 14.7002C17.91 14.3102 17.28 14.3102 16.89 14.7002L13 18.5802V3.41021C13 2.86021 12.55 2.41021 12 2.41021C11.45 2.41021 11 2.86021 11 3.41021V18.5902L7.11998 14.7102C6.72998 14.3202 6.09998 14.3202 5.70998 14.7102C5.31998 15.1002 5.31998 15.7302 5.70998 16.1202L11.3 21.7102C11.69 22.1002 12.32 22.1002 12.71 21.7102L18.3 16.1202C18.68 15.7302 18.68 15.0902 18.3 14.7002Z"/></svg><span class="sort-icons__note">custom</span></span>
                 <span class="sort-icons__spacer"></span>
               </div>
             </div>
-            <figcaption>Data table sort icons before and after. The small arrows became Material icons, and the unsorted icon was drawn by combining the ascending and descending vectors.</figcaption>
+            <figcaption>Data table sort icons before and after.</figcaption>
+          </figure>
+          <figure class="figure figure--boxed">
+            <div class="figure__frame">
+              <div class="keylines" role="img" aria-label="The ascending and descending arrows, each drawn on Material's icon grid, combine into the custom unsorted icon on the same grid.">
+                <span class="keylines__cell"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><symbol id="icon-keylines" viewBox="0 0 24 24"><path class="keylines__trim" d="M0 0h24v2H0zM0 22h24v2H0zM0 0h2v24H0zM22 0h2v24h-2z"/><path class="keylines__line" d="M0 0l24 24M24 0L0 24M9 0v24M12 0v24M15 0v24M0 9h24M0 12h24M0 15h24"/><g class="keylines__line"><circle cx="12" cy="12" r="10"/><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></g></symbol><use href="#icon-keylines"/><path d="M5.70998 9.70021C6.09998 10.0902 6.72998 10.0902 7.11998 9.70021L11 5.83021V21.0002C11 21.5502 11.45 22.0002 12 22.0002C12.55 22.0002 13 21.5502 13 21.0002V5.83021L16.88 9.71021C17.27 10.1002 17.9 10.1002 18.29 9.71021C18.68 9.32021 18.68 8.69021 18.29 8.30021L12.7 2.70021C12.31 2.31021 11.68 2.31021 11.29 2.70021L5.70998 8.29021C5.31998 8.68021 5.31998 9.32021 5.70998 9.70021Z"/></svg><span class="sort-icons__label">ascending</span></span>
+                <span class="keylines__op">+</span>
+                <span class="keylines__cell"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-keylines"/><path d="M18.3 14.29C17.91 13.9 17.28 13.9 16.89 14.29L13 18.17V3C13 2.45 12.55 2 12 2C11.45 2 11 2.45 11 3V18.18L7.11998 14.3C6.72998 13.91 6.09998 13.91 5.70998 14.3C5.31998 14.69 5.31998 15.32 5.70998 15.71L11.3 21.3C11.69 21.69 12.32 21.69 12.71 21.3L18.3 15.71C18.68 15.32 18.68 14.68 18.3 14.29Z"/></svg><span class="sort-icons__label">descending</span></span>
+                <span class="keylines__op">=</span>
+                <span class="keylines__cell"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-keylines"/><path d="M5.71 9.70021C6.1 10.0902 6.73 10.0902 7.12 9.70021L11 5.83021V21.0002C11 21.5502 11.45 22.0002 12 22.0002C12.55 22.0002 13 21.5502 13 21.0002V5.83021L16.88 9.71021C17.27 10.1002 17.9 10.1002 18.29 9.71021C18.68 9.32021 18.68 8.69021 18.29 8.30021L12.7 2.70021C12.31 2.31021 11.68 2.31021 11.29 2.70021L5.71 8.29021C5.32 8.68021 5.32 9.32021 5.71 9.70021Z" /><path d="M18.3 14.7002C17.91 14.3102 17.28 14.3102 16.89 14.7002L13 18.5802V3.41021C13 2.86021 12.55 2.41021 12 2.41021C11.45 2.41021 11 2.86021 11 3.41021V18.5902L7.11998 14.7102C6.72998 14.3202 6.09998 14.3202 5.70998 14.7102C5.31998 15.1002 5.31998 15.7302 5.70998 16.1202L11.3 21.7102C11.69 22.1002 12.32 22.1002 12.71 21.7102L18.3 16.1202C18.68 15.7302 18.68 15.0902 18.3 14.7002Z"/></svg><span class="sort-icons__label">unsorted</span></span>
+              </div>
+            </div>
+            <figcaption>The custom unsorted icon, built from two Material arrows on the same keylines.</figcaption>
           </figure>
 
           <h3>Responsive grid</h3>
-          <p>We use a 12-column grid with 12px margins and gutters. The column count stays the same at every width, but component spans adjust at four breakpoints:</p>
-          <ul class="breakpoints wide" aria-label="Breakpoints">
-            <li><b>Small</b><span>320–639px</span></li>
-            <li><b>Medium</b><span>640–880px</span></li>
-            <li><b>Large</b><span>881–1440px</span></li>
-            <li><b>Extra-large</b><span>1440–1920px</span></li>
-          </ul>
-          <p>Our support range is intentionally scoped. The agency provides users' equipment, so we know exactly which resolutions they work at and can design for those.</p>
+          <p>We use a 12-column grid with 12px margins and gutters, and component spans adjust at four breakpoints. The agency provides users' equipment, so we could design for the exact resolutions they work at.</p>
           <figure class="figure figure--boxed figure--zoomable">
             <div class="figure__frame figure__frame--plate" data-theme="light">
-              <img src="../assets/img/grid.png" width="3520" height="900" loading="lazy" alt="The 12-column grid with 12px margins and gutters.">
+              <div class="grid-anatomy" data-zoom-group>
+                <div class="grid-anatomy__grid"><img src="../assets/img/grid-anatomy.png?v=4" width="1280" height="360" loading="lazy" alt="Grid anatomy: 12 flexible columns, with a 12px margin at each edge and a 12px gutter between columns."><i style="--x:1.88%;--c:#d1006a"></i><i style="--x:42.76%;--c:#005ea2"></i><i style="--x:49.06%;--c:#005ea2"></i><i style="--x:73.59%;--c:#1b1b1b"></i><i style="--x:75.47%;--c:#1b1b1b"></i></div>
+                <div class="grid-anatomy__parts" aria-hidden="true"><span class="grid-anatomy__part grid-anatomy__part--start" style="--x:0.94%;--c:#d1006a">12px margin</span><span class="grid-anatomy__part" style="--x:45.91%;--c:#005ea2">flexible column</span><span class="grid-anatomy__part" style="--x:74.53%;--c:#1b1b1b">12px gutter</span></div>
+              </div>
             </div>
-            <figcaption>The 12-column grid at each of the four breakpoints, with 12px margins and gutters.</figcaption>
+            <figcaption>The 12-column grid, with 12px margins and gutters.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th scope="col">Breakpoint</th><th scope="col">Width</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Small</th><td>320–639px</td></tr>
+                <tr><th scope="row">Medium</th><td>640–880px</td></tr>
+                <tr><th scope="row">Large</th><td>881–1440px</td></tr>
+                <tr><th scope="row">Extra-large</th><td>1441–1920px</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <div class="grid-widths" data-zoom-group>
+                <div class="grid-widths__labels" aria-hidden="true"><span style="--x:4.61%">320px</span><span style="--x:20.26%">640px</span><span style="--x:44.00%">881px</span><span style="--x:79.26%">1441px</span></div>
+                <img src="../assets/img/responsive-grids-each-breakpoint.png" width="3474" height="900" loading="lazy" alt="The 12-column grid at 320, 640, 881 and 1441 pixels wide. The margins and gutters stay the same and the columns get wider.">
+              </div>
+            </div>
+            <figcaption>The grid at the smallest width of each breakpoint.</figcaption>
+          </figure>
+          <p>Content spans can be set to a fixed or fill width, specified for each breakpoint. A fixed span takes a set number of columns, and fill spans share the space that's left.</p>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <img src="../assets/img/column-spans-fixed-fill.png" width="1480" height="364" loading="lazy" alt="Three rows on the 12-column grid. A fixed span of 4 columns beside a fill span, a fixed span of 5 columns beside a fill span, and two fill spans that split the row evenly.">
+            </div>
+            <figcaption>Fixed spans in blue and fill spans in purple.</figcaption>
+          </figure>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <img src="../assets/img/grid-3-breakpoints.png?v=2" width="1800" height="612" loading="lazy" alt="Two content areas at three breakpoints. Large sets them to 3 and 9 columns side by side, medium to 4 and 8, and small stacks them at 12 columns each.">
+            </div>
+            <figcaption>The same two content areas at the large, medium and small breakpoints.</figcaption>
           </figure>
         </section>
 
         <section id="components">
           <h2 class="section-title">Component library</h2>
-          <p>The Component Library houses 44 components. Most of the rework from USWDS centered on three priorities:</p>
+          <p>The library has 44 components. Most of the rework from USWDS came down to three priorities.</p>
           <ul>
-            <li>Scaling everything down to fit high-density screens</li>
-            <li>Supporting more complex functionality carried over from the legacy system</li>
-            <li>Closing accessibility gaps inherited from both the legacy system and USWDS</li>
+            <li>Fitting more on high-density screens</li>
+            <li>Supporting complex functionality from the legacy system</li>
+            <li>Closing accessibility gaps from both the legacy system and USWDS</li>
           </ul>
 
           <h3>Density</h3>
-          <p>One of the most consistent changes was reducing padding. Tighter spacing fits more on screen without hurting usability, which matters a lot for people navigating data-heavy workflows all day.</p>
+          <p>Reducing padding was one of the most consistent changes. It fits more on screen without hurting usability.</p>
 
           <figure class="figure figure--boxed">
-            <div class="figure__frame figure__frame--plate" data-theme="light">
-              <div class="compare">
-                  <figure><figcaption><span class="label">USWDS</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-accordions.png" width="1856" height="2112" loading="lazy" alt="USWDS accordions with default spacing."></div></figure>
-                  <figure class="is-after"><figcaption><span class="label">Lantern</span><span class="label">Accordion</span></figcaption><div class="compare__img"><img src="../assets/img/bid-accordions.png" width="1856" height="1276" loading="lazy" alt="Lantern accordions with tighter spacing."></div></figure>
+            <div class="figure__frame swap swap--compare" data-swap="lantern" style="--swap-w:560px">
+              <div class="swap__toggle" role="group" aria-label="Show the accordion from">
+                <button type="button" data-swap-to="uswds" aria-pressed="false">USWDS</button>
+                <button type="button" data-swap-to="lantern" aria-pressed="true">Lantern</button>
+              </div>
+              <div class="swap__layer swap__layer--uswds" aria-hidden="true">
+                <img src="../assets/img/uswds-accordions.png" width="1856" height="2112" loading="lazy" alt="USWDS accordions with default spacing.">
+              </div>
+              <div class="swap__layer swap__layer--lantern">
+                <img src="../assets/img/bid-accordions.png" width="1856" height="1276" loading="lazy" alt="Lantern accordions with tighter spacing.">
               </div>
             </div>
             <figcaption>Accordions in USWDS and Lantern. Tighter padding fits the same content in less space.</figcaption>
           </figure>
           <figure class="figure figure--boxed">
-            <div class="figure__frame figure__frame--plate" data-theme="light">
-              <div class="compare">
-                  <figure><figcaption><span class="label">USWDS</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-uswds.png" width="1856" height="1088" loading="lazy" alt="USWDS combo box."></div></figure>
-                  <figure class="is-after"><figcaption><span class="label">Lantern</span><span class="label">Combo box</span></figcaption><div class="compare__img"><img src="../assets/img/combo-box-bid.png" width="1920" height="1688" loading="lazy" alt="Lantern combo box with denser options and added functionality."></div></figure>
+            <div class="figure__frame swap swap--compare" data-swap="lantern" style="--swap-w:560px">
+              <div class="swap__toggle" role="group" aria-label="Show the combo box from">
+                <button type="button" data-swap-to="uswds" aria-pressed="false">USWDS</button>
+                <button type="button" data-swap-to="lantern" aria-pressed="true">Lantern</button>
+              </div>
+              <div class="swap__layer swap__layer--uswds" aria-hidden="true">
+                <img src="../assets/img/combo-box-uswds.png" width="1856" height="1088" loading="lazy" alt="USWDS combo box.">
+              </div>
+              <div class="swap__layer swap__layer--lantern">
+                <img src="../assets/img/combo-box-bid.png" width="1920" height="1688" style="max-width:579px" loading="lazy" alt="Lantern combo box with denser options and added functionality.">
               </div>
             </div>
             <figcaption>Combo boxes in USWDS and Lantern. Denser menu items show more options at once.</figcaption>
           </figure>
           <figure class="figure figure--boxed">
-            <div class="figure__frame figure__frame--plate" data-theme="light">
-              <div class="compare">
-                  <figure><figcaption><span class="label">USWDS</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-banners.png" width="1856" height="1912" loading="lazy" alt="USWDS alert banners."></div></figure>
-                  <figure class="is-after"><figcaption><span class="label">Lantern</span><span class="label">Banner</span></figcaption><div class="compare__img"><img src="../assets/img/bid-banners.png" width="1856" height="1348" loading="lazy" alt="Lantern alert banners with reduced padding."></div></figure>
+            <div class="figure__frame swap swap--compare" data-swap="lantern" style="--swap-w:560px">
+              <div class="swap__toggle" role="group" aria-label="Show the banner from">
+                <button type="button" data-swap-to="uswds" aria-pressed="false">USWDS</button>
+                <button type="button" data-swap-to="lantern" aria-pressed="true">Lantern</button>
+              </div>
+              <div class="swap__layer swap__layer--uswds" aria-hidden="true">
+                <img src="../assets/img/uswds-banners.png" width="1856" height="1912" loading="lazy" alt="USWDS alert banners.">
+              </div>
+              <div class="swap__layer swap__layer--lantern">
+                <img src="../assets/img/bid-banners.png" width="1856" height="1348" loading="lazy" alt="Lantern alert banners with reduced padding.">
               </div>
             </div>
             <figcaption>Alert banners in USWDS and Lantern. Reduced padding makes each banner shorter, and each one can be dismissed.</figcaption>
           </figure>
           <figure class="figure figure--boxed">
-            <div class="figure__frame figure__frame--plate" data-theme="light">
-              <div class="compare">
-                  <figure><figcaption><span class="label">USWDS</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/uswds-modal.png" width="1856" height="1165" loading="lazy" alt="USWDS modal dialog."></div></figure>
-                  <figure class="is-after"><figcaption><span class="label">Lantern</span><span class="label">Modal</span></figcaption><div class="compare__img"><img src="../assets/img/bid-modal.png" width="1856" height="1165" loading="lazy" alt="Lantern modal dialog with tighter spacing."></div></figure>
+            <div class="figure__frame swap swap--compare swap--scrim" data-swap="lantern" style="--swap-w:560px">
+              <div class="swap__toggle" role="group" aria-label="Show the modal from">
+                <button type="button" data-swap-to="uswds" aria-pressed="false">USWDS</button>
+                <button type="button" data-swap-to="lantern" aria-pressed="true">Lantern</button>
+              </div>
+              <div class="swap__layer swap__layer--uswds" aria-hidden="true">
+                <img src="../assets/img/uswds-modal.png?v=2" width="960" height="550" style="max-width:480px" loading="lazy" alt="USWDS modal dialog.">
+              </div>
+              <div class="swap__layer swap__layer--lantern">
+                <img src="../assets/img/bid-modal.png?v=2" width="962" height="344" style="max-width:481px" loading="lazy" alt="Lantern modal dialog with tighter spacing.">
               </div>
             </div>
             <figcaption>Modals in USWDS and Lantern, with tighter spacing and the actions aligned to the right.</figcaption>
           </figure>
 
           <h3>Data table</h3>
-          <p>USWDS provides only a basic table. Our legacy system had more complex tables, yet many users still exported data to Excel to do their actual work. We're bringing commonly used Excel functionality into the data table to reduce app switching, including column resizing, column reordering and multi-column sorting.</p>
-          <p>We also added a keyboard shortcuts button. The legacy table had shortcuts, but nothing surfaced them, so keyboard users couldn't navigate effectively.</p>
+          <p>USWDS only offers a basic table, and many users exported data from the legacy system to Excel to do their work. To cut down on app switching, we're adding familiar Excel features such as column resizing, column reordering and multi-column sorting.</p>
+          <p>We also added a keyboard shortcuts button. The legacy table had shortcuts, but nothing told users they existed.</p>
 
           <h3>Date picker</h3>
-          <p>We added on-screen keyboard instructions to the calendar date input. The USWDS component gave no indication of how to navigate the date picker, and this change aligns with <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/" target="_blank" rel="noopener">the WAI-ARIA date picker dialog pattern</a>.</p>
+          <p>The USWDS date picker gave no indication of how to navigate it. We added on-screen keyboard instructions, following <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/" target="_blank" rel="noopener">the WAI-ARIA date picker dialog pattern</a>.</p>
           <figure class="figure figure--boxed">
-            <div class="figure__frame figure__frame--plate" data-theme="light">
-              <div class="compare" style="--cols:3">
-                <figure><figcaption><span class="label">USWDS</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-uswds.png" width="686" height="720" loading="lazy" alt="USWDS date picker with no keyboard guidance."></div></figure>
-                <figure><figcaption><span class="label">WAI-ARIA example</span></figcaption><div class="compare__img"><img src="../assets/img/wcag-date-picker.png" width="652" height="1050" loading="lazy" alt="The WAI-ARIA reference date picker, with keyboard instructions."></div></figure>
-                <figure class="is-after"><figcaption><span class="label">Lantern</span></figcaption><div class="compare__img"><img src="../assets/img/date-input-bid.png" width="484" height="534" loading="lazy" alt="Lantern date picker with on-screen keyboard instructions."></div></figure>
+            <div class="figure__frame swap swap--compare" data-swap="lantern" style="--swap-w:320px">
+              <div class="swap__toggle" role="group" aria-label="Show the date picker from">
+                <button type="button" data-swap-to="uswds" aria-pressed="false">USWDS</button>
+                <button type="button" data-swap-to="aria" aria-pressed="false">WAI-ARIA</button>
+                <button type="button" data-swap-to="lantern" aria-pressed="true">Lantern</button>
+              </div>
+              <div class="swap__layer swap__layer--uswds" aria-hidden="true">
+                <img src="../assets/img/date-input-uswds.png" width="686" height="720" loading="lazy" alt="USWDS date picker with no keyboard guidance.">
+              </div>
+              <div class="swap__layer swap__layer--aria" aria-hidden="true">
+                <img src="../assets/img/wcag-date-picker.png" width="652" height="1050" loading="lazy" alt="The WAI-ARIA reference date picker, with keyboard instructions.">
+              </div>
+              <div class="swap__layer swap__layer--lantern">
+                <img src="../assets/img/date-input-bid.png" width="484" height="534" loading="lazy" alt="Lantern date picker with on-screen keyboard instructions.">
               </div>
             </div>
-            <figcaption>Date pickers from USWDS, the WAI-ARIA example and Lantern. Lantern adds the on-screen keyboard instructions from the WAI-ARIA pattern.</figcaption>
+            <figcaption>Date pickers from USWDS, the WAI-ARIA example and Lantern. Switch between them to compare the keyboard instructions.</figcaption>
           </figure>
 
           <h3>Net-new components</h3>
-          <p>Beyond adapting USWDS, we introduced components to fill functional gaps USWDS doesn't cover, designed to match the visual language and accessibility standards of the rest of the library.</p>
+          <p>We also designed new components for needs USWDS doesn't cover, matching the look and accessibility standards of the rest of the library.</p>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <div class="shot" style="--shot-w:250px;--shot-trim:8%">
+                <img src="../assets/img/badge.png" width="500" height="254" loading="lazy" alt="Six badges, each with an icon and a label, in yellow, green, blue, red, gray and purple.">
+              </div>
+            </div>
+            <figcaption>Badges pair a color and an icon with a text label.</figcaption>
+          </figure>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <div class="shot" style="--shot-w:652px;--shot-trim:3.07%">
+                <img src="../assets/img/card.png" width="1304" height="224" loading="lazy" alt="A card with a gray header holding a collapse button, a title and a menu button, above body text.">
+              </div>
+            </div>
+            <figcaption>A card with a collapsible header and an action menu.</figcaption>
+          </figure>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <div class="shot" style="--shot-w:528px;--shot-trim:3.4%">
+                <img src="../assets/img/theme-swap/toast-light.png?v=2" width="1056" height="568" loading="lazy" alt="Success, informational, warning and error toasts, each with an icon, a title, a description and a close button.">
+              </div>
+            </div>
+            <figcaption>Success, informational, warning and error toasts.</figcaption>
+          </figure>
+          <figure class="figure figure--boxed figure--zoomable">
+            <div class="figure__frame figure__frame--plate" data-theme="light">
+              <div class="shot" style="--shot-w:502px;--shot-trim:3.98%">
+                <img src="../assets/img/notification-tray.png" width="1004" height="950" loading="lazy" alt="An open notification tray with All and Unread tabs, links to clear all or mark all as read, and a scrolling list of messages. Unread messages have a color bar and read messages have a gray background.">
+              </div>
+            </div>
+            <figcaption>The notification tray keeps dismissed toasts. Unread messages have a color bar.</figcaption>
+          </figure>
+          <figure class="figure figure--boxed">
+            <div class="figure__frame swap swap--compare" data-swap="static" style="--swap-w:345px">
+              <div class="swap__toggle" role="group" aria-label="Show the tree view that is">
+                <button type="button" data-swap-to="static" aria-pressed="true">Static</button>
+                <button type="button" data-swap-to="reorderable" aria-pressed="false">Reorderable</button>
+              </div>
+              <div class="swap__layer swap__layer--static" style="--swap-w:343px">
+                <img src="../assets/img/tree-view-static.png" width="686" height="1214" loading="lazy" alt="Static tree view with expandable parent, child and grandchild items. One child item is selected.">
+              </div>
+              <div class="swap__layer swap__layer--reorderable" aria-hidden="true">
+                <img src="../assets/img/tree-view-reorderable.png" width="690" height="1214" loading="lazy" alt="Reorderable tree view with a drag handle on every item and a header showing the tree name and number selected.">
+              </div>
+            </div>
+            <figcaption>Static and reorderable tree views. Drag handles let users reorder items.</figcaption>
+          </figure>
         </section>
 
         <section id="templates">
           <h2 class="section-title">Template library</h2>
-          <p>The Template Library unifies the UI across the many applications and user types within the platform, each with its own needs. Shared organisms and templates keep the experience consistent wherever someone is working in the system. Every template supports all four breakpoints.</p>
+          <p>Shared organisms and templates keep the experience consistent across the platform's many applications and user types. Every template supports all four breakpoints.</p>
 
           <h3>Organisms</h3>
-          <p>Complex, reusable UI structures assembled from components. The most used:</p>
-          <ul class="cards" style="--cols:3">
-            <li><h4>Filter panel</h4><p>A left-side panel paired with data table pages. Filters sit in accordions and can be saved, renamed and deleted, so users control their frequent configurations.</p></li>
-            <li><h4>Application header and subheader</h4><p>The main navigation header shared across the platform, followed by a subheader with local context for the part of the system the user is in.</p></li>
-            <li><h4>Profile summary panel</h4><p>A right-side panel on person-specific pages showing key details and history, organized into accordions for scanning.</p></li>
+          <p>Reusable structures assembled from components. These are the most used.</p>
+          <ul class="stat-boxes stat-boxes--three wide">
+            <li><h4>Filter panel</h4><p>A left-side panel for data table pages. Users can save, rename and delete the filters they use often.</p></li>
+            <li><h4>Application header and subheader</h4><p>The main navigation shared across the platform, with a subheader for local context.</p></li>
+            <li><h4>Profile summary panel</h4><p>A right-side panel with a person's key details and history, organized into accordions.</p></li>
           </ul>
 
           <h3>Templates</h3>
-          <p>Organisms and components combined into full page layouts. The most used:</p>
-          <ul class="cards">
-            <li><h4>Table, filter panel and side panel</h4><p>Standardizes spacing and responsive behavior for one of the most common page patterns in the platform.</p></li>
-            <li><h4>Error pages</h4><p>Covers the 403, 404, 503 and 504 error states.</p></li>
-            <li><h4>Wizard</h4><p>For any multi-step process: a step indicator plus footer navigation for moving between steps and saving progress.</p></li>
+          <p>Full page layouts built from organisms and components. These are the most used.</p>
+          <ul class="stat-boxes wide">
+            <li><h4>Table, filter panel and side panel</h4><p>Standardizes spacing and responsive behavior for one of the platform's most common page patterns.</p></li>
+            <li><h4>Error pages</h4><p>The 403, 404, 503 and 504 error states.</p></li>
+            <li><h4>Wizard</h4><p>A step indicator and footer navigation for moving through a multi-step process and saving progress.</p></li>
             <li><h4>Dashboard</h4><p>A template for AI-powered dashboards.</p></li>
           </ul>
         </section>
 
         <section id="results">
           <h2 class="section-title">Results</h2>
-          <ul class="stat-row wide">
+          <ul class="stat-boxes stat-boxes--three stat-boxes--numbers wide">
             <li><b>44</b><span>components in the library</span></li>
             <li><b>4</b><span>responsive breakpoints</span></li>
             <li><b>3</b><span>designers, each balancing other projects</span></li>
           </ul>
-          <ul class="results wide">
+          <ul class="stat-boxes wide">
             <li><b>Foundations and tokens</b><span>Color, shadows, type, icons and a responsive grid, built on USWDS.</span></li>
             <li><b>Component library</b><span>Components scaled for dense screens, with Excel-style table features and accessibility fixes.</span></li>
             <li><b>Template library</b><span>Shared organisms and page templates that keep the platform's applications consistent.</span></li>

@@ -58,7 +58,7 @@
      state, and which layer screen readers get.
      ------------------------------------------------------------------ */
 
-  /* Tabs (Figure 9 layouts): one panel at a time; arrow keys move along. */
+  /* Tabs (page layouts): one panel at a time; arrow keys move along. */
   document.querySelectorAll("[data-tabs]").forEach((group) => {
     const tabs = [...group.querySelectorAll('[role="tab"]')];
     const notes = group.closest("figure")?.querySelectorAll("[data-tab-note]") ?? [];
@@ -245,7 +245,7 @@
      Lightbox for case study images
      ------------------------------------------------------------------ */
 
-  const zoomables = document.querySelectorAll(".figure--zoomable img, .compare img");
+  const zoomables = document.querySelectorAll(".figure--zoomable img, .swap--compare img");
   if (zoomables.length && "HTMLDialogElement" in window) {
     const dialog = document.createElement("dialog");
     dialog.className = "lightbox";
@@ -270,6 +270,16 @@
       hideTip();
       dialog.close();
     });
+
+    // Close on Esc wherever focus is. Browsers differ on whether the dialog
+    // gets the key after a mouse click, so the whole page listens.
+    window.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !dialog.open) return;
+      e.preventDefault();
+      e.stopPropagation();
+      hideTip();
+      dialog.close();
+    }, true);
 
     // A small label beside the pointer: "zoom in" over an image, "close"
     // over the enlarged one. Mouse only and decorative: the keys are in the
@@ -306,6 +316,34 @@
     dialog.addEventListener("close", () => { if (!dialog.open) hideTip(); });
     window.addEventListener("scroll", () => { if (!dialog.open) hideTip(); }, { passive: true });
 
+    // The color behind an image: the nearest ancestor that has one.
+    const colorBehind = (img) => {
+      for (let el = img.parentElement; el; el = el.parentElement) {
+        const color = getComputedStyle(el).backgroundColor;
+        if (color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
+      }
+      return "";
+    };
+
+    // An image with labels drawn over it in HTML enlarges together with them:
+    // a copy of its [data-zoom-group] stands in for the plain image.
+    let groupCopy = null;
+    const showGroup = (img) => {
+      groupCopy?.remove();
+      groupCopy = null;
+      const group = img.closest("[data-zoom-group]");
+      big.hidden = Boolean(group);
+      if (!group) return;
+      groupCopy = group.cloneNode(true);
+      const theme = img.closest("[data-theme]");
+      if (theme) groupCopy.dataset.theme = theme.dataset.theme;
+      groupCopy.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight || 1);
+      groupCopy.querySelectorAll("img").forEach((copy) => {
+        ["tabindex", "role", "aria-label", "style", "loading"].forEach((name) => copy.removeAttribute(name));
+      });
+      dialog.prepend(groupCopy);
+    };
+
     zoomables.forEach((img) => {
       img.style.cursor = "pointer";
       followPointer(img, "zoom in", document.body);
@@ -315,8 +353,12 @@
       const open = () => {
         big.src = img.currentSrc || img.src;
         big.alt = img.alt;
+        big.style.backgroundColor = getComputedStyle(img).backgroundColor;
+        dialog.style.backgroundColor = colorBehind(img);
+        showGroup(img);
         hideTip();
         dialog.showModal();
+        closeButton.focus({ preventScroll: true });
       };
       img.addEventListener("click", open);
       img.addEventListener("keydown", (e) => {

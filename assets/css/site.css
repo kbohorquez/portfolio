@@ -2278,12 +2278,7 @@ button {
   grid-area: 1 / 1;
   display: grid;
   place-items: center;
-  padding: 72px var(--space-5) var(--space-7);
-}
-
-/* Full-screen figures: bottom padding matches the sides. */
-.swap--even .swap__layer {
-  padding-bottom: var(--space-5);
+  padding: 72px var(--space-5) var(--space-6);
 }
 
 .swap__layer--light {
@@ -2333,6 +2328,29 @@ button {
 
 .swap--even .swap__layer--light img {
   background: #fff;
+}
+
+/* Comparison figures (USWDS and Lantern): the same switch, with a layer per
+   version on white. Layers line up at the top so the size difference shows. */
+.swap--compare .swap__layer {
+  place-items: start center;
+  background: #fff;
+  visibility: hidden;
+}
+
+.swap--compare .swap__layer:not([aria-hidden="true"]) {
+  visibility: visible;
+}
+
+/* Modals sit centered on each system's scrim: 70% of its color over white. */
+.swap--scrim.swap--compare .swap__layer {
+  --scrim: #000;
+  place-items: center;
+  background: color-mix(in srgb, var(--scrim) 70%, #fff);
+}
+
+.swap--scrim.swap--compare .swap__layer--lantern {
+  --scrim: #1b1b1b;
 }
 
 /* Layout tabs: a strip of equal cells across the top of the figure picks
@@ -2537,6 +2555,19 @@ button {
   background: #fff;
 }
 
+/* Component screenshot at its real size. The files have empty space around
+   the component, so larger screens trim it to keep the frame's padding even. */
+.shot {
+  max-width: var(--shot-w);
+  margin-inline: auto;
+}
+
+@media (min-width: 761px) {
+  .shot img {
+    margin-block: calc(-1 * var(--shot-trim, 0%));
+  }
+}
+
 /* Boxed figure: a hairline box with the caption inside, under a divider. */
 .figure--boxed {
   border: 1px solid var(--color-border-subtle);
@@ -2642,7 +2673,7 @@ button {
    outlined and labeled in the last column. */
 .sort-icons {
   display: grid;
-  grid-template-columns: auto repeat(3, minmax(0, 7rem)) auto;
+  grid-template-columns: auto repeat(2, minmax(0, 7rem)) auto;
   justify-content: center;
   align-items: center;
   justify-items: center;
@@ -2660,7 +2691,13 @@ button {
   color: var(--color-text-secondary);
 }
 
+/* The heading row starts over the first icon column. */
+.sort-icons__label--first {
+  grid-column: 2;
+}
+
 .sort-icons__label--row {
+  grid-column: 1;
   justify-self: start;
   padding-right: var(--space-4);
 }
@@ -2734,7 +2771,7 @@ button {
 
 @media (max-width: 560px) {
   .sort-icons {
-    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
     gap: var(--space-4) var(--space-2);
   }
 
@@ -2747,8 +2784,6 @@ button {
     height: 36px;
   }
 
-  .sort-icons > span:empty:nth-child(5),
-  .sort-icons > span:empty:nth-child(10),
   .sort-icons__spacer {
     display: none;
   }
@@ -2765,54 +2800,62 @@ button {
   }
 }
 
-/* ---- Comparison (USWDS vs BID) ---- */
-
-.compare {
+/* Icons on Material's keylines: two arrows add up to the custom one. */
+.keylines {
   display: grid;
-  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
-  gap: var(--space-3);
-  align-items: stretch;
-}
-
-.compare figure {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-media);
-  overflow: hidden;
-}
-
-.compare figcaption {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 0 var(--space-3);
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.compare figure.is-after figcaption .label {
-  color: var(--color-text-accent);
-}
-
-.compare .compare__img {
-  flex: 1;
-  display: flex;
-  align-items: center;
+  grid-template-columns: minmax(0, 132px) auto minmax(0, 132px) auto minmax(0, 132px);
   justify-content: center;
-  padding-top: var(--space-4);
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+  color: var(--color-text-primary);
 }
 
-.compare .compare__img img {
-  max-height: 520px;
-  width: auto;
-}
-
-.compare-group {
+.keylines__cell {
   display: grid;
+  justify-items: center;
   gap: var(--space-3);
 }
 
-@media (max-width: 640px) {
-  .compare {
-    grid-template-columns: 1fr;
+.keylines__cell svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  fill: currentColor;
+}
+
+.keylines__trim {
+  fill: #ff5c5c;
+  fill-opacity: 0.18;
+}
+
+.keylines__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.22;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.keylines__line * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Centered on the icon, not on the icon and its label. */
+.keylines__op {
+  align-self: center;
+  padding-bottom: calc(var(--space-3) + 1.2em);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 560px) {
+  .keylines {
+    column-gap: var(--space-2);
+  }
+
+  .keylines .sort-icons__label {
+    font-size: 0.625rem;
+    letter-spacing: 0;
   }
 }
 
@@ -3353,6 +3396,10 @@ button {
   background: var(--color-surface-raised);
 }
 
+.table tbody th:not(.type-sample) {
+  font-weight: 400;
+}
+
 .table td {
   font-family: var(--font-family-mono);
   font-size: 0.8125rem;
@@ -3367,129 +3414,125 @@ button {
   width: 40%;
 }
 
-/* ---- Breakpoint ruler ---- */
+/* ---- Responsive grid figures ---- */
 
-.breakpoints {
-  display: grid;
-  grid-template-columns: 320fr 240fr 560fr 480fr;
-  margin-top: var(--space-5) !important;
-  list-style: none;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-media);
-  overflow: hidden;
-}
-
-.breakpoints li {
-  padding: var(--space-4);
-  background: var(--color-surface-raised);
-}
-
-.breakpoints li + li {
-  border-left: 1px solid var(--color-border-subtle);
-}
-
-.breakpoints li:nth-child(even) {
-  background: var(--color-surface-sunken);
-}
-
-.breakpoints b {
-  display: block;
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-
-.breakpoints span {
+.grid-widths__labels {
   font-family: var(--font-family-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
-}
-
-.breakpoints ~ p.note {
   font-size: 0.8125rem;
-  color: var(--color-text-tertiary);
+  line-height: 1.4;
+  color: var(--color-text-primary);
 }
 
-@media (max-width: 640px) {
-  .breakpoints {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .breakpoints li + li {
-    border-left: 0;
-  }
-
-  .breakpoints li {
-    border-top: 1px solid var(--color-border-subtle);
-  }
+/* One margin, column and gutter marked on the grid, each with a label below
+   on a dashed line. --x is where it sits across the grid, --c its color. */
+.grid-anatomy__grid {
+  position: relative;
 }
 
-/* ---- Definition cards (handoff, organisms, templates) ---- */
+.grid-anatomy__grid i {
+  position: absolute;
+  inset-block: 0;
+  left: var(--x);
+  width: 1px;
+  translate: -50% 0;
+  background: repeating-linear-gradient(180deg, var(--c) 0 8px, transparent 8px 14px);
+}
 
-.cards {
+.grid-anatomy__parts {
   display: grid;
-  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-top: var(--space-5) !important;
-  list-style: none;
+  container-type: inline-size;
 }
 
-.cards li {
-  padding: var(--space-5);
-  border-radius: var(--radius-media);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border-subtle);
+.grid-anatomy__part {
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: start;
+  margin: 40px 0 0 var(--x);
+  padding: 4px 10px;
+  translate: -50% 0;
+  border-radius: 4px;
+  background: var(--c);
+  color: #fff;
+  font-family: var(--font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.cards h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.grid-anatomy__part::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 40px;
+  translate: -50% 0;
+  background: repeating-linear-gradient(180deg, var(--c) 0 3px, transparent 3px 6px);
 }
 
-.cards p {
-  margin-top: var(--space-2) !important;
-  font-size: var(--type-small-size);
-  color: var(--color-text-secondary);
+.grid-anatomy__part::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 40px);
+  width: 7px;
+  height: 7px;
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: var(--c);
 }
 
-@media (max-width: 760px) {
-  .cards {
-    grid-template-columns: 1fr;
+/* The margin's label lines up with the grid's left edge. */
+.grid-anatomy__part--start {
+  margin-left: 0;
+  translate: none;
+  border-top-left-radius: 0;
+}
+
+.grid-anatomy__parts .grid-anatomy__part--start::before,
+.grid-anatomy__parts .grid-anatomy__part--start::after {
+  left: 0.94cqw; /* middle of the margin */
+}
+
+@media (max-width: 560px) {
+  .grid-anatomy__part {
+    width: min-content;
+    padding: 3px 6px;
+    font-size: 0.6875rem;
+    white-space: normal;
   }
 }
 
-/* ---- Pull stat ---- */
-
-.stat-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin-top: var(--space-6) !important;
-  list-style: none;
-}
-
-.stat-row li {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border-strong);
-}
-
-.stat-row b {
+.figure .grid-anatomy img,
+.figure .grid-widths img {
   display: block;
-  font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  width: 100%;
+  height: auto;
 }
 
-.stat-row span {
-  display: block;
-  margin-top: var(--space-2);
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
+/* Each width sits centered over its grid. */
+.grid-widths__labels {
+  position: relative;
+  height: 1.4em;
+  margin-bottom: var(--space-2);
 }
 
-/* ---- Result boxes (dark mode case study) ----
-   One hairline box split into four cells, two by two. */
+.grid-widths__labels span {
+  position: absolute;
+  left: var(--x);
+  translate: -50% 0;
+}
+
+@media (max-width: 560px) {
+  .grid-widths__labels {
+    font-size: 0.625rem;
+  }
+}
+
+/* ---- Boxes (results, system structure, handoff, organisms, templates) ----
+   One hairline box split into cells, two across, or three with --three. */
 .stat-boxes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3510,7 +3553,8 @@ button {
   border-top: 1px solid var(--color-border-subtle);
 }
 
-.stat-boxes b {
+.stat-boxes b,
+.stat-boxes h4 {
   display: block;
   font-size: var(--type-subheading-size);
   font-weight: 600;
@@ -3518,11 +3562,26 @@ button {
   line-height: 1.3;
 }
 
-.stat-boxes span {
+.stat-boxes span,
+.stat-boxes p {
   display: block;
-  margin-top: var(--space-2);
+  margin-top: var(--space-2) !important;
   font-size: var(--type-small-size);
   color: var(--color-text-secondary);
+}
+
+@media (min-width: 761px) {
+  .stat-boxes--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stat-boxes--three li:nth-child(n) {
+    border-top: 0;
+  }
+
+  .stat-boxes--three li + li {
+    border-left: 1px solid var(--color-border-subtle);
+  }
 }
 
 @media (max-width: 760px) {
@@ -3539,39 +3598,16 @@ button {
   }
 }
 
-/* ---- Results ---- */
-
-.results {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5) clamp(var(--space-6), 5vw, var(--space-8));
-  margin-top: var(--space-6) !important;
-  list-style: none;
+/* Number boxes: the figure is the title. */
+.stat-boxes--numbers b {
+  font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
-.results li {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.results b {
-  display: block;
-  font-size: var(--type-subheading-size);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-}
-
-.results span {
-  display: block;
-  margin-top: var(--space-2);
-  color: var(--color-text-secondary);
-}
-
-@media (max-width: 760px) {
-  .results {
-    grid-template-columns: 1fr;
-  }
+/* A second set of boxes sits closer to the first. */
+.stat-boxes + .stat-boxes {
+  margin-top: var(--space-5) !important;
 }
 
 /* ---- Next project ---- */
@@ -3696,14 +3732,8 @@ button {
   padding: clamp(var(--space-4), 4vw, var(--space-8));
   padding-top: var(--space-8); /* room for the Close button */
   border: 0;
-  background: transparent;
+  background: var(--color-surface-base); /* site.js sets the figure's own color */
   cursor: pointer;
-}
-
-.lightbox::backdrop {
-  background: color-mix(in srgb, var(--color-surface-base) 94%, transparent);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 
 .lightbox__close {
@@ -3743,8 +3773,22 @@ button {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: var(--radius-media);
-  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.4);
+}
+
+.lightbox img[hidden] {
+  display: none;
+}
+
+/* Image and labels together: as wide as fits, leaving room for the labels. */
+.lightbox [data-zoom-group] {
+  width: min(100%, (100vh - 176px) * var(--ratio));
+}
+
+.lightbox [data-zoom-group] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
 }
 
 /* ==========================================================================
@@ -3916,9 +3960,12 @@ button {
   }
 
   /* The top leaves room for the light/dark switch. */
-  .swap__layer,
-  .swap--even .swap__layer {
+  .swap__layer {
     padding: 52px var(--space-2) var(--space-2);
+  }
+
+  .swap--scrim.swap--compare .swap__layer {
+    padding-bottom: 52px;
   }
 
   .swap__toggle {
